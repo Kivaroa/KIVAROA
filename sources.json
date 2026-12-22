@@ -108,12 +108,12 @@
           "id": "isvz-open-data",
           "name": "ISVZ Open Data",
           "type": "public_procurement",
-          "status": "research_required",
+          "status": "integration_testing",
           "url": "https://isvz.nipez.cz/opendata/nova",
           "documentation": "https://isvz.nipez.cz/centrum-podpory/napoveda/webovy-portal-isvz/open-data/nova-open-data-dokumentace-json-formatu",
           "access": "public_open_data_machine_readable",
           "coverage": "New JSON open data from February 2024. Official NIPEZ rules designate Open Data for machine processing; do not automate the consumer-facing NIPEZ API.",
-          "notes": "Official NIPEZ rules explicitly prohibit automated machine use of frontend APIs and direct machine processing to the Open Data interface at https://isvz.nipez.cz/opendata. Use only published Open Data datasets and their documented download mechanism; do not scrape the consumer-facing API. Dataset download format, update cadence and individual notice URLs still need validation."
+          "notes": "Importer fetch_nipez.py and a monthly GitHub Actions workflow have been added. They stream the published monthly JSON export and retain only records with an active future submission deadline. Source is not marked connected until the first live run validates the endpoint, schema and output. Official NIPEZ rules direct machine processing to Open Data and prohibit automated use of frontend APIs. Dataset records aggregate public data from VVZ, NEN, Tender arena and TENDERMARKET; the current-month export is large, so it is processed as a stream."
         },
         {
           "id": "mpsv-job-vacancies",
