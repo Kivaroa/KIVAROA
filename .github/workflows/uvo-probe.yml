@@ -1,0 +1,32 @@
+name: Probe Slovak UVO open data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "probe_uvo.py"
+      - ".github/workflows/uvo-probe.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uvo-open-data-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HTTP client
+        run: python -m pip install requests
+      - name: Inspect official UVO catalogue and one JSON distribution
+        run: python probe_uvo.py
