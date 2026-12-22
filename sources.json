@@ -74,13 +74,13 @@
           "id": "bzp-api",
           "name": "e-Zamówienia BZP API",
           "type": "public_procurement",
-          "status": "research_required",
+          "status": "connected",
           "url": "https://ezamowienia.gov.pl/mo-board/api/v1/notice",
           "documentation": "https://ezamowienia.gov.pl/pl/integracja/",
           "access": "anonymous_public_api",
           "rate_limit": "30 requests per minute per IP; HTTP 403 when exceeded",
-          "coverage": "National BZP notices; does not replace TED for EU-level notices.",
-          "notes": "Official e-Zamówienia documentation confirms free anonymous read access to national BZP notices. API schema and pagination must be validated before production integration."
+          "coverage": "National BZP notices imported for the last 45 days using paginated reads; page and record coverage is bounded by a per-run request cap.",
+          "notes": "Importer is active. PageNumber pagination is implemented with PageSize=100 and a 24-request safety cap per run to remain below the official 30 requests/minute/IP limit. Validate live page traversal and notice-level deep links; API does not provide a document-download endpoint."
         }
       ]
     }
