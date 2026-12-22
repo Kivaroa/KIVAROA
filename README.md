@@ -18,7 +18,8 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 ## Aktuálny stav
 
 - Web: `index.html`.
-- Aktuálne živý dátový zdroj: TED Search API pre verejné zákazky so slovenským alebo českým kupujúcim.
+- Aktuálne overený produkčný zdroj: TED Search API pre verejné zákazky so slovenským alebo českým kupujúcim.
+- Pridaný importer `fetch_mpsv.py` pre oficiálny denný JSON export voľných pracovných miest MPSV/Úřadu práce ČR (`volna-mista.json.gz`); nasadenie čaká na úspešný beh GitHub Actions a kontrolu `jobs.json`.
 - Import: `fetch_tenders.py`.
 - Výstup: `tenders.json`.
 - Automatizácia: GitHub Actions každých 6 hodín; behy sú serializované.
@@ -41,7 +42,7 @@ Kompletný pracovný register zdrojov je v [SOURCE_REGISTER.md](SOURCE_REGISTER.
 
 
 - TED pokrýva európske verejné oznámenia, nie všetky národné zákazky.
-- České pracovné ponuky: oficiálny dataset MPSV/Národného katalógu otvorených dát je identifikovaný; treba overiť strojové sťahovanie, schému, licenciu a individuálne odkazy.
+- České pracovné ponuky: oficiálny JSON export MPSV je identifikovaný a jeho schéma aj podmienky užitia sú verejné. Dataset sa aktualizuje denne; obsahuje len schválené, zverejňované a neexpirované miesta. Importer používa referenčné číslo, profesiu, zamestnávateľa, lokalitu, mzdu, typ vzťahu a expiráciu; nezískava kontaktné údaje fyzických osôb. Detail sa otvára na pôvodnom portáli Úradu práce. Produkčný feed sa potvrdí až po úspešnom CI teste.
 - Slovenské pracovné ponuky: portál Služby zamestnanosti je identifikovaný; automatizované rozhranie pre pracovné portály je viazané na dohodu/poverenie s ÚPSVaR. Pred importom treba potvrdiť legálny a technický prístup.
 - Súkromné zákazky a subdodávky vyžadujú samostatné zdroje, licenčnú kontrolu a pravidlá proti duplicitám a podvodným inzerátom.
 - Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
