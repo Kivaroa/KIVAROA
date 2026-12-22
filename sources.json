@@ -119,12 +119,12 @@
           "id": "mpsv-job-vacancies",
           "name": "MPSV job vacancies open dataset",
           "type": "job_opportunity",
-          "status": "dataset_identified_validation_required",
+          "status": "connected",
           "url": "https://data.gov.cz/dataset?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00551023%2Fadb4b3fb85cd2e96ee508e4e5a78b567",
           "documentation": "https://data.gov.cz/",
           "access": "public_open_data_json",
-          "coverage": "Daily dataset of vacancies registered by the Czech Labour Office; confirm current download URL, schema, licence and record-level links.",
-          "notes": "Official National Data Catalog lists a JSON distribution and daily update frequency. Vacancy data may contain personal data; minimise it and verify licence and retention rules before import."
+          "coverage": "Verified daily official JSON feed of currently published, non-expired Czech Labour Office vacancies. Import produces job and brigade records and links to the official vacancy portal.",
+          "notes": "Verified by successful GitHub Actions run 51100240851; jobs.json generated with 38,966 records. The official dataset terms state it contains no personal data and is not protected by database rights. Record-level links are not exposed in the export, so records link to the official vacancy portal landing page. Continue monitoring schema and feed availability."
         },
         {
           "id": "prace-cz-brigades",
