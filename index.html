@@ -50,8 +50,8 @@ header{height:74px;border-bottom:1px solid var(--line);position:sticky;top:0;bac
 <div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">KIVAROA</div><h2 id="modalTitle" style="margin:3px 0">Modul</h2></div><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)};
-const state=JSON.parse(localStorage.getItem('kivaroa-demo')||'{}');state.goal=state.goal||{name:'Nové slúchadlá',target:250,saved:85};
-function save(){localStorage.setItem('kivaroa-demo',JSON.stringify(state));renderGoal()}
+let state={};try{state=JSON.parse(localStorage.getItem('kivaroa-demo')||'{}')||{}}catch(error){state={}}state.goal=state.goal&&typeof state.goal==='object'?state.goal:{name:'Nové slúchadlá',target:250,saved:85};state.goal.target=Math.max(1,Number(state.goal.target)||250);state.goal.saved=Math.max(0,Number(state.goal.saved)||0);state.goal.name=String(state.goal.name||'Môj cieľ');
+function save(){try{localStorage.setItem('kivaroa-demo',JSON.stringify(state))}catch(error){toast('Úložisko nie je dostupné. Zmeny sa nemusia zachovať.')}renderGoal()}
 function renderGoal(){const g=state.goal,p=Math.min(100,Math.round(g.saved/g.target*100));$('#goalName').textContent=g.name;$('#goalMeta').textContent=g.target+' € cieľ · '+g.saved+' € nasporené';$('#goalProgress').style.width=p+'%';$('#goalPercent').textContent=p+' % splnené'}
 renderGoal();
 const modules={
@@ -66,5 +66,7 @@ function openModule(key){const m=modules[key];if(!m)return;$('#modalEyebrow').te
 document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module)));$('#closeModal').onclick=()=>$('#modal').style.display='none';$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').style.display='none'});
 $('#askBtn').onclick=()=>{const q=$('#assistantPrompt').value.trim();if(!q){toast('Napíš, s čím potrebuješ pomôcť.');return}$('#modalEyebrow').textContent='KIVAROA AI';$('#modalTitle').textContent='Tvoje zadanie';$('#modalBody').innerHTML='<p class="sub">Toto je ukážka vstupu pre osobného asistenta. Skutočné AI odpovede pripojíme cez API v ďalšej fáze.</p><div class="output">'+q.replace(/</g,'&lt;')+'</div><p class="sub">KIVAROA bude vedieť pracovať s tvojimi uloženými preferenciami a prepájať jednotlivé moduly.</p>';$('#modal').style.display='flex'};
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>toast('Výber '+b.dataset.plan+' – platby zatiaľ nie sú aktivované.')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').style.display='none';if(e.key==='Enter'&&e.target.id==='assistantPrompt')$('#askBtn').click()});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline režim sa nepodarilo aktivovať.')))}
 </script>
 </body></html>
