@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 
-# Serialize feed refreshes to avoid concurrent calls to the rate-limited BZP API.
+# Serialize feed refreshes to avoid overlapping external source requests.
 concurrency:
   group: opportunity-feed
   cancel-in-progress: false
@@ -34,10 +34,6 @@ jobs:
         env:
           OUTPUT_FILE: tenders.json
         run: python fetch_tenders.py
-      - name: Fetch Polish national BZP notices
-        env:
-          OUTPUT_FILE: tenders.json
-        run: python fetch_bzp.py
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
