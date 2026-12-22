@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender Radar CEE</title>
+<meta name="description" content="Monitoring verejných zákaziek pre HVAC firmy na Slovensku, v Česku a Poľsku.">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#121923;--muted:#93a1b2;--line:#253243;--green:#73e0ad;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}
+.logo{font-weight:850;letter-spacing:.13em}.logo span{color:var(--green)}.tag{color:var(--muted);font-size:12px}
+.hero{padding:62px 0 36px;max-width:760px}.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.045em;margin:15px 0}
+.lead{font-size:18px;color:#b6c1ce;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:750;background:var(--green);color:#07120d}
+.btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 34px}
+.stat,.panel,.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat b{display:block;font-size:23px}.stat small,.muted{color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 14px}h2{font-size:24px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}
+select,input{background:#0d141d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px}
+.cards{display:grid;gap:12px}.tender{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}
+.tender h3{margin:0 0 8px;font-size:17px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tender p{color:#c4ced9;margin:10px 0}
+.tender a{color:var(--green);font-weight:700;text-decoration:none}.badge{display:inline-block;color:var(--green);border:1px solid #28543f;border-radius:30px;padding:3px 8px;font-size:11px;margin-bottom:8px}
+.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.price{font-size:34px;font-weight:850;margin:8px 0}.plan ul{padding-left:18px;color:#bdc8d4}.plan li{margin:7px 0}.plan .btn{margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:12px}
+.notice{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:700px){.stats,.pricing{grid-template-columns:1fr}.hero{padding-top:42px}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="nav"><div class="logo">TENDER<span>RADAR</span></div><div class="tag">CEE · HVAC PROCUREMENT MONITOR</div></header>
+<section class="hero">
+<div class="eyebrow">Slovensko · Česko · Poľsko</div>
+<h1>Verejné zákazky.<br><span style="color:var(--green)">Bez každodenného hľadania.</span></h1>
+<p class="lead">Monitoring verejných obstarávaní pre firmy z oblasti klimatizácie, vzduchotechniky a HVAC. Relevantné príležitosti na jednom mieste.</p>
+<div class="actions"><a class="btn" href="#ponuka">Pozrieť predplatné</a><a class="btn secondary" href="#zakazky">Ukážka zákaziek</a></div>
+<p class="notice">MVP prototyp. Dostupnosť a úplnosť údajov závisí od zdrojových registrov. Vždy si overte podmienky v pôvodnom oznámení.</p>
+</section>
+<section class="stats">
+<div class="stat"><b id="count">—</b><small>zákaziek v poslednom importe</small></div>
+<div class="stat"><b>3 krajiny</b><small>cieľové pokrytie</small></div>
+<div class="stat"><b>HVAC</b><small>prvý monitorovaný segment</small></div>
+</section>
+<section id="zakazky">
+<div class="sectionhead"><div><div class="eyebrow">Živý dátový feed</div><h2>Najnovšie príležitosti</h2></div>
+<div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option><option value="Poľsko">Poľsko</option></select><input id="q" placeholder="Hľadať v názve alebo zadávateľovi"></div></div>
+<div id="feed" class="cards"><div class="panel muted">Zatiaľ sa načítavajú údaje. Ak feed ešte nebol vygenerovaný, zobrazí sa po prvom spustení importu.</div></div>
+</section>
+<section id="ponuka">
+<div class="sectionhead"><div><div class="eyebrow">Jednoduché predplatné</div><h2>Vyberte si monitoring</h2></div></div>
+<div class="pricing">
+<article class="plan"><div class="eyebrow">Základný monitoring</div><h2>Basic</h2><div class="price">7,99 € <small>/ mesiac</small></div><ul><li>Jeden odbor HVAC</li><li>Vybraný trh</li><li>Denný prehľad nových zákaziek</li><li>Priame odkazy na zdroj</li></ul><a class="btn" href="#" data-payment="BASIC_PAYMENT_LINK">Vybrať Basic</a></article>
+<article class="plan"><div class="eyebrow">Rozšírený monitoring</div><h2>Plus</h2><div class="price">14,99 € <small>/ mesiac</small></div><ul><li>Slovensko, Česko a Poľsko</li><li>Viac HVAC podkategórií</li><li>AI zhrnutie a relevancia (neskôr)</li><li>Upozornenia a história (neskôr)</li></ul><a class="btn" href="#" data-payment="PLUS_PAYMENT_LINK">Vybrať Plus</a></article>
+</div><p class="notice">Platobné odkazy ešte nie sú nakonfigurované. Pred spustením predaja nahraďte zástupné hodnoty skutočnými Stripe Payment Links a doplňte obchodné a reklamačné informácie.</p>
+</section>
+<footer>© Tender Radar CEE · Verejné obstarávania sú poskytované ich pôvodnými vydavateľmi. Tender Radar nie je verejným obstarávateľom ani garantom úspechu v súťaži.</footer>
+</main>
+<script>
+let tenders=[];
+const countryNames={SVK:"Slovensko",CZE:"Česko",POL:"Poľsko"};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const c=document.querySelector("#country").value,q=document.querySelector("#q").value.toLowerCase();
+ const rows=tenders.filter(t=>(!c||t.country===c)&&(!q||(t.title+" "+t.buyer+" "+t.cpv).toLowerCase().includes(q)));
+ document.querySelector("#count").textContent=tenders.length;
+ document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="tender"><span class="badge">${esc(t.country)} · ${esc(t.cpv||"HVAC")}</span><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Publikované: ${esc(t.published||"—")}</span><span>Lehota: ${esc(t.deadline||"Neuvedená")}</span><span>Hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Pre otvorenie detailov a kontrolu podmienok použite pôvodné oznámenie.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener">Otvoriť pôvodné oznámenie ↗</a></article>`).join(""):'<div class="panel muted">Pre zvolené filtre sa nenašli zákazky. Skúste zmeniť vyhľadávanie alebo skontrolujte ďalší import.</div>';
+}
+document.querySelector("#country").addEventListener("change",render);document.querySelector("#q").addEventListener("input",render);
+document.querySelectorAll("[data-payment]").forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")==="#"){e.preventDefault();alert("Platobný odkaz ešte nie je nastavený.");}}));
+fetch("./tenders.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{tenders=d.tenders||[];render();}).catch(()=>{document.querySelector("#feed").innerHTML='<div class="panel muted">Dátový feed ešte nebol vygenerovaný. Spustite import podľa návodu v README.</div>';});
+</script></body></html>
