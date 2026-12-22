@@ -31,12 +31,12 @@ jobs:
         run: python fetch_tenders.py
       - name: Commit updated feed
         run: |
-          if git diff --quiet -- tenders.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add -f tenders.json
+          if git diff --cached --quiet -- tenders.json; then
             echo "No feed changes."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tenders.json
           git commit -m "Update opportunity feed"
           git push
