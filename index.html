@@ -130,11 +130,13 @@ document.querySelector("#audience").addEventListener("change",resetAndRender);
 document.querySelector("#q").addEventListener("input",resetAndRender);
 Promise.all([
  fetch("./tenders.json").then(r=>r.ok?r.json():{tenders:[]}),
- fetch("./jobs.json").then(r=>r.ok?r.json():{opportunities:[]})
-]).then(([tenderData,jobData])=>{
+ fetch("./jobs.json").then(r=>r.ok?r.json():{opportunities:[]}),
+ fetch("./nipez.json").then(r=>r.ok?r.json():{opportunities:[]})
+]).then(([tenderData,jobData,nipezData])=>{
  const publicTenders=Array.isArray(tenderData.tenders)?tenderData.tenders:[];
  const jobs=Array.isArray(jobData.opportunities)?jobData.opportunities:[];
- tenders=[...publicTenders,...jobs].sort((a,b)=>{
+ const nipez=Array.isArray(nipezData.opportunities)?nipezData.opportunities:[];
+ tenders=[...publicTenders,...jobs,...nipez].sort((a,b)=>{
  const dateA=Date.parse(a.published||a.updated||"")||0;
  const dateB=Date.parse(b.published||b.updated||"")||0;
  return dateB-dateA;
