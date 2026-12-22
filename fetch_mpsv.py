@@ -164,9 +164,12 @@ def main():
             if isinstance(municipality_ref, dict):
                 municipality = municipalities.get(str(municipality_ref.get("id", "")), "")
             location = municipality or address_text(item)
-            url = (item.get("urlAdresa") or "").strip()
-            if not url and portal_id:
-                url = f"https://up.gov.cz/volna-mista-v-cr#/volna-mista-detail/{portal_id}"
+            employer_url = (item.get("urlAdresa") or "").strip()
+            # urlAdresa points to the employer's website, not the MPSV vacancy detail.
+            url = (
+                f"https://up.gov.cz/volna-mista-v-cr#/volna-mista-detail/{portal_id}"
+                if portal_id else employer_url
+            )
 
             published = (item.get("datumVlozeni") or "")[:10]
             updated = (item.get("datumZmeny") or "")[:10]
@@ -190,6 +193,7 @@ def main():
                 "deadline": expiry or "",
                 "compensation": compensation,
                 "url": url or "https://up.gov.cz/volna-mista-v-cr",
+                "employer_url": employer_url,
                 "source": "MPSV / Úřad práce ČR",
                 "source_reference": reference,
                 "verification": "source_record",
