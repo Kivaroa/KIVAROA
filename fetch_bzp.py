@@ -67,8 +67,6 @@ def normalize(notice):
     raw_url = first(notice, "noticeUrl", "url", "href")
     if raw_url.startswith("/"):
         raw_url = "https://ezamowienia.gov.pl" + raw_url
-    if not raw_url and tender_id:
-        raw_url = "https://ezamowienia.gov.pl/mp-client/search/list/" + tender_id
     if not raw_url:
         raw_url = "https://ezamowienia.gov.pl/mo-client-board/bzp/lista-ogloszen/"
     identifier = "PL-BZP-" + (number or tender_id or str(abs(hash(json.dumps(notice, sort_keys=True)))))
