@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+# Serialize feed refreshes to avoid concurrent calls to the rate-limited BZP API.
+concurrency:
+  group: opportunity-feed
+  cancel-in-progress: false
+
 jobs:
   update-feed:
     runs-on: ubuntu-latest
