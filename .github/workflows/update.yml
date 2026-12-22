@@ -31,14 +31,17 @@ jobs:
           python -m pip install requests
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: Fetch public notices
+        continue-on-error: true
         env:
           OUTPUT_FILE: tenders.json
         run: python fetch_tenders.py
       - name: Fetch Czech Labour Office vacancies
+        if: always()
         env:
           OUTPUT_FILE: jobs.json
         run: python fetch_mpsv.py
       - name: Commit updated feed
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
