@@ -157,9 +157,12 @@ def main():
             wage_unit = wage_label or "Kč"
             compensation = ""
             if wage_from is not None or wage_to is not None:
-                low = str(wage_from) if wage_from is not None else "?"
-                high = str(wage_to) if wage_to is not None else "?"
-                compensation = f"{low}–{high} {wage_unit}"
+                if wage_from is not None and wage_to is not None:
+                    compensation = f"{wage_from}–{wage_to} {wage_unit}"
+                elif wage_from is not None:
+                    compensation = f"od {wage_from} {wage_unit}"
+                else:
+                    compensation = f"do {wage_to} {wage_unit}"
 
             place = item.get("mistoVykonuPrace") or {}
             municipality = ""
@@ -199,7 +202,7 @@ def main():
                 "source_reference": reference,
                 "verification": "source_record",
                 "summary": " · ".join(summary_parts) or "Pracovná ponuka z oficiálnej evidencie Úřadu práce ČR.",
-                "target_audience": [],
+                "target_audience": ["Brigádnik"] if opportunity_type == "brigade" else ["Zamestnanec"],
                 "suitable_for": suitable_for,
                 "employment_relationships": relation_labels,
                 "available_positions": item.get("pocetMist"),
