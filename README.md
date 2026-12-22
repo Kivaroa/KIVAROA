@@ -23,7 +23,7 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 - TED importer `fetch_tenders.py` vytvoril `tenders.json` s 998 oznámeniami; overené krajiny sú Slovensko a Česko.
 - Web načítava TED, MPSV a NIPEZ feedy; pri nedostupnom alebo zatiaľ nevygenerovanom NIPEZ feede pokračuje bez neho. Zoznam používa stránkovanie po 50 výsledkoch, aby sa desaťtisíce ponúk nevykresľovali naraz.
 - NIPEZ: pridaný streamovací importer `fetch_nipez.py` a samostatná mesačná GitHub Actions automatizácia. Import spracúva veľký JSON export postupne a ponecháva iba zákazky s aktívnou budúcou lehotou na podanie. Zdroj zostáva v stave testovania, kým neprejde prvým živým behom.
-- Automatizácia: GitHub Actions každých 6 hodín; behy sú serializované.
+- Automatizácia: pracovné ponuky MPSV sa obnovujú každých 6 hodín; verejné obstarávania z TED majú samostatný plán každé 3 dni o 04:17 UTC. NIPEZ export sa zatiaľ obnovuje mesačne podľa periodicity zdroja; po úspešnej validácii sa vyhodnotí ďalšia frekvencia. Beh jednotlivých feedov je serializovaný.
 - Poľsko a poľský BZP importer už nie sú súčasťou produktu ani automatizácie.
 - Pracovné ponuky, brigády, súkromné zákazky a subdodávky zatiaľ nie sú v live feede.
 
@@ -31,12 +31,12 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 
 Kompletný pracovný register zdrojov je v [SOURCE_REGISTER.md](SOURCE_REGISTER.md), strojovo čitateľný zoznam v [sources.json](sources.json).
 
-- TED a české MPSV sú aktuálne overené zdroje produkčného feedu. NIPEZ importer je implementovaný, čaká na prvú živú validáciu.
+- TED a české MPSV sú aktuálne overené zdroje produkčného feedu. TED sa obnovuje každé 3 dni. Slovenský ÚVO Open Data má potvrdený SPARQL katalóg a funkčné JSON distribúcie; eForms parser a výber otvorených lehôt sa ešte pripravujú. NIPEZ importer je implementovaný, čaká na prvú živú validáciu.
 - České MPSV/Národní katalog otevřených dat: oficiálny JSON dataset bol úspešne importovaný a overený. Záznamy sa odkazujú na portál Úradu práce, pretože export neposkytuje overený stabilný detailný odkaz na každú ponuku.
 - Slovenské Služby zamestnanosti/ÚPSVaR: vyžiadať technickú špecifikáciu a dohodu/poverenie pre API.
 - Profesia, Brigada.sk, Práce.cz a Jobs.cz: preveriť partnerské exporty alebo API.
 - Bazoš SK/CZ, Sbazar, 123dopyt, MojeDopyty, ePoptávka a AAAPoptávka: potenciálne zdroje inzerátov a dopytov; automatický import až po potvrdení súhlasu/licencie a podmienok ďalšieho zobrazovania.
-- České NIPEZ Open Data: importér používa oficiálny mesačný JSON export; strojové spracovanie je smerované na Open Data, nie na používateľské API. Export agreguje verejné údaje z VVZ, NEN, Tender arena a TENDERMARKET.
+- České NIPEZ Open Data: importér používa oficiálny mesačný JSON export; strojové spracovanie je smerované na Open Data, nie na používateľské API. Zdrojový export sa publikuje mesačne, preto je aktuálne plánovaný mesačný import. Export agreguje verejné údaje z VVZ, NEN, Tender arena a TENDERMARKET.
 - Verejná dostupnosť stránky nie je automatickým povolením na scraping alebo ďalšie publikovanie. Neobchádzať CAPTCHA, prihlásenie ani technické obmedzenia.
 - Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
 
