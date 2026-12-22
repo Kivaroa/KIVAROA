@@ -119,8 +119,8 @@ installButton.addEventListener('click',async()=>{
  $('#modalEyebrow').textContent='KIVAROA APP';
  $('#modalTitle').textContent='Pridaj KIVAROA na plochu';
  const instructions=isIOS
- ? '<p>1. Otvor KIVAROA v Safari.</p><p>2. Ťukni na tlačidlo <strong>Zdieľať</strong> (ikona štvorca so šípkou).</p><p>3. Vyber <strong>Pridať na plochu</strong>.</p><p>4. Potvrď tlačidlom <strong>Pridať</strong>.</p>'
- : '<p>V menu prehliadača vyber <strong>Nainštalovať aplikáciu</strong> alebo <strong>Pridať na plochu</strong>.</p><p>Ak sa táto možnosť nezobrazuje, otvor stránku v Chrome alebo Edge a skús to znova.</p>';
+ ? '<p><strong>iPhone / iPad – Safari</strong></p><p>1. Otvor KIVAROA v Safari.</p><p>2. Ťukni na <strong>Zdieľať</strong> (štvorec so šípkou).</p><p>3. Vyber <strong>Pridať na plochu</strong>.</p><p>4. Potvrď tlačidlom <strong>Pridať</strong>.</p>'
+ : '<p><strong>Android – Google Chrome</strong></p><p>1. Otvor KIVAROA v Chrome.</p><p>2. Ťukni na menu <strong>⋮</strong> vpravo hore.</p><p>3. Vyber <strong>Nainštalovať aplikáciu</strong>. Ak túto možnosť nevidíš, vyber <strong>Pridať na plochu</strong>.</p><p>4. Potvrď inštaláciu.</p><p><strong>Samsung Internet:</strong> menu <strong>☰</strong> → <strong>Pridať stránku do</strong> → <strong>Domovská obrazovka</strong>.</p>';
  $('#modalBody').innerHTML='<p class="sub">KIVAROA je webová aplikácia, ktorú si môžeš pridať na domovskú obrazovku a spúšťať samostatne.</p><div class="output">'+instructions+'</div>';
  $('#modal').style.display='flex';
 });
