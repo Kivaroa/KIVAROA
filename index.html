@@ -1,71 +1,80 @@
 <!doctype html>
 <html lang="sk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tender Radar CEE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender Radar CEE | Obchodné príležitosti</title>
 <meta name="description" content="Prehľad verejných zákaziek a obchodných príležitostí na Slovensku, v Česku a Poľsku.">
 <style>
-:root{color-scheme:dark;--bg:#0b0f14;--panel:#121923;--muted:#93a1b2;--line:#253243;--green:#73e0ad;--white:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}
-.logo{font-weight:850;letter-spacing:.13em}.logo span{color:var(--green)}.tag{color:var(--muted);font-size:12px}
-.hero{padding:62px 0 36px;max-width:760px}.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.045em;margin:15px 0}
-.lead{font-size:18px;color:#b6c1ce;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-block;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:750;background:var(--green);color:#07120d}
+:root{color-scheme:dark;--bg:#090d12;--panel:#111923;--muted:#91a0b1;--line:#253241;--accent:#78e3b1;--white:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:26px 22px 64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.logo{font-size:17px;font-weight:850;letter-spacing:.13em}.logo span{color:var(--accent)}
+.navnote{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:76px 0 38px;max-width:790px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(42px,6.6vw,72px);line-height:1.02;letter-spacing:-.05em;margin:16px 0 18px}
+.lead{max-width:670px;font-size:18px;color:#b9c4cf;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--accent);color:#07120d;text-decoration:none;font-weight:750}
 .btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 34px}
-.stat,.panel,.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat b{display:block;font-size:23px}.stat small,.muted{color:var(--muted)}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 14px}h2{font-size:24px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}
-select,input{background:#0d141d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px}
-.cards{display:grid;gap:12px}.tender{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}
-.tender h3{margin:0 0 8px;font-size:17px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tender p{color:#c4ced9;margin:10px 0}
-.tender a{color:var(--green);font-weight:700;text-decoration:none}.badge{display:inline-block;color:var(--green);border:1px solid #28543f;border-radius:30px;padding:3px 8px;font-size:11px;margin-bottom:8px}
-.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.price{font-size:34px;font-weight:850;margin:8px 0}.plan ul{padding-left:18px;color:#bdc8d4}.plan li{margin:7px 0}.plan .btn{margin-top:10px}
-footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:12px}
-.notice{color:var(--muted);font-size:12px;margin-top:10px}
-@media(max-width:700px){.stats,.pricing{grid-template-columns:1fr}.hero{padding-top:42px}.sectionhead{align-items:start;flex-direction:column}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 54px}
+.stat,.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}
+.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 16px}
+h2{font-size:25px;letter-spacing:-.025em;margin:3px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+select,input{background:#0d141c;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}
+input{min-width:230px}.feed{display:grid;gap:11px}
+.item h3{font-size:17px;line-height:1.35;margin:0 0 9px}.meta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.pill{display:inline-block;border:1px solid #285540;color:var(--accent);border-radius:30px;padding:3px 9px;font-size:11px;margin-bottom:9px}
+.item p{color:#c3ccd5;margin:10px 0}.item a{color:var(--accent);font-weight:700;text-decoration:none}
+.empty{color:var(--muted);padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.info{margin-top:42px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.info p{color:#b9c4cf;margin:7px 0 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.hero{padding:52px 0 28px}.stats{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.filters{width:100%}.filters select,.filters input{width:100%}.navnote{display:none}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="nav"><div class="logo">TENDER<span>RADAR</span></div><div class="tag">CEE · OPPORTUNITY MONITOR</div></header>
+<body>
+<main class="wrap">
+<header><div class="logo">TENDER<span>RADAR</span></div><div class="navnote">Central Europe · Business opportunities</div></header>
 <section class="hero">
 <div class="eyebrow">Slovensko · Česko · Poľsko</div>
-<h1>Príležitosti na jednom mieste.<br><span style="color:var(--green)">Bez každodenného hľadania.</span></h1>
-<p class="lead">Agregátor verejných zákaziek, súkromných dopytov, subdodávok a pracovných príležitostí. Začíname verejnými oznámeniami z troch krajín.</p>
-<div class="actions"><a class="btn" href="#ponuka">Pozrieť predplatné</a><a class="btn secondary" href="#zakazky">Ukážka zákaziek</a></div>
-<p class="notice">MVP prototyp. Dostupnosť a úplnosť údajov závisí od zdrojových registrov. Vždy si overte podmienky v pôvodnom oznámení.</p>
+<h1>Obchodné príležitosti.<br><span style="color:var(--accent)">Jasne a na jednom mieste.</span></h1>
+<p class="lead">Vyhľadávajte zákazky a príležitosti na spoluprácu v regióne strednej Európy. Menej manuálneho hľadania. Viac času na obchod.</p>
+<div class="actions"><a class="btn" href="#prilezitosti">Zobraziť príležitosti</a><a class="btn secondary" href="#ako-to-funguje">Ako platforma funguje</a></div>
 </section>
 <section class="stats">
-<div class="stat"><b id="count">—</b><small>verejných oznámení v poslednom importe</small></div>
-<div class="stat"><b>3 krajiny</b><small>cieľové pokrytie</small></div>
-<div class="stat"><b>TED</b><small>aktuálne napojený zdroj</small></div>
+<div class="stat"><strong id="count">—</strong><span>zverejnených príležitostí v aktuálnom prehľade</span></div>
+<div class="stat"><strong>3 krajiny</strong><span>Slovensko, Česko a Poľsko</span></div>
+<div class="stat"><strong>Priebežne</strong><span>aktualizovaný prehľad</span></div>
 </section>
-<section id="zakazky">
-<div class="sectionhead"><div><div class="eyebrow">Živý dátový feed</div><h2>Najnovšie príležitosti</h2></div>
-<div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option><option value="Poľsko">Poľsko</option></select><input id="q" placeholder="Hľadať v názve alebo zadávateľovi"></div></div>
-<div id="feed" class="cards"><div class="panel muted">Zatiaľ sa načítavajú údaje. Ak feed ešte nebol vygenerovaný, zobrazí sa po prvom spustení importu.</div></div>
+<section id="prilezitosti">
+<div class="sectionhead"><div><div class="eyebrow">Aktuálny prehľad</div><h2>Najnovšie príležitosti</h2></div>
+<div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option><option value="Poľsko">Poľsko</option></select><input id="q" placeholder="Hľadať zákazku alebo zadávateľa"></div></div>
+<div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div>
 </section>
-<section id="ponuka">
-<div class="sectionhead"><div><div class="eyebrow">Jednoduché predplatné</div><h2>Vyberte si monitoring</h2></div></div>
-<div class="pricing">
-<article class="plan"><div class="eyebrow">Základný monitoring</div><h2>Basic</h2><div class="price">7,99 € <small>/ mesiac</small></div><ul><li>Základný monitoring vybraných kategórií</li><li>Vybraný trh</li><li>Denný prehľad nových zákaziek</li><li>Priame odkazy na zdroj</li></ul><a class="btn" href="#" data-payment="BASIC_PAYMENT_LINK">Vybrať Basic</a></article>
-<article class="plan"><div class="eyebrow">Rozšírený monitoring</div><h2>Plus</h2><div class="price">14,99 € <small>/ mesiac</small></div><ul><li>Slovensko, Česko a Poľsko</li><li>Rozšírené kategórie a filtre</li><li>AI zhrnutie a relevancia (neskôr)</li><li>Upozornenia a história (neskôr)</li></ul><a class="btn" href="#" data-payment="PLUS_PAYMENT_LINK">Vybrať Plus</a></article>
-</div><p class="notice">Platobné odkazy ešte nie sú nakonfigurované. Pred spustením predaja nahraďte zástupné hodnoty skutočnými Stripe Payment Links a doplňte obchodné a reklamačné informácie.</p>
+<section class="info" id="ako-to-funguje">
+<div class="eyebrow">O platforme</div>
+<h2>Jedno miesto na vyhľadávanie nových zákaziek.</h2>
+<p>Tender Radar CEE zhromažďuje obchodné príležitosti z viacerých oblastí a krajín. Aktuálne je dostupný prehľad verejných zákaziek. Ďalšie kategórie a súkromné dopyty budú dopĺňané postupne.</p>
 </section>
-<footer>© Tender Radar CEE · Verejné obstarávania sú poskytované ich pôvodnými vydavateľmi. Tender Radar nie je verejným obstarávateľom ani garantom úspechu v súťaži.</footer>
+<footer>© Tender Radar CEE. Informácie o každej príležitosti si pred obchodným rozhodnutím overte v jej pôvodnom oznámení.</footer>
 </main>
 <script>
 let tenders=[];
-const countryNames={SVK:"Slovensko",CZE:"Česko",POL:"Poľsko"};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
- const c=document.querySelector("#country").value,q=document.querySelector("#q").value.toLowerCase();
- const rows=tenders.filter(t=>(!c||t.country===c)&&(!q||(t.title+" "+t.buyer+" "+t.cpv).toLowerCase().includes(q)));
+ const country=document.querySelector("#country").value;
+ const q=document.querySelector("#q").value.toLowerCase();
+ const rows=tenders.filter(t=>(!country||t.country===country)&&(!q||[t.title,t.buyer,t.cpv].join(" ").toLowerCase().includes(q)));
  document.querySelector("#count").textContent=tenders.length;
- document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="tender"><span class="badge">${esc(t.country)} · ${esc(t.opportunity_type==="public_tender"?"Verejná zákazka":(t.cpv||"Príležitosť"))}</span><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Publikované: ${esc(t.published||"—")}</span><span>Lehota: ${esc(t.deadline||"Neuvedená")}</span><span>Hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Pre otvorenie detailov a kontrolu podmienok použite pôvodné oznámenie.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener">Otvoriť pôvodné oznámenie ↗</a></article>`).join(""):'<div class="panel muted">Pre zvolené filtre sa nenašli zákazky. Skúste zmeniť vyhľadávanie alebo skontrolujte ďalší import.</div>';
+ document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><span class="pill">${esc(t.country)} · Verejná zákazka</span><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span><span>Predpokladaná hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Zobraziť detail zákazky ↗</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
 }
-document.querySelector("#country").addEventListener("change",render);document.querySelector("#q").addEventListener("input",render);
-document.querySelectorAll("[data-payment]").forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")==="#"){e.preventDefault();alert("Platobný odkaz ešte nie je nastavený.");}}));
-fetch("./tenders.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{tenders=d.tenders||[];render();}).catch(()=>{document.querySelector("#feed").innerHTML='<div class="panel muted">Dátový feed ešte nebol vygenerovaný. Spustite import podľa návodu v README.</div>';});
-</script></body></html>
+document.querySelector("#country").addEventListener("change",render);
+document.querySelector("#q").addEventListener("input",render);
+fetch("./tenders.json").then(r=>{if(!r.ok)throw new Error("feed unavailable");return r.json();}).then(d=>{tenders=Array.isArray(d.tenders)?d.tenders:[];render();}).catch(()=>{document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';});
+</script>
+</body>
+</html>
