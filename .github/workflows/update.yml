@@ -12,7 +12,7 @@ permissions:
 
 # Serialize feed refreshes to avoid overlapping external source requests.
 concurrency:
-  group: opportunity-feed
+  group: shared-feed-refresh
   cancel-in-progress: false
 
 jobs:
