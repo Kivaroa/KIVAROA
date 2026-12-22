@@ -1,23 +1,37 @@
-# Tender Radar CEE
+# Tender Radar
 
-Agregátor obchodných príležitostí pre Slovensko, Česko a Poľsko. Cieľom je postupne zhromažďovať verejné zákazky, súkromné dopyty, subdodávky a pracovné príležitosti.
+Platforma na vyhľadávanie práce, brigád a obchodných príležitostí na Slovensku a v Česku.
+
+## Produktový zámer
+
+Jedno miesto, kde si používateľ vyberie podľa toho, čo hľadá a v akej pozícii vystupuje:
+
+- Práca – plný a skrátený úväzok.
+- Brigády – krátkodobá, sezónna a príležitostná práca.
+- Verejné zákazky – obstarávania a výzvy.
+- Súkromné zákazky – dopyty firiem a zákazníkov na dodanie služby alebo realizáciu.
+- Subdodávky – firmy hľadajúce živnostníkov a dodávateľov.
+- Externá spolupráca – freelance a B2B spolupráce.
+
+Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a firma.
 
 ## Aktuálny stav
 
-- Web: `index.html` v koreňovom priečinku.
-- Import: `fetch_tenders.py` získava aktívne verejné oznámenia z TED za posledných 45 dní.
-- Krajiny v aktuálnom TED importe: Slovensko, Česko, Poľsko.
-- Automatizácia: `.github/workflows/update.yml` je nastavená na spustenie každých 6 hodín.
-- Výstup: `tenders.json` v koreňovom priečinku, ktorý načítava web.
-- Platby ani používateľské účty nie sú zapojené.
+- Web: `index.html`.
+- Aktuálne živý dátový zdroj: TED Search API pre verejné zákazky so slovenským alebo českým kupujúcim.
+- Import: `fetch_tenders.py`.
+- Výstup: `tenders.json`.
+- Automatizácia: GitHub Actions každých 6 hodín; behy sú serializované.
+- Poľsko a poľský BZP importer už nie sú súčasťou produktu ani automatizácie.
+- Pracovné ponuky, brigády, súkromné zákazky a subdodávky zatiaľ nie sú v live feede.
 
-## Dôležité obmedzenia
+## Zdrojové pokrytie a obmedzenia
 
-1. TED pokrýva európske verejné oznámenia, nie všetky národné zákazky ani súkromné dopyty.
-2. Aktuálny import má limit 1 000 záznamov na jedno spustenie.
-3. Súkromné zákazky, subdodávky a pracovné príležitosti zatiaľ nie sú napojené.
-4. Údaje treba overiť v pôvodnom zdroji. Tender Radar negarantuje úplnosť ani výsledok obstarávania.
-5. Pred komerčným spustením treba doplniť národné registre, ďalšie zdroje, právne dokumenty a používateľské účty.
+- TED pokrýva európske verejné oznámenia, nie všetky národné zákazky.
+- České pracovné ponuky: oficiálny dataset MPSV/Národného katalógu otvorených dát je identifikovaný; treba overiť strojové sťahovanie, schému, licenciu a individuálne odkazy.
+- Slovenské pracovné ponuky: portál Služby zamestnanosti je identifikovaný; automatizované rozhranie pre pracovné portály je viazané na dohodu/poverenie s ÚPSVaR. Pred importom treba potvrdiť legálny a technický prístup.
+- Súkromné zákazky a subdodávky vyžadujú samostatné zdroje, licenčnú kontrolu a pravidlá proti duplicitám a podvodným inzerátom.
+- Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
 
 ## Lokálne spustenie
 
@@ -31,20 +45,6 @@ python -m http.server 8000
 
 Potom otvorte `http://localhost:8000`.
 
-## Automatizácia
-
-GitHub Actions spúšťa import podľa plánu v `.github/workflows/update.yml`. Workflow zapisuje výsledok do `tenders.json` a commitne zmeny, ak sa feed zmenil.
-
 ## Monetizácia — zatiaľ neaktívna
 
-Plánované ceny:
-- Basic: 7,99 € mesačne
-- Plus: 14,99 € mesačne
-
-Stripe, platobné odkazy a kontrola prístupu nie sú nastavené. Žiadne platby sa momentálne nevyberajú.
-
-## Technické zdroje
-
-- TED Search API: https://docs.ted.europa.eu/api/latest/search.html
-- TED API endpoint: https://api.ted.europa.eu/v3/notices/search
-- TED Developer Corner: https://ted.europa.eu/en/simap/developers-corner-for-reusers
+Plánované úrovne na webe: FREE 0 €, PRO 9,90 €/mesiac, BUSINESS 24,90 €/mesiac. Účty a platby nie sú nastavené; nič sa neúčtuje.
