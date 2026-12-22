@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trip Radar | Objav výlety za lepšie ceny</title>
+<title>KIVAROA | Objav výlety za lepšie ceny</title>
 <meta name="description" content="Objav cenovo dostupné výlety, city breaky a dovolenky podľa rozpočtu, termínu a miesta odchodu.">
 <meta name="theme-color" content="#17211e">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Trip Radar">
+<meta name="apple-mobile-web-app-title" content="KIVAROA">
 <style>
 :root{--lime:#c8f36a;--lime-dark:#a8dc42;--ink:#17201d;--muted:#69736e;--line:#e7ebe5;--paper:#fff;--soft:#f5f8f1;--dark:#17211e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 25px}
@@ -26,7 +26,7 @@ main{padding-bottom:65px}.section{padding:58px 0 0}.section-head{display:flex;ju
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="brand" href="#">trip<span>radar</span></a><nav><a href="#objav">Objavovať</a><a href="#ako">Ako to funguje</a><a class="nav-cta" href="#hladat">Nájsť výlet</a><button class="install-btn" id="installBtn" type="button">Inštalovať appku</button></nav></div></header>
+<header><div class="wrap head"><a class="brand" href="#">kiva<span>roa</span></a><nav><a href="#objav">Objavovať</a><a href="#ako">Ako to funguje</a><a class="nav-cta" href="#hladat">Nájsť výlet</a><button class="install-btn" id="installBtn" type="button">Inštalovať appku</button></nav></div></header>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Cestuj viac. Plať menej.</div><h1>Veľké zážitky.<br><span>Malý rozpočet.</span></h1><p>Objav mestá, víkendové úteky a krátke dovolenky, ktoré dávajú zmysel aj tvojej peňaženke. Ty nastavíš rozpočet. My nájdeme možnosti.</p></div><div class="hero-visual" role="img" aria-label="Ilustračná horská krajina"><div class="sun"></div><div class="mountain"></div><div class="visual-copy"><strong>Next stop: anywhere.</strong><span>Europe is closer than you think.</span></div></div></div></section>
 <div class="wrap search-wrap" id="hladat"><section class="search-card"><div class="search-top"><h2>Kam sa zmestíš so svojím rozpočtom?</h2><small>Vyhľadávanie ponúk pripravujeme</small></div><div class="tabs" aria-label="Typ výletu"><button class="tab active" type="button">Všetky výlety</button><button class="tab" type="button">Víkendové úteky</button><button class="tab" type="button">Mestá</button><button class="tab" type="button">More</button><button class="tab" type="button">Príroda</button></div><form id="tripSearch"><div class="fields">
 <div class="field"><label for="origin">ODCHOD Z</label><select id="origin"><option>Bratislava</option><option>Viedeň</option><option>Budapešť</option><option>Praha</option><option>Košice</option><option>Ľubovoľné miesto</option></select></div>
@@ -36,16 +36,16 @@ main{padding-bottom:65px}.section{padding:58px 0 0}.section-head{display:flex;ju
 <button class="go" type="submit">Hľadať výlet →</button>
 </div><div class="search-note">Zatiaľ ide o návrh vyhľadávania. Živé ceny, dostupnosť a rezervácie ešte nie sú pripojené.</div><div class="notice" id="notice" role="status"></div></form></section><section id="results" class="section" style="padding-top:28px;display:none"><div class="section-head"><div><div class="eyebrow">Podľa tvojich kritérií</div><h2 id="resultsTitle">Nápady na výlet</h2></div><p id="resultsMeta"></p></div><div class="categories" id="resultsGrid"></div></section>
 <section id="saved" class="section" style="display:none"><div class="section-head"><div><div class="eyebrow">Tvoje uložené miesta</div><h2>Obľúbené výlety</h2></div></div><div class="categories" id="savedGrid"></div></section></div>
-<main class="wrap"><section class="section" id="objav"><div class="section-head"><div><div class="eyebrow">Nájdi svoju ďalšiu cestu</div><h2>Čo máš dnes chuť objaviť?</h2></div><p>Vyber si štýl cestovania. Trip Radar bude hľadať kombinácie dopravy a pobytu podľa tvojho rozpočtu.</p></div><div class="categories">
+<main class="wrap"><section class="section" id="objav"><div class="section-head"><div><div class="eyebrow">Nájdi svoju ďalšiu cestu</div><h2>Čo máš dnes chuť objaviť?</h2></div><p>Vyber si štýl cestovania. KIVAROA bude hľadať kombinácie dopravy a pobytu podľa tvojho rozpočtu.</p></div><div class="categories">
 <a class="category" href="#hladat"><div class="photo city"><span class="photo-label">Mestá a kultúra</span></div><div class="category-body"><strong>City break</strong><p>Nové uličky, jedlo a mestská energia.</p><div class="category-foot"><span>Krátke pobyty</span><span class="arrow">Preskúmať →</span></div></div></a>
 <a class="category" href="#hladat"><div class="photo coast"><span class="photo-label">Slnko a more</span></div><div class="category-body"><strong>Plážové úteky</strong><p>Vypni hlavu pri mori aj na pár dní.</p><div class="category-foot"><span>Oddych</span><span class="arrow">Preskúmať →</span></div></div></a>
 <a class="category" href="#hladat"><div class="photo mountain"><span class="photo-label">Hory a príroda</span></div><div class="category-body"><strong>Prírodné dobrodružstvo</strong><p>Výhľady, chodníky a čerstvý vzduch.</p><div class="category-foot"><span>Aktívny oddych</span><span class="arrow">Preskúmať →</span></div></div></a>
 <a class="category" href="#hladat"><div class="photo weekend"><span class="photo-label">Rýchly únik</span></div><div class="category-body"><strong>Víkendové úteky</strong><p>Využi voľné dni na malú zmenu.</p><div class="category-foot"><span>2–4 dni</span><span class="arrow">Preskúmať →</span></div></div></a>
 </div></section>
 <section class="feature"><div><div class="eyebrow">Tvoj rozpočet určuje smer</div><h2>Nemusíš vedieť kam. Stačí vedieť koľko.</h2><p>Vyberieš odchodové mesto, termín a maximálny rozpočet. Cieľom je ukázať ti reálne možnosti, nie náhodný zoznam destinácií.</p></div><a href="#hladat">Nastaviť rozpočet →</a></section>
-<section class="section" id="ako"><div class="section-head"><div><div class="eyebrow">Jednoducho a prehľadne</div><h2>Ako Trip Radar funguje</h2></div></div><div class="steps"><article class="step"><div class="step-number">01</div><h3>Nastav si parametre</h3><p>Vyber miesto odchodu, termín a sumu, ktorú chceš minúť.</p></article><article class="step"><div class="step-number">02</div><h3>Porovnaj výlety</h3><p>Uvidíš možnosti dopravy a ubytovania zoradené podľa ceny.</p></article><article class="step"><div class="step-number">03</div><h3>Rezervuj u partnera</h3><p>Po výbere ponuky dokončíš rezerváciu priamo u dopravcu alebo ubytovania.</p></article></div></section></main>
+<section class="section" id="ako"><div class="section-head"><div><div class="eyebrow">Jednoducho a prehľadne</div><h2>Ako KIVAROA funguje</h2></div></div><div class="steps"><article class="step"><div class="step-number">01</div><h3>Nastav si parametre</h3><p>Vyber miesto odchodu, termín a sumu, ktorú chceš minúť.</p></article><article class="step"><div class="step-number">02</div><h3>Porovnaj výlety</h3><p>Uvidíš možnosti dopravy a ubytovania zoradené podľa ceny.</p></article><article class="step"><div class="step-number">03</div><h3>Rezervuj u partnera</h3><p>Po výbere ponuky dokončíš rezerváciu priamo u dopravcu alebo ubytovania.</p></article></div></section></main>
 <nav class="bottom-nav" aria-label="Hlavná navigácia"><a href="#">⌂<span>Domov</span></a><a href="#objav">⌕<span>Objavovať</span></a><a href="#hladat">＋<span>Hľadať</span></a><a href="#saved">♥<span>Uložené</span></a></nav>
-<footer class="wrap"><span>© 2026 Trip Radar</span><span>Nezávislý cestovateľský portál. Rezervácie budú prebiehať u externých partnerov.</span></footer>
+<footer class="wrap"><span>© 2026 KIVAROA</span><span>Nezávislý cestovateľský portál. Rezervácie budú prebiehať u externých partnerov.</span></footer>
 <script>
 const trips=[
 {id:"budapest",name:"Budapešť",country:"Maďarsko",type:"city",tag:"Mesto",desc:"Termálne kúpele, Dunaj a živé centrum.",query:"lacné cestovanie Bratislava Budapešť doprava ubytovanie"},
@@ -58,7 +58,7 @@ const trips=[
 {id:"krakow",name:"Krakov",country:"Poľsko",type:"weekend",tag:"Víkend",desc:"Historické centrum a skvelá gastronómia.",query:"lacná doprava Bratislava Krakov ubytovanie"}
 ];
 const grid=document.getElementById("resultsGrid"),results=document.getElementById("results"),saved=document.getElementById("saved"),savedGrid=document.getElementById("savedGrid");
-let activeType="all",lastSearch=null;let favorites=JSON.parse(localStorage.getItem("tripRadarFavorites")||"[]");
+let activeType="all",lastSearch=null;let favorites=JSON.parse(localStorage.getItem("kivaroaFavorites")||"[]");
 function card(t){const isSaved=favorites.includes(t.id);const q=encodeURIComponent(t.query+" "+(lastSearch?.origin||"Bratislava"));return '<article class="category"><div class="photo '+(t.type==="coast"?"coast":t.type==="nature"?"mountain":t.type==="weekend"?"weekend":"city")+'"><span class="photo-label">'+t.tag+'</span></div><div class="category-body"><strong>'+t.name+'</strong><p>'+t.desc+'</p><div class="category-foot"><span>'+t.country+'</span><button type="button" data-save="'+t.id+'" style="border:0;background:none;color:#709b1c;font-weight:800;cursor:pointer">'+(isSaved?"♥ Uložené":"♡ Uložiť")+'</button></div><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+q+'" style="display:block;margin-top:12px;background:#c8f36a;color:#17211e;text-align:center;padding:10px;border-radius:8px;font-size:12px;font-weight:850">Overiť aktuálne ceny ↗</a></div></article>'}
 function renderResults(){if(!lastSearch)return;const filtered=trips.filter(t=>activeType==="all"||t.type===activeType);grid.innerHTML=filtered.map(card).join("");results.style.display="block";document.getElementById("resultsTitle").textContent=filtered.length?"Destinácie, ktoré môžeš preskúmať":"Žiadne destinácie v tejto kategórii";document.getElementById("resultsMeta").textContent="Odchod: "+lastSearch.origin+" · Rozpočet: do "+lastSearch.budget+" € / osoba. Ceny overíš u poskytovateľov.";bindSave();results.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderSaved(){savedGrid.innerHTML=trips.filter(t=>favorites.includes(t.id)).map(card).join("")||'<p style="color:#748078">Zatiaľ nemáš uložené destinácie.</p>';saved.style.display="block";bindSave();saved.scrollIntoView({behavior:"smooth",block:"start"})}
