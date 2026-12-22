@@ -31,14 +31,14 @@ New accounts receive 20 welcome credits.
 | Action | Cost |
 |---|---:|
 | Daily meal plan | 5 KC |
-| Weekly meal plan | 18 KC |
+| Weekly meal plan | 20 KC |
 | Meal edit | 2 KC |
 | Workout plan | 12 KC |
 | Budget analysis | 8 KC |
 | Daily plan | 3 KC |
 | Complex AI task | from 10 KC |
 
-The deployed Food & Nutrition Edge Function currently charges 18 KC for a weekly meal plan. Other action prices are product rules to implement as their modules become AI-enabled.
+The deployed Food & Nutrition Edge Function currently charges 20 KC for a weekly meal plan. Other action prices are product rules to implement as their modules become AI-enabled.
 
 ## Current implementation
 
@@ -49,7 +49,7 @@ The `rebrand-life-assistant` branch contains:
 - Supabase Postgres tables protected by Row Level Security;
 - credit wallets, transaction ledger and a 20 KC signup bonus;
 - server-side credit transaction RPC with idempotency protection;
-- deployed `generate-food-plan` Edge Function, which validates the signed-in user, charges 18 KC, generates a structured 7-day meal plan and refunds credits if generation or saving fails;
+- deployed `generate-food-plan` Edge Function, which validates the signed-in user, charges 20 KC, generates a structured 7-day meal plan and refunds credits if generation or saving fails;
 - local demo savings goal and manual budget calculator.
 
 The credit pack checkout is not connected yet. Fitness, Smart Shopping, Smart Finance, Smart Goals, Daily Planner and the general assistant are not yet backed by production AI workflows. Smart Shopping does not retrieve live prices.
