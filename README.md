@@ -27,6 +27,19 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 
 ## Zdrojové pokrytie a obmedzenia
 
+Kompletný pracovný register zdrojov je v [SOURCE_REGISTER.md](SOURCE_REGISTER.md), strojovo čitateľný zoznam v [sources.json](sources.json).
+
+- TED je jediný aktuálne pripojený a používaný zdroj produkčného feedu.
+- České MPSV/Národní katalog otevřených dat: identifikovaný JSON dataset pracovných miest; pred importom overiť distribúciu, schému, licenciu, detailné odkazy a minimalizáciu osobných údajov.
+- Slovenské Služby zamestnanosti/ÚPSVaR: vyžiadať technickú špecifikáciu a dohodu/poverenie pre API.
+- Profesia, Brigada.sk, Práce.cz a Jobs.cz: preveriť partnerské exporty alebo API.
+- Bazoš SK/CZ, Sbazar, 123dopyt, MojeDopyty, ePoptávka a AAAPoptávka: potenciálne zdroje inzerátov a dopytov; automatický import až po potvrdení súhlasu/licencie a podmienok ďalšieho zobrazovania.
+- ÚVO a NIPEZ: preveriť národné otvorené dáta a strojovo čitateľné exporty.
+- Verejná dostupnosť stránky nie je automatickým povolením na scraping alebo ďalšie publikovanie. Neobchádzať CAPTCHA, prihlásenie ani technické obmedzenia.
+- Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
+
+
+
 - TED pokrýva európske verejné oznámenia, nie všetky národné zákazky.
 - České pracovné ponuky: oficiálny dataset MPSV/Národného katalógu otvorených dát je identifikovaný; treba overiť strojové sťahovanie, schému, licenciu a individuálne odkazy.
 - Slovenské pracovné ponuky: portál Služby zamestnanosti je identifikovaný; automatizované rozhranie pre pracovné portály je viazané na dohodu/poverenie s ÚPSVaR. Pred importom treba potvrdiť legálny a technický prístup.
