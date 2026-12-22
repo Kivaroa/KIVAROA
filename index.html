@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tender Radar CEE</title>
-<meta name="description" content="Monitoring verejných zákaziek pre HVAC firmy na Slovensku, v Česku a Poľsku.">
+<meta name="description" content="Prehľad verejných zákaziek a obchodných príležitostí na Slovensku, v Česku a Poľsku.">
 <style>
 :root{color-scheme:dark;--bg:#0b0f14;--panel:#121923;--muted:#93a1b2;--line:#253243;--green:#73e0ad;--white:#f4f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
@@ -28,18 +28,18 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 </style>
 </head>
 <body><main class="wrap">
-<header class="nav"><div class="logo">TENDER<span>RADAR</span></div><div class="tag">CEE · HVAC PROCUREMENT MONITOR</div></header>
+<header class="nav"><div class="logo">TENDER<span>RADAR</span></div><div class="tag">CEE · OPPORTUNITY MONITOR</div></header>
 <section class="hero">
 <div class="eyebrow">Slovensko · Česko · Poľsko</div>
-<h1>Verejné zákazky.<br><span style="color:var(--green)">Bez každodenného hľadania.</span></h1>
-<p class="lead">Monitoring verejných obstarávaní pre firmy z oblasti klimatizácie, vzduchotechniky a HVAC. Relevantné príležitosti na jednom mieste.</p>
+<h1>Príležitosti na jednom mieste.<br><span style="color:var(--green)">Bez každodenného hľadania.</span></h1>
+<p class="lead">Agregátor verejných zákaziek, súkromných dopytov, subdodávok a pracovných príležitostí. Začíname verejnými oznámeniami z troch krajín.</p>
 <div class="actions"><a class="btn" href="#ponuka">Pozrieť predplatné</a><a class="btn secondary" href="#zakazky">Ukážka zákaziek</a></div>
 <p class="notice">MVP prototyp. Dostupnosť a úplnosť údajov závisí od zdrojových registrov. Vždy si overte podmienky v pôvodnom oznámení.</p>
 </section>
 <section class="stats">
-<div class="stat"><b id="count">—</b><small>zákaziek v poslednom importe</small></div>
+<div class="stat"><b id="count">—</b><small>verejných oznámení v poslednom importe</small></div>
 <div class="stat"><b>3 krajiny</b><small>cieľové pokrytie</small></div>
-<div class="stat"><b>HVAC</b><small>prvý monitorovaný segment</small></div>
+<div class="stat"><b>TED</b><small>aktuálne napojený zdroj</small></div>
 </section>
 <section id="zakazky">
 <div class="sectionhead"><div><div class="eyebrow">Živý dátový feed</div><h2>Najnovšie príležitosti</h2></div>
@@ -49,8 +49,8 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 <section id="ponuka">
 <div class="sectionhead"><div><div class="eyebrow">Jednoduché predplatné</div><h2>Vyberte si monitoring</h2></div></div>
 <div class="pricing">
-<article class="plan"><div class="eyebrow">Základný monitoring</div><h2>Basic</h2><div class="price">7,99 € <small>/ mesiac</small></div><ul><li>Jeden odbor HVAC</li><li>Vybraný trh</li><li>Denný prehľad nových zákaziek</li><li>Priame odkazy na zdroj</li></ul><a class="btn" href="#" data-payment="BASIC_PAYMENT_LINK">Vybrať Basic</a></article>
-<article class="plan"><div class="eyebrow">Rozšírený monitoring</div><h2>Plus</h2><div class="price">14,99 € <small>/ mesiac</small></div><ul><li>Slovensko, Česko a Poľsko</li><li>Viac HVAC podkategórií</li><li>AI zhrnutie a relevancia (neskôr)</li><li>Upozornenia a história (neskôr)</li></ul><a class="btn" href="#" data-payment="PLUS_PAYMENT_LINK">Vybrať Plus</a></article>
+<article class="plan"><div class="eyebrow">Základný monitoring</div><h2>Basic</h2><div class="price">7,99 € <small>/ mesiac</small></div><ul><li>Základný monitoring vybraných kategórií</li><li>Vybraný trh</li><li>Denný prehľad nových zákaziek</li><li>Priame odkazy na zdroj</li></ul><a class="btn" href="#" data-payment="BASIC_PAYMENT_LINK">Vybrať Basic</a></article>
+<article class="plan"><div class="eyebrow">Rozšírený monitoring</div><h2>Plus</h2><div class="price">14,99 € <small>/ mesiac</small></div><ul><li>Slovensko, Česko a Poľsko</li><li>Rozšírené kategórie a filtre</li><li>AI zhrnutie a relevancia (neskôr)</li><li>Upozornenia a história (neskôr)</li></ul><a class="btn" href="#" data-payment="PLUS_PAYMENT_LINK">Vybrať Plus</a></article>
 </div><p class="notice">Platobné odkazy ešte nie sú nakonfigurované. Pred spustením predaja nahraďte zástupné hodnoty skutočnými Stripe Payment Links a doplňte obchodné a reklamačné informácie.</p>
 </section>
 <footer>© Tender Radar CEE · Verejné obstarávania sú poskytované ich pôvodnými vydavateľmi. Tender Radar nie je verejným obstarávateľom ani garantom úspechu v súťaži.</footer>
@@ -63,7 +63,7 @@ function render(){
  const c=document.querySelector("#country").value,q=document.querySelector("#q").value.toLowerCase();
  const rows=tenders.filter(t=>(!c||t.country===c)&&(!q||(t.title+" "+t.buyer+" "+t.cpv).toLowerCase().includes(q)));
  document.querySelector("#count").textContent=tenders.length;
- document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="tender"><span class="badge">${esc(t.country)} · ${esc(t.cpv||"HVAC")}</span><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Publikované: ${esc(t.published||"—")}</span><span>Lehota: ${esc(t.deadline||"Neuvedená")}</span><span>Hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Pre otvorenie detailov a kontrolu podmienok použite pôvodné oznámenie.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener">Otvoriť pôvodné oznámenie ↗</a></article>`).join(""):'<div class="panel muted">Pre zvolené filtre sa nenašli zákazky. Skúste zmeniť vyhľadávanie alebo skontrolujte ďalší import.</div>';
+ document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="tender"><span class="badge">${esc(t.country)} · ${esc(t.opportunity_type==="public_tender"?"Verejná zákazka":(t.cpv||"Príležitosť"))}</span><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Publikované: ${esc(t.published||"—")}</span><span>Lehota: ${esc(t.deadline||"Neuvedená")}</span><span>Hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Pre otvorenie detailov a kontrolu podmienok použite pôvodné oznámenie.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener">Otvoriť pôvodné oznámenie ↗</a></article>`).join(""):'<div class="panel muted">Pre zvolené filtre sa nenašli zákazky. Skúste zmeniť vyhľadávanie alebo skontrolujte ďalší import.</div>';
 }
 document.querySelector("#country").addEventListener("change",render);document.querySelector("#q").addEventListener("input",render);
 document.querySelectorAll("[data-payment]").forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")==="#"){e.preventDefault();alert("Platobný odkaz ešte nie je nastavený.");}}));
