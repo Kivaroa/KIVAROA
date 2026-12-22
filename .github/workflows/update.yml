@@ -30,11 +30,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install requests
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-      - name: Fetch public notices
-        continue-on-error: true
-        env:
-          OUTPUT_FILE: tenders.json
-        run: python fetch_tenders.py
       - name: Fetch Czech Labour Office vacancies
         if: always()
         env:
@@ -45,8 +40,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add -f tenders.json jobs.json
-          if git diff --cached --quiet -- tenders.json jobs.json; then
+          git add -f jobs.json
+          if git diff --cached --quiet -- jobs.json; then
             echo "No feed changes."
             exit 0
           fi
