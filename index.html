@@ -34,6 +34,20 @@ input{min-width:230px}.feed{display:grid;gap:11px}
 .info p{color:#b9c4cf;margin:7px 0 0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:12px}
 @media(max-width:700px){.hero{padding:52px 0 28px}.stats{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.filters{width:100%}.filters select,.filters input{width:100%}.navnote{display:none}}
+
+.pricing{margin:54px 0 0}.pricing-intro{max-width:680px;color:#b9c4cf;margin:8px 0 22px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;min-height:100%}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(120,227,177,.12)}
+.plan-tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.plan h3{font-size:20px;margin:8px 0 2px}.price{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:9px 0 2px}.price small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.plan-desc{font-size:13px;color:var(--muted);min-height:42px}
+.plan ul{padding-left:18px;margin:17px 0 20px;color:#c5ced8;font-size:13px}.plan li{margin:7px 0}
+.plan-cta{margin-top:auto;border:1px solid var(--line);border-radius:8px;padding:11px;text-align:center;color:var(--muted);font-size:12px;font-weight:700}
+.plan.featured .plan-cta{background:var(--accent);color:#07120d;border-color:var(--accent)}
+.pricing-note{margin-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.plans{grid-template-columns:1fr}.plan-desc{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -55,6 +69,34 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option><option value="Poľsko">Poľsko</option></select><input id="q" placeholder="Hľadať zákazku alebo zadávateľa"></div></div>
 <div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div>
 </section>
+
+<section class="pricing" id="predplatne">
+  <div class="eyebrow">Členstvo</div>
+  <h2>Vyberte si úroveň prístupu.</h2>
+  <p class="pricing-intro">Začnite bezplatne. Keď budete potrebovať sledovať viac príležitostí a dostávať upozornenia, prejdite na PRO alebo BUSINESS.</p>
+  <div class="plans">
+    <article class="plan">
+      <div class="plan-tag">Na začiatok</div><h3>FREE</h3>
+      <div class="price">0 €</div><div class="plan-desc">Základný prehľad príležitostí bez mesačného poplatku.</div>
+      <ul><li>Základné vyhľadávanie</li><li>Filter podľa krajiny</li><li>Zobrazenie dostupných detailov</li></ul>
+      <div class="plan-cta">Bezplatný prístup</div>
+    </article>
+    <article class="plan featured">
+      <div class="plan-tag">Najlepšia voľba pre jednotlivcov</div><h3>PRO</h3>
+      <div class="price">9,90 € <small>/ mesiac</small></div><div class="plan-desc">Pre živnostníkov a menšie firmy, ktoré aktívne hľadajú zákazky.</div>
+      <ul><li>Všetko z FREE</li><li>Pokročilé filtre podľa kategórie, hodnoty a termínu</li><li>Uložené vyhľadávania</li><li>E-mailové upozornenia</li><li>Obľúbené príležitosti</li></ul>
+      <div class="plan-cta">PRO – pripravujeme</div>
+    </article>
+    <article class="plan">
+      <div class="plan-tag">Pre aktívne firmy</div><h3>BUSINESS</h3>
+      <div class="price">24,90 € <small>/ mesiac</small></div><div class="plan-desc">Pre firmy, ktoré sledujú viac trhov, kategórií a obchodných príležitostí.</div>
+      <ul><li>Všetko z PRO</li><li>Viac uložených vyhľadávaní</li><li>Prioritné upozornenia</li><li>Export do CSV/Excelu</li><li>Viac používateľov vo firemnom účte</li></ul>
+      <div class="plan-cta">BUSINESS – pripravujeme</div>
+    </article>
+  </div>
+  <p class="pricing-note">Platené členstvo, registrácia a platby sa pripravujú. Zatiaľ sa nič neúčtuje a uvedené prémiové funkcie ešte nie sú dostupné.</p>
+</section>
+
 <section class="info" id="ako-to-funguje">
 <div class="eyebrow">O platforme</div>
 <h2>Jedno miesto na vyhľadávanie nových zákaziek.</h2>
