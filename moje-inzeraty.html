@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moje inzeráty | Tender Radar</title>
+<style>
+:root{color-scheme:dark;--bg:#090d12;--panel:#111923;--muted:#91a0b1;--line:#253241;--accent:#78e3b1;--white:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,system-ui,Arial,sans-serif}.wrap{max-width:850px;margin:auto;padding:28px 20px 70px}a{color:var(--accent);text-decoration:none}.brand{font-weight:850;letter-spacing:.13em}.brand span{color:var(--accent)}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.04em;margin:42px 0 10px}.muted{color:var(--muted)}.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin:12px 0}.pill{display:inline-block;border:1px solid #285540;color:var(--accent);border-radius:30px;padding:3px 9px;font-size:11px}.meta{color:var(--muted);font-size:12px}button{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--white);padding:9px 13px;font:inherit;cursor:pointer;margin:8px 8px 0 0}.danger{border-color:#713b43;color:#ff9da7}.empty{padding:18px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}.status{color:var(--accent);min-height:24px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script></head>
+<body><main class="wrap"><a class="brand" href="./">TENDER<span>RADAR</span></a><h1>Moje inzeráty.</h1><p class="muted">Spravuj svoje pracovné ponuky, brigády a súkromné zákazky.</p><p><a href="./inzerat.html">+ Pridať nový inzerát</a></p><div id="status" class="status"></div><div id="list"><div class="empty">Načítavame…</div></div></main>
+<script>
+const cfg=window.TENDER_RADAR_SUPABASE||{},status=document.querySelector("#status"),list=document.querySelector("#list");
+if(!window.supabase||!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR-PROJECT")||cfg.anonKey.includes("YOUR_SUPABASE")){status.textContent="Databáza ešte nie je nakonfigurovaná.";list.innerHTML="";}
+else{
+ const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+ const labels={job:"Pracovná ponuka",brigade:"Brigáda",private_contract:"Súkromná zákazka"};
+ async function load(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){list.innerHTML='<div class="empty">Na správu inzerátov sa <a href="./inzerat.html">prihlás</a>.</div>';return;}
+  const {data,error}=await sb.from("classifieds").select("id,category,title,description,country,location,status,created_at,expires_at").eq("owner_id",user.id).order("created_at",{ascending:false});
+  if(error){status.textContent="Inzeráty sa nepodarilo načítať: "+error.message;return;}
+  if(!data.length){list.innerHTML='<div class="empty">Zatiaľ nemáš žiadne inzeráty.</div>';return;}
+  list.innerHTML=data.map(x=>'<article class="item"><span class="pill">'+(labels[x.category]||"Inzerát")+'</span><h2>'+safe(x.title)+'</h2><div class="meta">'+safe(x.location)+" · "+safe(x.country)+" · Stav: "+safe(x.status)+" · Platnosť do: "+safe((x.expires_at||"").slice(0,10))+'</div><p>'+safe(x.description)+'</p>'+(["pending","rejected"].includes(x.status)?'<button class="danger" data-delete="'+x.id+'">Vymazať inzerát</button>':"")+'</article>').join("");
+  list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Naozaj vymazať tento inzerát?"))return;const {error}=await sb.from("classifieds").delete().eq("id",b.dataset.delete);status.textContent=error?error.message:"Inzerát bol vymazaný.";load();});
+ }
+ function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ sb.auth.onAuthStateChange(()=>load());load();
+}
+</script></body></html>
