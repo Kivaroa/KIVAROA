@@ -31,12 +31,12 @@
           "id": "sluzby-zamestnanosti",
           "name": "Služby zamestnanosti / ÚPSVaR",
           "type": "job_opportunity",
-          "status": "access_validation_required",
+          "status": "public_feed_access_inquiry_required",
           "url": "https://www.sluzbyzamestnanosti.gov.sk/",
           "documentation": "https://www.upsvr.gov.sk/sluzby-zamestnanosti/aktuality/ako-plnit-povinnost-oznamovat-volne-pracovne-miesta.html?page_id=1151788",
-          "access": "portal_and_authorised_partner_api",
+          "access": "public_feed_or_licensed_read_api_to_be_confirmed",
           "coverage": "Slovak job vacancies. Official information says employment portals transmit vacancies through a technical API under an agreement/authorisation with the Central Office of Labour.",
-          "notes": "Do not automate portal scraping. Confirm partner agreement, API specification and permitted reuse with ÚPSVaR before importing."
+          "notes": "ÚPSVaR public documentation describes a partner API for employment portals to submit employer vacancies to ÚPSVaR, not a read API for third-party aggregators. Ask whether a public downloadable dataset, read API, RSS/export or licensed redistribution feed exists. Do not scrape until written permission and technical terms are confirmed. Official contact numbers listed: 02/204 44 807 and 02/204 44 900."
         },
         {
           "id": "profesia-sk",
@@ -212,6 +212,7 @@
     "Keep opportunity_type distinct from worker/business role; a job vacancy is not the same thing as a commercial contract.",
     "Every record should retain source URL, publication date, expiry/deadline and source verification status.",
     "A source inventory is maintained in SOURCE_REGISTER.md. Public visibility does not grant automated collection or redistribution rights.",
-    "Classifieds and demand portals are candidates only; never mark them connected until operator permission or a suitable licensed feed is confirmed."
+    "Classifieds and demand portals are candidates only; never mark them connected until operator permission or a suitable licensed feed is confirmed.",
+    "ÚPSVaR API documentation currently found describes a write/submission workflow for authorised employment portals, not a confirmed read feed. A separate data-access inquiry is required."
   ]
 }
