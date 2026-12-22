@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <section id="prilezitosti">
 <div class="sectionhead"><div><div class="eyebrow">Práca · brigády · zákazky · spolupráce</div><h2>Najnovšie príležitosti</h2></div>
 <div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option></select><select id="kind"><option value="">Všetky typy</option><option value="job">Práca</option><option value="brigade">Brigády</option><option value="public_tender">Verejné zákazky</option><option value="private_contract">Súkromné zákazky</option><option value="subcontracting">Subdodávky</option><option value="freelance">Externá spolupráca</option></select><input id="q" placeholder="Hľadať pozíciu, zákazku alebo firmu"></div></div>
-<div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div><p class="pricing-note">Aktuálne sú dostupné verejné zákazky. Zdroje pracovných ponúk, brigád a súkromných zákaziek pripájame postupne; nezobrazujeme ich ako dostupné, kým nemáme overené dáta.</p>
+<div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div><p class="pricing-note">Aktuálne sú v prehľade verejné zákazky z TED a pracovné ponuky z oficiálnej evidencie MPSV v Česku. Ďalšie pracovné portály, brigády a súkromné zákazky pripájame postupne po overení prístupu a podmienok.</p>
 </section>
 
 <section class="pricing" id="predplatne">
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <section class="info" id="ako-to-funguje">
 <div class="eyebrow">O platforme</div>
 <h2>Jedno miesto na hľadanie práce aj obchodných príležitostí.</h2>
-<p>Tender Radar zhromažďuje pracovné a obchodné príležitosti zo Slovenska a Česka. Cieľom je spojiť pracovné ponuky, brigády, verejné aj súkromné zákazky, subdodávky a externé spolupráce. Aktuálne sú dostupné verejné zákazky; ďalšie kategórie sa pripájajú postupne.</p>
+<p>Tender Radar zhromažďuje pracovné a obchodné príležitosti zo Slovenska a Česka. Cieľom je spojiť pracovné ponuky, brigády, verejné aj súkromné zákazky, subdodávky a externé spolupráce. Aktuálne sú dostupné verejné zákazky z TED a české pracovné ponuky z otvorených dát MPSV; ďalšie zdroje sa pripájajú postupne.</p>
 </section>
 <footer>© Tender Radar CEE. Informácie o každej príležitosti si pred obchodným rozhodnutím overte v jej pôvodnom oznámení.</footer>
 </main>
@@ -113,7 +113,7 @@ function render(){
  const q=document.querySelector("#q").value.toLowerCase();
  const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv,t.location,t.summary].join(" ").toLowerCase().includes(q)));
  document.querySelector("#count").textContent=tenders.length;
- document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Zobraziť pracovnú ponuku ↗":(t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail príležitosti ↗")}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
+ document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span>${t.location?`<span>Lokalita: ${esc(t.location)}</span>`:""}<span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Zobraziť pracovnú ponuku ↗":(t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail príležitosti ↗")}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
 }
 document.querySelector("#country").addEventListener("change",render);
 document.querySelector("#kind").addEventListener("change",render);
