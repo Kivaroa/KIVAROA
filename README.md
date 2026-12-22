@@ -19,10 +19,11 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 
 Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy pracovných ponúk, brigád a súkromných zákaziek sa pred publikovaním moderujú a označujú oddelene od importovaných verejných zákaziek.
 
-- Pripravený je prvý formulár na návrh ponuky cez GitHub Issue Forms.
-- Návrhy sa zatiaľ nezobrazujú automaticky vo verejnom feede; vyžadujú manuálnu kontrolu.
-- Formulár momentálne vyžaduje GitHub účet a podanie je verejné. Nepýta si súkromné kontaktné údaje.
-- Plnohodnotné používateľské účty, databáza, vlastný formulár, správa inzerátov a bezpečné súkromné kontakty vyžadujú samostatný backend. Tie zatiaľ nie sú implementované.
+- Pripravená je samostatná stránka `inzerat.html` pre pracovné ponuky, brigády a súkromné zákazky.
+- Pripravená je Supabase databázová schéma v `supabase/schema.sql`, registrácia/prihlásenie a odoslanie inzerátu do moderácie.
+- Inzeráty sa ukladajú ako `pending`; verejne sa zobrazia až po manuálnom schválení moderátorom.
+- Súkromné zákazky sa nezískavajú z externých inzertných portálov.
+- Backend zatiaľ nie je aktívny: treba vytvoriť Supabase projekt, spustiť SQL schému a doplniť URL + publishable/anon key do `supabase-config.js`.
 
 ## Aktuálny stav
 
@@ -73,3 +74,14 @@ Potom otvorte `http://localhost:8000`.
 ## Monetizácia — zatiaľ neaktívna
 
 Plánované úrovne na webe: FREE 0 €, PRO 9,90 €/mesiac, BUSINESS 24,90 €/mesiac. Účty a platby nie sú nastavené; nič sa neúčtuje.
+
+
+## Aktivácia používateľskej inzercie
+
+1. Vytvoriť Supabase projekt.
+2. V Supabase SQL Editor spustiť obsah `supabase/schema.sql`.
+3. V Authentication nastaviť povolené e-mailové registrácie a URL webu `https://tender-radar-cee.github.io`.
+4. Do `supabase-config.js` doplniť Project URL a verejný publishable/anon key. Nikdy nevkladať service-role key.
+5. Moderátor schvaľuje ponuky z `pending` na `published` v Supabase Table Editor.
+
+Kým sa tieto kroky nevykonajú, stránka inzercie zobrazuje stav „pripravuje sa“ a neukladá údaje.
