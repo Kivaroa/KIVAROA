@@ -39,11 +39,11 @@ header{height:74px;border-bottom:1px solid var(--line);position:sticky;top:0;bac
 <div class="panel"><div class="goal-row"><h3>Tvoj ďalší krok</h3><span class="label">DAILY LIFE</span></div><div class="metric" style="font-size:19px;margin-top:10px">Začni s jedným cieľom.</div><p class="sub">Pridaj si plán, ktorý chceš mať pod kontrolou. KIVAROA ho môže neskôr prepojiť s ostatnými modulmi.</p><button class="btn secondary small" data-module="planner">Otvoriť plánovač</button></div></div></section>
 <section class="section" id="pricing"><div class="section-head"><div><div class="eyebrow">KIVAROA CREDITS</div><h2>Dobitie kreditov</h2></div><span class="sub">Bez predplatného a automatických platieb</span></div>
 <div class="pricing">
-<article class="price-card"><div><h3>STARTER</h3><div class="price">5,99 €</div><p class="sub">80 KC</p></div><ul><li>Na prvé AI generovania</li><li>Jednorazový nákup</li></ul></article>
-<article class="price-card"><div><h3>STANDARD</h3><div class="price">12,99 €</div><p class="sub">220 KC</p></div><ul><li>Viac priestoru na plánovanie</li><li>Jednorazový nákup</li></ul></article>
-<article class="price-card featured"><div><div class="label">OBĽÚBENÝ BALÍK</div><h3>PREMIUM</h3><div class="price">24,99 €</div><p class="sub">500 KC</p></div><ul><li>Výhodnejší objem kreditov</li><li>Jednorazový nákup</li></ul></article>
-<article class="price-card"><div><h3>ULTIMATE</h3><div class="price">49,99 €</div><p class="sub">1 100 KC</p></div><ul><li>Najväčší kreditový balík</li><li>Jednorazový nákup</li></ul></article>
-</div><p class="sub" style="margin-top:12px">Nový účet dostane 20 uvítacích kreditov. Týždenný AI jedálniček stojí 20 KC. Platobná brána ešte nie je aktivovaná, preto nákup kreditov zatiaľ nie je dostupný.</p></section>
+<article class="price-card"><div><h3>STARTER</h3><div class="price">5,99 €</div><p class="sub">80 KC</p></div><ul><li>Na prvé AI generovania</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="starter">Kúpiť kredity</button></article>
+<article class="price-card"><div><h3>STANDARD</h3><div class="price">12,99 €</div><p class="sub">220 KC</p></div><ul><li>Viac priestoru na plánovanie</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="standard">Kúpiť kredity</button></article>
+<article class="price-card featured"><div><div class="label">OBĽÚBENÝ BALÍK</div><h3>PREMIUM</h3><div class="price">24,99 €</div><p class="sub">500 KC</p></div><ul><li>Výhodnejší objem kreditov</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="premium">Kúpiť kredity</button></article>
+<article class="price-card"><div><h3>ULTIMATE</h3><div class="price">49,99 €</div><p class="sub">1 100 KC</p></div><ul><li>Najväčší kreditový balík</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="ultimate">Kúpiť kredity</button></article>
+</div><p class="sub" style="margin-top:12px">Nový účet dostane 20 uvítacích kreditov. Týždenný AI jedálniček stojí 20 KC. Nákup prebieha cez bezpečnú platobnú stránku Stripe. Kredity sa pripíšu po potvrdení platby.</p></section>
 </main>
 <footer class="shell footer"><span>© 2026 KIVAROA · Your everyday life, simplified.</span><span>Produktový prototyp · Ceny a funkcie sú návrh.</span></footer>
 <nav class="bottom"><button onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button><button onclick="document.getElementById('modules').scrollIntoView({behavior:'smooth'})"><b>✳</b>Explore</button><button onclick="document.getElementById('assistantPrompt').focus();scrollTo({top:0,behavior:'smooth'})"><b>⌘</b>Ask AI</button><button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"><b>◈</b>Plans</button></nav>
@@ -111,7 +111,23 @@ if(sb){sb.auth.getSession().then(({data})=>{currentUser=data.session?.user??null
 
 document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module)));$('#closeModal').onclick=()=>$('#modal').style.display='none';$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').style.display='none'});
 $('#askBtn').onclick=()=>{const q=$('#assistantPrompt').value.trim();if(!q){toast('Napíš, s čím potrebuješ pomôcť.');return}$('#modalEyebrow').textContent='KIVAROA AI';$('#modalTitle').textContent='Tvoje zadanie';$('#modalBody').innerHTML='<p class="sub">Toto je ukážka vstupu pre osobného asistenta. Skutočné AI odpovede pripojíme cez API v ďalšej fáze.</p><div class="output">'+q.replace(/</g,'&lt;')+'</div><p class="sub">KIVAROA bude vedieť pracovať s tvojimi uloženými preferenciami a prepájať jednotlivé moduly.</p>';$('#modal').style.display='flex'};
-document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>toast('Výber '+b.dataset.plan+' – platby zatiaľ nie sú aktivované.')));
+
+async function startCreditCheckout(packId, button){
+ if(!sb){toast('Platobný systém nie je nakonfigurovaný.');return}
+ if(!currentUser){toast('Najprv sa prihlás alebo vytvor účet.');showAuth();return}
+ const original=button.textContent;button.disabled=true;button.textContent='Pripravujem platbu…';
+ try{
+  const {data,error}=await sb.functions.invoke('create-credit-checkout',{body:{pack_id:packId}});
+  if(error||!data?.checkout_url){const message=data?.error||error?.message||'checkout_unavailable';toast('Platbu sa nepodarilo pripraviť: '+String(message).slice(0,90));button.disabled=false;button.textContent=original;return}
+  window.location.assign(data.checkout_url);
+ }catch(error){toast('Spojenie s platobnou bránou zlyhalo.');button.disabled=false;button.textContent=original}
+}
+document.querySelectorAll('[data-pack]').forEach(button=>button.addEventListener('click',()=>startCreditCheckout(button.dataset.pack,button)));
+const paymentState=new URLSearchParams(window.location.search).get('payment');
+if(paymentState==='success'){toast('Platba dokončená. Kredity sa pripíšu po potvrdení Stripe.');setTimeout(refreshCredits,2500);setTimeout(refreshCredits,6000)}
+if(paymentState==='cancelled'){toast('Platba bola zrušená. Kredity neboli odpočítané.')}
+if(paymentState){const cleanUrl=window.location.pathname+window.location.hash;window.history.replaceState({},document.title,cleanUrl)}
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').style.display='none';if(e.key==='Enter'&&e.target.id==='assistantPrompt')$('#askBtn').click()});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline režim sa nepodarilo aktivovať.')))}
 </script>
