@@ -10,7 +10,7 @@
  * Data API results are cached observations, NOT live availability.
  */
 const ALLOWED_ORIGINS = new Set([
-  "https://tender-radar-cee.github.io",
+  "https://kivaroa.github.io",
   "http://localhost:8787",
   "http://127.0.0.1:8787"
 ]);
@@ -19,7 +19,7 @@ const IATA = /^[A-Z]{3}$/;
 const DATE = /^\d{4}-\d{2}(-\d{2})?$/;
 
 function corsHeaders(origin) {
-  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : "https://tender-radar-cee.github.io";
+  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : "https://kivaroa.github.io";
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "GET, OPTIONS",
