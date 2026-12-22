@@ -67,6 +67,7 @@ function providerLinks(destination,origin,when){
  const from=airports[origin]||"nearby airports";
  const nights=lastSearch?.nights||"4-6";
  const stayLength=nights==="10+"?"10+":nights.split("-").join(" to ");
+ const stayNights=nights==="10+"?10:nights==="2-3"?2:nights==="4-6"?5:8;
  const timing=when==="any"?"flexible dates, cheapest dates":when==="weekend"?"next weekend":when==="month"?"dates this month":"dates next month";
  const q="Round trip flights from "+from+" to "+(destination==="Kamkoľvek"?"anywhere":place)+", "+timing+", "+stayLength+" nights, "+(lastSearch?.adults||2)+" adults, budget up to "+(lastSearch?.budget==="any"?"any amount":lastSearch?.budget+" EUR per person");
  const flight="https://www.google.com/travel/flights?q="+encodeURIComponent(q);
@@ -76,7 +77,7 @@ function providerLinks(destination,origin,when){
   const start=new Date();start.setHours(12,0,0,0);
   const days=(5-start.getDay()+7)%7||7;
   start.setDate(start.getDate()+days);
-  const end=new Date(start);end.setDate(end.getDate()+2);
+  const end=new Date(start);end.setDate(end.getDate()+stayNights);
   checkin=formatDate(start);checkout=formatDate(end);
  }
  if(checkin&&checkout){params.set("checkin",checkin);params.set("checkout",checkout)}
@@ -88,7 +89,7 @@ document.querySelector("#tripSearch").addEventListener("submit",e=>{
  lastSearch={origin:document.getElementById("origin").value,destination:document.getElementById("destination").value,budget:document.getElementById("budget").value,when:document.getElementById("when").value,nights:document.getElementById("nights").value,adults:document.getElementById("adults").value,mode:searchMode};
  const links=providerLinks(lastSearch.destination,lastSearch.origin,lastSearch.when),dest=lastSearch.destination,budget=lastSearch.budget==="any"?"bez limitu":"do "+lastSearch.budget+" € / osoba";
  const flight='<article class="deal"><div class="deal-photo" style="background-image:url(https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80)"><span>LETECKÉ SPOJENIE</span></div><div class="deal-content"><h3>'+(dest==="Kamkoľvek"?"Najlacnejšie lety kamkoľvek":"Lety: "+dest)+'</h3><p>Odlet z '+lastSearch.origin+' · '+(lastSearch.when==="any"?"flexibilný termín":lastSearch.when)+'</p><div class="deal-meta"><span class="meta-chip">Rozpočet '+budget+'</span><span class="meta-chip">Porovnať ponuky</span></div><div class="deal-bottom"><div><div class="price-label">Aktuálna cena u predajcu</div><div class="price">Overiť ↗</div></div><button class="deal-btn" data-url="'+links.flight+'">Nájsť lety ↗</button></div><div class="route">Otvoria sa výsledky vyhľadávania letov.</div></div></article>';
- const stay=searchMode==="package"?'<article class="deal"><div class="deal-photo" style="background-image:url(https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80)"><span>UBYTOVANIE</span></div><div class="deal-content"><h3>Ubytovanie · '+dest+'</h3><p>Hotely, apartmány a ďalšie možnosti pobytu.</p><div class="deal-meta"><span class="meta-chip">Vyber si izbu</span><span class="meta-chip">Ceny u partnera</span></div><div class="deal-bottom"><div><div class="price-label">Cena ubytovania</div><div class="price">Overiť ↗</div></div><button class="deal-btn" data-url="'+links.stay+'">Nájsť ubytovanie ↗</button></div><div class="route">Výsledky ubytovania otvoríš priamo na Booking.com. Počet hostí je predvyplnený. Termín a dĺžku pobytu si nastavíš u partnera.</div></div></article>':'';
+ const stay=searchMode==="package"?'<article class="deal"><div class="deal-photo" style="background-image:url(https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80)"><span>UBYTOVANIE</span></div><div class="deal-content"><h3>Ubytovanie · '+dest+'</h3><p>Hotely, apartmány a ďalšie možnosti pobytu.</p><div class="deal-meta"><span class="meta-chip">Vyber si izbu</span><span class="meta-chip">Ceny u partnera</span></div><div class="deal-bottom"><div><div class="price-label">Cena ubytovania</div><div class="price">Overiť ↗</div></div><button class="deal-btn" data-url="'+links.stay+'">Nájsť ubytovanie ↗</button></div><div class="route">Výsledky ubytovania otvoríš priamo na Booking.com. Počet hostí je predvyplnený. Pri najbližšom víkende sa predvyplní piatkový check-in a zvolená dĺžka pobytu; ostatné termíny nastavíš u partnera.</div></div></article>':'';
  document.getElementById("resultsGrid").innerHTML=flight+stay;
  document.getElementById("resultsTitle").textContent=searchMode==="package"?"Spiatočný let + ubytovanie":"Spiatočný let";
  document.getElementById("resultsMeta").textContent="Odchod "+lastSearch.origin+" · "+dest+" · "+lastSearch.adults+" cestujúci · "+lastSearch.nights+" nocí · "+budget+". Rozpočet a dĺžka pobytu sú orientačné filtre; dostupnosť a cenu potvrdí predajca.";
