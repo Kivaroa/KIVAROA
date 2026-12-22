@@ -131,7 +131,11 @@ Promise.all([
 ]).then(([tenderData,jobData])=>{
  const publicTenders=Array.isArray(tenderData.tenders)?tenderData.tenders:[];
  const jobs=Array.isArray(jobData.opportunities)?jobData.opportunities:[];
- tenders=[...publicTenders,...jobs];
+ tenders=[...publicTenders,...jobs].sort((a,b)=>{
+ const dateA=Date.parse(a.published||a.updated||"")||0;
+ const dateB=Date.parse(b.published||b.updated||"")||0;
+ return dateB-dateA;
+ });
  render();
 }).catch(()=>{
  document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';
