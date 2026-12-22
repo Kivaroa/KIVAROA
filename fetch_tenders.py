@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch active public procurement notices from TED for Slovakia, Czechia and Poland."""
+"""Fetch active public procurement notices from TED for Slovakia and Czechia."""
 import json
 import os
 from datetime import datetime, timezone
@@ -9,7 +9,7 @@ import requests
 
 API = "https://api.ted.europa.eu/v3/notices/search"
 OUT = Path(os.environ.get("OUTPUT_FILE", "tenders.json"))
-COUNTRIES = {"SVK": "Slovensko", "CZE": "Česko", "POL": "Poľsko"}
+COUNTRIES = {"SVK": "Slovensko", "CZE": "Česko"}
 FIELDS = [
     "publication-number", "notice-type", "title-proc", "buyer-name",
     "buyer-country", "classification-cpv", "publication-date",
@@ -28,7 +28,7 @@ def first_text(value):
     if isinstance(value, list):
         return next((first_text(x) for x in value if first_text(x)), "")
     if isinstance(value, dict):
-        for lang in ("slk", "ces", "pol", "eng", "en"):
+        for lang in ("slk", "ces", "eng", "en"):
             if lang in value:
                 result = first_text(value[lang])
                 if result:
@@ -112,7 +112,7 @@ def main():
     OUT.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "TED Search API",
-        "coverage": "Active public procurement notices, last 45 days, buyer countries SK/CZ/PL; maximum 1,000 records per run.",
+        "coverage": "Active public procurement notices, last 45 days, buyer countries SK/CZ; maximum 1,000 records per run.",
         "query": query,
         "count": len(rows),
         "tenders": rows,
