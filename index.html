@@ -49,6 +49,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 @media(max-width:800px){.plans{grid-template-columns:1fr}.plan-desc{min-height:0}}
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -124,7 +126,7 @@ function render(){
  document.querySelector("#count").textContent=tenders.length.toLocaleString("sk-SK");
  const visible=rows.slice(0,visibleLimit);
  const kindLabels={job:"Pracovná ponuka",brigade:"Brigáda",public_tender:"Verejná zákazka",private_contract:"Súkromná zákazka"};
- const cards=visible.map(t=>`<article class="item"><span class="pill">${esc(kindLabels[t.opportunity_type]||"Príležitosť")}</span><h3>${esc(t.title||"Názov príležitosti neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span>${t.location?`<span>Lokalita: ${esc(t.location)}</span>`:""}<span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url||"#")}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Otvoriť portál Úradu práce ↗":"Zobraziť detail príležitosti ↗"}</a></article>`).join("");
+ const cards=visible.map(t=>`<article class="item"><span class="pill">${esc(kindLabels[t.opportunity_type]||"Príležitosť")}</span><h3>${esc(t.title||"Názov príležitosti neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span>${t.location?`<span>Lokalita: ${esc(t.location)}</span>`:""}<span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p>${t.source==="Inzercia Tender Radar"?`${t.contact_email?`<a href="mailto:${esc(t.contact_email)}">Kontaktovať e-mailom ↗</a>`:""}${t.contact_phone?`<span class="meta"> · Tel.: ${esc(t.contact_phone)}</span>`:""}`:`<a href="${esc(t.url||"#")}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Otvoriť portál Úradu práce ↗":"Zobraziť detail príležitosti ↗"}</a>`}</article>`).join("");
  const more=rows.length>visible.length?`<div class="feed-more"><button type="button" id="loadMore">Načítať ďalšie (${Math.min(50,rows.length-visible.length).toLocaleString("sk-SK")})</button></div>`:"";
  document.querySelector("#feed").innerHTML=rows.length?`<div class="feed-summary">Zobrazené ${visible.length.toLocaleString("sk-SK")} z ${rows.length.toLocaleString("sk-SK")} výsledkov</div>${cards}${more}`:'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
  const button=document.querySelector("#loadMore");
@@ -149,6 +151,16 @@ Promise.all([
  return dateB-dateA;
  });
  render();
+ const cfg=window.TENDER_RADAR_SUPABASE||{};
+ if(window.supabase&&cfg.url&&cfg.anonKey&&!cfg.url.includes("YOUR-PROJECT")&&!cfg.anonKey.includes("YOUR_SUPABASE")){
+  const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+  sb.from("classifieds").select("id,category,title,description,country,location,compensation,contact_email,contact_phone,created_at,expires_at").eq("status","published").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(500).then(({data,error})=>{
+   if(error){console.warn("Inzercia sa nepodarila načítať:",error.message);return;}
+   const ads=(data||[]).map(x=>({opportunity_type:x.category,title:x.title,buyer:"Používateľský inzerát",country:x.country,location:x.location,published:x.created_at?.slice(0,10),deadline:x.expires_at?.slice(0,10),compensation:x.compensation,summary:x.description,url:"",source:"Inzercia Tender Radar",contact_email:x.contact_email,contact_phone:x.contact_phone,target_audience:x.category==="job"?["Zamestnanec"]:x.category==="brigade"?["Brigádnik"]:["Živnostník / freelancer","Firma / dodávateľ"]}));
+   tenders=[...tenders,...ads].sort((a,b)=>(Date.parse(b.published||b.updated||"")||0)-(Date.parse(a.published||a.updated||"")||0));
+   render();
+  });
+ }
 }).catch(()=>{
  document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';
 });
