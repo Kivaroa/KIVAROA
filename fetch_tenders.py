@@ -2,6 +2,7 @@
 """Fetch active public procurement notices from TED for Slovakia and Czechia."""
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,11 +66,25 @@ def main():
     for _ in range(10):
         if token:
             payload["iterationNextToken"] = token
-        response = requests.post(
-            API, json=payload, timeout=60,
-            headers={"Content-Type": "application/json"},
-        )
-        response.raise_for_status()
+        # TED may temporarily rate-limit requests. Retry 429 and transient
+        # server errors, respecting Retry-After when the API provides it.
+        for attempt in range(6):
+            response = requests.post(
+                API, json=payload, timeout=60,
+                headers={"Content-Type": "application/json"},
+            )
+            if response.status_code not in (429, 500, 502, 503, 504):
+                response.raise_for_status()
+                break
+            if attempt == 5:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After")
+            try:
+                delay = min(max(float(retry_after), 1), 120) if retry_after else min(5 * (2 ** attempt), 120)
+            except ValueError:
+                delay = min(5 * (2 ** attempt), 120)
+            print(f"TED returned HTTP {response.status_code}; retrying in {delay:.0f}s ({attempt + 1}/6)")
+            time.sleep(delay)
         data = response.json()
         notices = data.get("notices", [])
         for notice in notices:
