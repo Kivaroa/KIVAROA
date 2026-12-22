@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:00:38.606341+00:00",
+  "generated_at": "2026-12-22T16:03:46.432865+00:00",
   "source": "TED Search API",
   "coverage": "Active public procurement notices, last 45 days, buyer countries SK/CZ; maximum 1,000 records per run.",
   "query": "(buyer-country=SVK OR buyer-country=CZE) AND publication-date>=today(-45) SORT BY publication-date DESC",
