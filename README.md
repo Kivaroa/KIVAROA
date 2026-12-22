@@ -1,55 +1,77 @@
 # KIVAROA
 
-**Objav viac. Cestuj za menej.**
+**Your everyday life, simplified.**
 
-KIVAROA je nový projekt na vyhľadávanie cenovo dostupných výletov a krátkych dovoleniek. Používateľ si vyberie miesto odchodu, rozpočet na osobu, dĺžku pobytu a flexibilitu termínu. Cieľom je nájsť kombinácie dopravy a ubytovania, ktoré sa zmestia do zadaného rozpočtu.
+KIVAROA is an everyday-life AI assistant bringing food and nutrition, fitness, smart shopping, personal finance, savings goals and daily planning into one place.
 
-## Produktový smer
+## Product modules
 
-- Lacné city breaky, víkendové výlety a krátke dovolenky.
-- Primárny štartovací trh: Slovensko, Česko a okolité odletové/odchodové uzly (Bratislava, Viedeň, Budapešť, Praha, Košice).
-- Vyhľadávanie podľa celkového rozpočtu, nie iba podľa destinácie.
-- Kombinácie leteckej, autobusovej a železničnej dopravy s ubytovaním.
-- Flexibilné dátumy a dĺžka pobytu.
-- Rezervácia a platba sa v MVP dokončujú priamo u externých partnerov; KIVAROA nebude na začiatku predávať vlastné balíky zájazdov.
-- Monetizácia: affiliate provízie a neskôr sponzorované umiestnenia alebo prémiové upozornenia.
+- **Food & Nutrition** — meal planning based on budget, dietary preferences, allergies and kitchen equipment.
+- **Fitness** — workout planning based on goals, experience, schedule and available equipment.
+- **Smart Shopping** — product discovery and comparison of prices, merchants and delivery options.
+- **Smart Finance** — personal budget overview and spending plans.
+- **Smart Goals** — savings targets and progress tracking.
+- **Daily Planner** — tasks and day planning.
 
-## Aktuálny stav
+## Monetization: credits only
 
-- Pôvodná domovská stránka pracovných ponúk bola nahradená novou responzívnou landing page KIVAROA.
-- Pripravené je prvé rozhranie vyhľadávania podľa odchodu, rozpočtu, dĺžky a termínu.
-- Zatiaľ nie sú pripojené živé ceny, inventár letov, autobusov, vlakov ani hotelov. Web to jasne komunikuje a nezobrazuje fiktívne ponuky.
-- Ďalšia technická fáza je výber a integrácia dátových/affiliate partnerov, normalizácia cien a výpočet celkovej ceny tripu.
+KIVAROA does not use subscriptions, monthly memberships or automatic renewals. Users buy one-time credit packs and spend credits when they generate or update AI outputs.
 
-## Produktové pravidlá
+| Credit pack | Credits | Price |
+|---|---:|---:|
+| Starter | 80 KC | €5.99 |
+| Standard | 220 KC | €12.99 |
+| Premium | 500 KC | €24.99 |
+| Ultimate | 1,100 KC | €49.99 |
 
-1. Nikdy nezobrazovať odhadovanú alebo starú cenu ako aktuálne dostupnú ponuku.
-2. Pri každej ponuke uvádzať dátum a čas poslednej kontroly ceny.
-3. Zobrazovať cenu na osobu aj celkovú cenu pre zadaný počet cestujúcich.
-4. Oddeliť cenu dopravy, ubytovania a prípadné povinné poplatky.
-5. Jasne uviesť, čo je zahrnuté a čo nie (batožina, transfer, raňajky, dane).
-6. Používateľa presmerovať na externého poskytovateľa na rezerváciu; neinkasovať platbu za zájazd v prvej verzii.
-7. Dodržiavať podmienky API a affiliate partnerov; neobchádzať blokovanie, CAPTCHA ani prístupové obmedzenia.
+New accounts receive 20 welcome credits.
 
-## Plán
+### Planned credit costs
 
-### Fáza 1 — produktové MVP
-- Dokončiť špecifikáciu vyhľadávania a výsledkov.
-- Vybrať dostupné affiliate/API zdroje pre lety, autobusy/vlaky a ubytovanie.
-- Overiť, ktoré zdroje umožňujú vyhľadávanie cien a komerčné zobrazovanie.
-- Navrhnúť dátový model tripu a cache cien.
+| Action | Cost |
+|---|---:|
+| Daily meal plan | 5 KC |
+| Weekly meal plan | 20 KC |
+| Meal edit | 2 KC |
+| Workout plan | 12 KC |
+| Budget analysis | 8 KC |
+| Daily plan | 3 KC |
+| Complex AI task | from 10 KC |
 
-### Fáza 2 — živé vyhľadávanie
-- Napojenie zdrojov.
-- Kombinovanie dopravy a ubytovania.
-- Filtrovanie podľa rozpočtu, termínu a dĺžky.
-- Označenie poslednej kontroly cien a presmerovanie na rezerváciu.
+The deployed Food & Nutrition Edge Function currently charges 20 KC for a weekly meal plan. Other action prices are product rules to implement as their modules become AI-enabled.
 
-### Fáza 3 — rast a monetizácia
-- Affiliate tracking.
-- Upozornenia na pokles cien.
-- Uložené vyhľadávania a personalizované odporúčania.
+## Current implementation
 
-## Vývoj
+The `rebrand-life-assistant` branch contains:
+- responsive single-page frontend and PWA shell;
+- six module entry points;
+- Supabase Auth client integration;
+- Supabase Postgres tables protected by Row Level Security;
+- credit wallets, transaction ledger and a 20 KC signup bonus;
+- server-side credit transaction RPC with idempotency protection;
+- deployed `generate-food-plan` Edge Function, which validates the signed-in user, charges 20 KC, generates a structured 7-day meal plan and refunds credits if generation or saving fails;
+- local demo savings goal and manual budget calculator.
 
-Web je statická stránka hostovaná cez GitHub Pages. Zatiaľ nie je potrebný používateľský účet ani databáza. Backend sa doplní až vtedy, keď bude jasný zdroj živých cien a spôsob ich licencovaného použitia.
+The credit pack checkout is not connected yet. Fitness, Smart Shopping, Smart Finance, Smart Goals, Daily Planner and the general assistant are not yet backed by production AI workflows. Smart Shopping does not retrieve live prices.
+
+## Next engineering phases
+
+1. Connect and test the complete Food & Nutrition flow end to end, including credit deduction and refunds.
+2. Add one-time credit pack checkout and a verified payment webhook that credits the wallet exactly once.
+3. Build AI-backed Fitness and saved plan history.
+4. Implement remaining modules in priority order, with server-side credit metering for every paid AI action.
+5. Add licensed product/price data for Smart Shopping.
+6. Complete privacy, account export/deletion, monitoring, abuse limits and production tests.
+
+## Product integrity and security
+
+- Never fabricate live product prices, stock, merchants or availability.
+- Treat allergies and stated limitations as strict constraints in generated plans.
+- Keep AI and payment secrets server-side; never commit secrets to Git.
+- Enforce credit balances and usage on the server, never only in the browser.
+- Use an append-only transaction ledger, idempotency keys and atomic balance updates.
+- Protect user data with authentication and Row Level Security.
+
+## Hosting
+
+The frontend prototype is hosted through GitHub Pages. The current development work is in the `rebrand-life-assistant` branch and its pull request; it is not yet merged into `main`.
