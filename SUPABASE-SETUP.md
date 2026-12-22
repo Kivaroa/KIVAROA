@@ -1,77 +1,67 @@
-# Supabase setup – KIVAROA
+# Supabase setup — KIVAROA
 
-This repository contains the first database migration for KIVAROA. It does not create a Supabase project or connect the frontend automatically.
+This repository is connected to the KIVAROA Supabase project. The frontend uses the public project URL and publishable key from `supabase-config.js`; these are browser-safe only because private tables are protected by Row Level Security. Never place a Supabase secret/service-role key or an OpenAI key in the frontend.
 
-## 1. Create a Supabase project
+## Current backend
 
-Create a project in the Supabase dashboard and keep the database password private. Do not commit credentials to GitHub or paste secret keys into frontend code.
+The production project is `ouwvgnxqjyntjrrffjdx` in `eu-central-1`.
 
-## 2. Apply the database migration
-
-Open **SQL Editor** in the Supabase dashboard and run the complete file:
-
-`supabase/migrations/202612220001_initial_schema.sql`
-
-The migration creates:
+The database currently contains:
 - profiles and user preferences;
-- savings goals;
-- saved Food & Fitness plans;
-- daily planner tasks;
-- indexes, updated-at triggers and an auth-user profile trigger;
-- Row Level Security policies restricting user records to their owner.
+- savings goals, saved plans and planner tasks;
+- credit wallets and an append-only credit transaction ledger;
+- AI usage tables;
+- Row Level Security enabled on the public user-data tables.
 
-## 3. Configure authentication
+New accounts receive 20 welcome credits. The RPC `apply_kivaroa_credit_transaction` is executable only by `service_role`; the browser must never call it directly.
 
-In Authentication → URL Configuration, set the production Site URL and allowed redirect URLs for the actual deployed KIVAROA domain. Enable only the sign-in methods that will be supported and configure email confirmation.
+## Food & Nutrition function
 
-## 4. Frontend configuration (not yet implemented)
+The deployed function is `generate-food-plan`.
 
-The browser may use the Supabase project URL and publishable/anon key only after RLS has been verified. Never expose the service-role key. The frontend currently remains a standalone demo and does not connect to this schema.
+- Requires a valid Supabase user JWT at the platform gateway.
+- Validates the signed-in user and input bounds.
+- Charges 20 KC through the privileged, idempotent credit RPC.
+- Calls the OpenAI Responses API using the server-side `OPENAI_API_KEY`.
+- Saves the validated seven-day plan for the authenticated user.
+- Refunds the 20 KC charge if generation or saving fails.
 
-## 5. Next backend work
+The function reads `OPENAI_MODEL` when configured; otherwise it falls back to the model identifier in the source. Confirm that the configured model is available to the connected OpenAI API account before public launch.
 
-Implement a Supabase Edge Function for Food & Nutrition that:
-1. verifies the caller's Supabase access token;
-2. validates and bounds the submitted budget, servings, allergies and preferences;
-3. checks the user's server-side plan/usage entitlement;
-4. calls the AI provider using a server-side secret;
-5. validates structured meal-plan output before saving it to `public.plans`;
-6. returns the saved plan ID and content.
+## Required server-side secrets
 
-Do not deploy the AI function until the provider, model, quota policy and required secrets are configured. Never put provider secrets in GitHub or client-side JavaScript.
+Check these in Supabase Dashboard → Edge Functions → Secrets. Do not paste secret values into GitHub or the frontend.
 
-## Security checklist
+- `OPENAI_API_KEY` — required for generation.
+- `OPENAI_MODEL` — recommended; set to a model available to the API account.
+- `ALLOWED_ORIGIN` — recommended; set to the exact production KIVAROA origin.
 
-- [ ] RLS enabled on every user-data table.
-- [ ] Test that User A cannot read or modify User B's rows.
-- [ ] Confirm anon role cannot access private tables.
-- [ ] Configure production redirect URLs.
-- [ ] Configure database backups and project recovery.
-- [ ] Add account export and deletion flows before public launch.
+Supabase injects the project URL and legacy API keys into Edge Functions in compatible environments. The function currently expects `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; verify these are available in the deployed runtime. Never expose the service-role key to the browser.
 
+## Authentication
 
-## 6. Deploy the Food & Nutrition function
+In Supabase Authentication → URL Configuration:
+1. Set the Site URL to the verified production KIVAROA website.
+2. Add the exact production website URL to Redirect URLs.
+3. Choose whether email confirmation is required.
+4. Test registration, confirmation, sign-in, session refresh and sign-out.
 
-Install and authenticate the Supabase CLI, link the project, then deploy the function:
+## Payment integration — not yet connected
 
-```bash
-supabase login
-supabase link --project-ref YOUR_PROJECT_REF
-supabase functions deploy generate-food-plan
-```
+Credit packs are displayed in the frontend, but no checkout or payment webhook is deployed. Before enabling purchases:
+1. Create one-time products/prices in the payment provider.
+2. Create a server-side checkout-session function that derives pack and price from a trusted server-side product map.
+3. Create a webhook endpoint with JWT verification disabled only for that webhook, and verify the provider's raw-body signature.
+4. Deduplicate webhook event IDs and credit each successful payment exactly once using the credit transaction ledger.
+5. Test successful payments, failed payments, duplicate webhooks, refunds and chargebacks in test mode.
 
-Set server-side secrets (the service-role key and AI key must never be exposed to the browser):
+## Production test checklist
 
-```bash
-supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY
-supabase secrets set OPENAI_MODEL=gpt-6.3-astra
-supabase secrets set ALLOWED_ORIGIN=https://YOUR_DEPLOYED_KIVAROA_DOMAIN
-```
-
-Supabase provides `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions when deployed in the project. Verify the project's current function secret environment before deployment. If any are not injected automatically, configure them as secrets in the dashboard.
-
-Invoke `generate-food-plan` with a signed-in user's access token and a JSON body containing `goal`, `weekly_budget`, `servings`, optional `currency`, `allergies`, `preferences` and `equipment`.
-
-The function validates the Supabase session, bounds inputs, requests structured output from the OpenAI Responses API and saves the plan under the authenticated user. It returns no generated plan when authentication, generation or persistence fails.
-
-**Important:** this function is committed as a deployment scaffold. It has not been deployed or tested against a live Supabase project. Add usage quotas and abuse/rate limiting before exposing it publicly. The frontend is not yet connected to Supabase Auth or this function.
+- [ ] Create a test user and confirm the 20 KC welcome credit is granted exactly once.
+- [ ] Verify a user can read only their own wallet, transactions, preferences and plans.
+- [ ] Verify anon and authenticated roles cannot execute the privileged credit RPC.
+- [ ] Generate a seven-day plan and confirm exactly 20 KC are charged.
+- [ ] Force a generation/save failure and confirm credits are refunded exactly once.
+- [ ] Confirm an invalid or expired JWT is rejected.
+- [ ] Verify the configured OpenAI model and all required secrets.
+- [ ] Complete payment webhook tests before enabling credit purchases.
