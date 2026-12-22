@@ -51,4 +51,7 @@ jobs:
             exit 0
           fi
           git commit -m "Update opportunity feed"
+          # Manual code changes may land while the feed is being generated.
+          # Rebase the generated feed commit onto the latest main before pushing.
+          git pull --rebase origin main
           git push
