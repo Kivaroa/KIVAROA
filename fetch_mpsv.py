@@ -35,7 +35,7 @@ def flatten_text(value):
     if isinstance(value, list):
         return ", ".join(filter(None, (flatten_text(v) for v in value)))
     if isinstance(value, dict):
-        for key in ("cs", "nazev", "label", "hodnota", "text"):
+        for key in ("cs", "nazev", "name", "label", "hodnota", "text"):
             if key in value:
                 text = flatten_text(value[key])
                 if text:
@@ -139,7 +139,8 @@ def main():
             profession = flatten_text(item.get("pozadovanaProfese"))
             if not profession:
                 continue
-            employer = flatten_text(item.get("zamestnavatel"))
+            employer_data = item.get("zamestnavatel") or {}
+            employer = flatten_text(employer_data.get("nazev") if isinstance(employer_data, dict) else employer_data)
             description = flatten_text(item.get("upresnujiciInformace"))
             relation_ids = item.get("pracovnePravniVztahy") or []
             relation_labels = lookup_labels(relation_ids, relations)
@@ -165,11 +166,9 @@ def main():
                 municipality = municipalities.get(str(municipality_ref.get("id", "")), "")
             location = municipality or address_text(item)
             employer_url = (item.get("urlAdresa") or "").strip()
-            # urlAdresa points to the employer's website, not the MPSV vacancy detail.
-            url = (
-                f"https://up.gov.cz/volna-mista-v-cr#/volna-mista-detail/{portal_id}"
-                if portal_id else employer_url
-            )
+            # MPSV schema defines urlAdresa as the employer website, not a
+            # stable vacancy-detail URL. Do not fabricate a record URL.
+            url = "https://up.gov.cz/volna-mista-v-cr"
 
             published = (item.get("datumVlozeni") or "")[:10]
             updated = (item.get("datumZmeny") or "")[:10]
@@ -192,7 +191,7 @@ def main():
                 "updated": updated,
                 "deadline": expiry or "",
                 "compensation": compensation,
-                "url": url or "https://up.gov.cz/volna-mista-v-cr",
+                "url": url,
                 "employer_url": employer_url,
                 "source": "MPSV / Úřad práce ČR",
                 "source_reference": reference,
