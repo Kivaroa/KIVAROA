@@ -44,7 +44,7 @@ function validDate(value) {
   const d = new Date(value.length === 7 ? value + "-01T00:00:00Z" : value + "T00:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(value);
 }
-function flattenPrices(payload) {
+function flattenPrices(payload, requestedOrigin, requestedCurrency) {
   const data = payload && payload.data;
   if (!data || typeof data !== "object") return [];
   const rows = [];
@@ -53,10 +53,10 @@ function flattenPrices(payload) {
     for (const item of Object.values(group)) {
       if (!item || typeof item !== "object" || !Number.isFinite(Number(item.price))) continue;
       rows.push({
-        origin: item.origin || null,
+        origin: item.origin || requestedOrigin,
         destination: item.destination || destination,
         price: Number(item.price),
-        currency: item.currency || null,
+        currency: item.currency || requestedCurrency,
         airline: item.airline || null,
         flightNumber: item.flight_number || null,
         departureAt: item.departure_at || null,
@@ -144,7 +144,7 @@ export default {
       if (payload.success === false) {
         return json({ error: "provider_response_error", message: payload.error || "Provider returned an error." }, 502, originHeader);
       }
-      const offers = flattenPrices(payload);
+      const offers = flattenPrices(payload, origin, currency);
       const now = new Date().toISOString();
       return json({
         ok: true,
