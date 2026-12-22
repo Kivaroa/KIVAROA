@@ -1,55 +1,59 @@
 # KIVAROA
 
-**Objav viac. Cestuj za menej.**
+**Your everyday life, simplified.**
 
-KIVAROA je nový projekt na vyhľadávanie cenovo dostupných výletov a krátkych dovoleniek. Používateľ si vyberie miesto odchodu, rozpočet na osobu, dĺžku pobytu a flexibilitu termínu. Cieľom je nájsť kombinácie dopravy a ubytovania, ktoré sa zmestia do zadaného rozpočtu.
+KIVAROA is being repositioned as an everyday-life assistant. It brings practical planning tools into one place: food and nutrition, fitness, smart shopping, personal finance, savings goals and a daily planner.
 
-## Produktový smer
+## Product modules
 
-- Lacné city breaky, víkendové výlety a krátke dovolenky.
-- Primárny štartovací trh: Slovensko, Česko a okolité odletové/odchodové uzly (Bratislava, Viedeň, Budapešť, Praha, Košice).
-- Vyhľadávanie podľa celkového rozpočtu, nie iba podľa destinácie.
-- Kombinácie leteckej, autobusovej a železničnej dopravy s ubytovaním.
-- Flexibilné dátumy a dĺžka pobytu.
-- Rezervácia a platba sa v MVP dokončujú priamo u externých partnerov; KIVAROA nebude na začiatku predávať vlastné balíky zájazdov.
-- Monetizácia: affiliate provízie a neskôr sponzorované umiestnenia alebo prémiové upozornenia.
+- **Food & Nutrition** — meal planning based on budget, dietary preferences, allergies, available stores and kitchen appliances.
+- **Fitness** — workout planning based on goals, experience, schedule and available equipment.
+- **Smart Shopping** — product discovery and comparison of prices, merchants and delivery options.
+- **Smart Finance** — personal budget overview and spending plans.
+- **Smart Goals** — savings targets and progress tracking.
+- **Daily Planner** — tasks and day planning.
 
-## Aktuálny stav
+## Membership concept
 
-- Pôvodná domovská stránka pracovných ponúk bola nahradená novou responzívnou landing page KIVAROA.
-- Pripravené je prvé rozhranie vyhľadávania podľa odchodu, rozpočtu, dĺžky a termínu.
-- Zatiaľ nie sú pripojené živé ceny, inventár letov, autobusov, vlakov ani hotelov. Web to jasne komunikuje a nezobrazuje fiktívne ponuky.
-- Ďalšia technická fáza je výber a integrácia dátových/affiliate partnerov, normalizácia cien a výpočet celkovej ceny tripu.
+| Plan | Price | Intended access |
+|---|---:|---|
+| Free | €0 | One 7-day meal plan, one 7-day workout plan, one savings goal |
+| Plus | €9.99/month | Food, Fitness and expanded Goals |
+| Pro | €19.99/month | Plus + Smart Shopping, Smart Finance and Daily Planner |
+| Ultra | €29.99/month | Pro + personal AI agent, proactive recommendations and automations |
 
-## Produktové pravidlá
+Prices and limits are product decisions for the MVP; billing is not yet connected.
 
-1. Nikdy nezobrazovať odhadovanú alebo starú cenu ako aktuálne dostupnú ponuku.
-2. Pri každej ponuke uvádzať dátum a čas poslednej kontroly ceny.
-3. Zobrazovať cenu na osobu aj celkovú cenu pre zadaný počet cestujúcich.
-4. Oddeliť cenu dopravy, ubytovania a prípadné povinné poplatky.
-5. Jasne uviesť, čo je zahrnuté a čo nie (batožina, transfer, raňajky, dane).
-6. Používateľa presmerovať na externého poskytovateľa na rezerváciu; neinkasovať platbu za zájazd v prvej verzii.
-7. Dodržiavať podmienky API a affiliate partnerov; neobchádzať blokovanie, CAPTCHA ani prístupové obmedzenia.
+## Current implementation
 
-## Plán
+The current branch `rebrand-life-assistant` contains a responsive single-page frontend prototype with:
+- six module entry points and interactive input forms;
+- local demo persistence for a savings goal;
+- a simple personal budget calculation;
+- the four membership tiers;
+- mobile navigation and PWA manifest/service worker.
 
-### Fáza 1 — produktové MVP
-- Dokončiť špecifikáciu vyhľadávania a výsledkov.
-- Vybrať dostupné affiliate/API zdroje pre lety, autobusy/vlaky a ubytovanie.
-- Overiť, ktoré zdroje umožňujú vyhľadávanie cien a komerčné zobrazovanie.
-- Navrhnúť dátový model tripu a cache cien.
+The module forms currently prepare and display user inputs. They do **not** call an AI model yet. Smart Shopping does **not** retrieve live prices. There is no authentication, cloud database, Stripe billing, or production AI backend connected.
 
-### Fáza 2 — živé vyhľadávanie
-- Napojenie zdrojov.
-- Kombinovanie dopravy a ubytovania.
-- Filtrovanie podľa rozpočtu, termínu a dĺžky.
-- Označenie poslednej kontroly cien a presmerovanie na rezerváciu.
+## Next engineering phases
 
-### Fáza 3 — rast a monetizácia
-- Affiliate tracking.
-- Upozornenia na pokles cien.
-- Uložené vyhľadávania a personalizované odporúčania.
+1. **Backend foundation:** Supabase project, schema, authentication, Row Level Security and user profiles.
+2. **AI service:** server-side model calls, structured outputs, input validation, usage metering and safety checks.
+3. **Food & Fitness:** real weekly meal/workout generation and saved plans.
+4. **Smart Shopping:** licensed product/price data sources, merchant links, timestamps and price freshness.
+5. **Finance, Goals and Planner:** durable user data and cross-module workflows.
+6. **Billing:** Stripe products, subscriptions, webhooks and server-side entitlement checks.
+7. **Production readiness:** privacy policy, terms, consent, deletion/export flows, monitoring and tests.
 
-## Vývoj
+## Product integrity rules
 
-Web je statická stránka hostovaná cez GitHub Pages. Zatiaľ nie je potrebný používateľský účet ani databáza. Backend sa doplní až vtedy, keď bude jasný zdroj živých cien a spôsob ich licencovaného použitia.
+- Never fabricate live product prices, stock, merchants or availability.
+- Clearly label AI-generated meal and workout plans as suggestions, and account for allergies, injuries and other constraints.
+- Do not claim to connect to a bank or external account unless an authorized integration exists.
+- Enforce plan limits on the server, not only in the frontend.
+- Keep secrets and API keys out of browser code and Git history.
+- Protect user data with authentication, authorization and database Row Level Security.
+
+## Hosting
+
+The frontend is a static web app currently hosted through GitHub Pages. Backend services will be added when their configuration and credentials are available.
