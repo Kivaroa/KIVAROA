@@ -26,6 +26,17 @@
           "access": "public_portal",
           "coverage": "National notices, including notices not necessarily present in TED. Open-data distribution and machine-readable access must be validated before integration.",
           "notes": "Official public portal is available, but a stable, documented machine-readable export/API for notice harvesting has not yet been verified. Do not scrape until permitted access and technical interface are confirmed."
+        },
+        {
+          "id": "sluzby-zamestnanosti",
+          "name": "Služby zamestnanosti / ÚPSVaR",
+          "type": "job_opportunity",
+          "status": "access_validation_required",
+          "url": "https://www.sluzbyzamestnanosti.gov.sk/",
+          "documentation": "https://www.upsvr.gov.sk/sluzby-zamestnanosti/aktuality/ako-plnit-povinnost-oznamovat-volne-pracovne-miesta.html?page_id=1151788",
+          "access": "portal_and_authorised_partner_api",
+          "coverage": "Slovak job vacancies. Official information says employment portals transmit vacancies through a technical API under an agreement/authorisation with the Central Office of Labour.",
+          "notes": "Do not automate portal scraping. Confirm partner agreement, API specification and permitted reuse with ÚPSVaR before importing."
         }
       ]
     },
@@ -53,34 +64,17 @@
           "access": "public_open_data_machine_readable",
           "coverage": "New JSON open data from February 2024. Official NIPEZ rules designate Open Data for machine processing; do not automate the consumer-facing NIPEZ API.",
           "notes": "Official NIPEZ rules explicitly prohibit automated machine use of frontend APIs and direct machine processing to the Open Data interface at https://isvz.nipez.cz/opendata. Use only published Open Data datasets and their documented download mechanism; do not scrape the consumer-facing API. Dataset download format, update cadence and individual notice URLs still need validation."
-        }
-      ]
-    },
-    {
-      "code": "PL",
-      "name": "Poľsko",
-      "sources": [
-        {
-          "id": "ted-pl",
-          "name": "TED Search API",
-          "type": "public_procurement",
-          "status": "connected",
-          "url": "https://api.ted.europa.eu/v3/notices/search",
-          "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
-          "access": "anonymous",
-          "coverage": "Published EU-level procurement notices with Polish buyer country; last 45 days in current importer."
         },
         {
-          "id": "bzp-api",
-          "name": "e-Zamówienia BZP API",
-          "type": "public_procurement",
-          "status": "connected",
-          "url": "https://ezamowienia.gov.pl/mo-board/api/v1/notice",
-          "documentation": "https://ezamowienia.gov.pl/pl/integracja/",
-          "access": "anonymous_public_api",
-          "rate_limit": "30 requests per minute per IP; HTTP 403 when exceeded",
-          "coverage": "National BZP notices imported for the last 45 days using paginated reads; page and record coverage is bounded by a per-run request cap.",
-          "notes": "Importer is active. PageNumber pagination is implemented with PageSize=100 and a 24-request safety cap per run to remain below the official 30 requests/minute/IP limit. Validate live page traversal and notice-level deep links; API does not provide a document-download endpoint."
+          "id": "mpsv-job-vacancies",
+          "name": "MPSV job vacancies open dataset",
+          "type": "job_opportunity",
+          "status": "dataset_identified_validation_required",
+          "url": "https://data.gov.cz/dataset?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00551023%2Fadb4b3fb85cd2e96ee508e4e5a78b567",
+          "documentation": "https://data.gov.cz/",
+          "access": "public_open_data_json",
+          "coverage": "Daily dataset of vacancies registered by the Czech Labour Office; confirm current download URL, schema, licence and record-level links.",
+          "notes": "Official National Data Catalog lists a JSON distribution and daily update frequency. Vacancy data may contain personal data; minimise it and verify licence and retention rules before import."
         }
       ]
     }
@@ -92,11 +86,10 @@
     "business_demand"
   ],
   "notes": [
-    "A source marked connected is currently used by the TED importer.",
-    "research_required sources are not yet imported into the live feed.",
-    "Private opportunities and jobs need separate source discovery, terms-of-use review and source-specific adapters.",
-    "Do not claim complete country coverage until national sources are integrated and validated.",
-    "Czech NIPEZ consumer-facing API must not be used for automated harvesting; use official Open Data datasets for machine processing.",
-    "Polish BZP API is free and anonymous for reading national notices, subject to a 30 requests/minute/IP limit."
+    "Product scope is Slovakia and Czechia only; Poland is intentionally excluded.",
+    "Only sources marked connected are used in the live feed.",
+    "Jobs, brigades, private contracts and subcontracting must be imported only after source access, terms and data quality are validated.",
+    "Keep opportunity_type distinct from worker/business role; a job vacancy is not the same thing as a commercial contract.",
+    "Every record should retain source URL, publication date, expiry/deadline and source verification status."
   ]
 }
