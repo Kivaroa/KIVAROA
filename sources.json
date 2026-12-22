@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-22",
+  "countries": [
+    {
+      "code": "SK",
+      "name": "Slovensko",
+      "sources": [
+        {
+          "id": "ted-sk",
+          "name": "TED Search API",
+          "type": "public_procurement",
+          "status": "connected",
+          "url": "https://api.ted.europa.eu/v3/notices/search",
+          "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
+          "access": "anonymous",
+          "coverage": "Published EU-level procurement notices with Slovak buyer country; last 45 days in current importer."
+        },
+        {
+          "id": "uvo-bulletin",
+          "name": "Vestník verejného obstarávania",
+          "type": "public_procurement",
+          "status": "research_required",
+          "url": "https://portal.uvo.gov.sk/vestnik-a-registre/vestnik",
+          "documentation": "https://www.uvo.gov.sk/zaujemca-uchadzac/vestnik",
+          "access": "public_portal",
+          "coverage": "National notices, including notices not necessarily present in TED. Open-data distribution and machine-readable access must be validated before integration."
+        }
+      ]
+    },
+    {
+      "code": "CZ",
+      "name": "Česko",
+      "sources": [
+        {
+          "id": "ted-cz",
+          "name": "TED Search API",
+          "type": "public_procurement",
+          "status": "connected",
+          "url": "https://api.ted.europa.eu/v3/notices/search",
+          "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
+          "access": "anonymous",
+          "coverage": "Published EU-level procurement notices with Czech buyer country; last 45 days in current importer."
+        },
+        {
+          "id": "isvz-open-data",
+          "name": "ISVZ Open Data",
+          "type": "public_procurement",
+          "status": "research_required",
+          "url": "https://isvz.nipez.cz/opendata/nova",
+          "documentation": "https://isvz.nipez.cz/centrum-podpory/napoveda/webovy-portal-isvz/open-data/nova-open-data-dokumentace-json-formatu",
+          "access": "public_open_data",
+          "coverage": "New public procurement open data from February 2024; published as JSON. Large monthly datasets require streaming or incremental processing."
+        }
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poľsko",
+      "sources": [
+        {
+          "id": "ted-pl",
+          "name": "TED Search API",
+          "type": "public_procurement",
+          "status": "connected",
+          "url": "https://api.ted.europa.eu/v3/notices/search",
+          "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
+          "access": "anonymous",
+          "coverage": "Published EU-level procurement notices with Polish buyer country; last 45 days in current importer."
+        },
+        {
+          "id": "bzp-api",
+          "name": "e-Zamówienia BZP API",
+          "type": "public_procurement",
+          "status": "research_required",
+          "url": "https://ezamowienia.gov.pl/mo-board/api/v1/notice",
+          "documentation": "https://ezamowienia.gov.pl/pl/integracja/",
+          "access": "anonymous",
+          "rate_limit": "30 requests per minute per IP",
+          "coverage": "National BZP notices; does not replace TED for EU-level notices."
+        }
+      ]
+    }
+  ],
+  "future_source_types": [
+    "private_contract",
+    "subcontracting",
+    "job_opportunity",
+    "business_demand"
+  ],
+  "notes": [
+    "A source marked connected is currently used by the TED importer.",
+    "research_required sources are not yet imported into the live feed.",
+    "Private opportunities and jobs need separate source discovery, terms-of-use review and source-specific adapters.",
+    "Do not claim complete country coverage until national sources are integrated and validated."
+  ]
+}
