@@ -59,9 +59,9 @@ function renderAll(){document.getElementById("dealGrid").innerHTML=trips.filter(
 document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.type;renderAll()}));
 function providerLinks(destination,origin,when){
  const place=destination==="Kamkoľvek"?"anywhere":destination==="Celá Európa"?"Europe":destination;
- const q=destination==="Kamkoľvek"?"Round trip flights from "+origin+" to anywhere, flexible dates, cheapest":"Round trip flights from "+origin+" to "+place+", "+when+", cheapest";
+ const q=(destination==="Kamkoľvek"?"Round trip flights from "+origin+" to anywhere":"Round trip flights from "+origin+" to "+place)+(when==="any"?", flexible dates, cheapest":when==="weekend"?", this coming weekend":when==="month"?", this month":", next month")+", cheapest";
  const flight="https://www.google.com/travel/flights?q="+encodeURIComponent(q);
- const hotel="https://www.booking.com/searchresults.html?ss="+encodeURIComponent(place==="anywhere"?"Europe":place)+"&lang=sk&selected_currency=EUR&group_adults="+(lastSearch?.adults||2);
+ const hotel="https://www.booking.com/searchresults.html?ss="+encodeURIComponent(place==="anywhere"?"Europe":place)+"&lang=sk&selected_currency=EUR&group_adults="+(lastSearch?.adults||2)+"&no_rooms=1";
  return {flight,stay:hotel};
 }
 document.querySelector("#tripSearch").addEventListener("submit",e=>{
