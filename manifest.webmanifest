@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Trip Radar – Lacné výlety",
+  "short_name": "Trip Radar",
+  "description": "Objav výlety a dovolenky podľa svojho rozpočtu.",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#17211e",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
