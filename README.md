@@ -17,7 +17,7 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 
 ## Marketplace – smerovanie produktu
 
-Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy sa pred publikovaním moderujú a označujú oddelene od importovaných záznamov.
+Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy pracovných ponúk, brigád a súkromných zákaziek sa pred publikovaním moderujú a označujú oddelene od importovaných verejných zákaziek.
 
 - Pripravený je prvý formulár na návrh ponuky cez GitHub Issue Forms.
 - Návrhy sa zatiaľ nezobrazujú automaticky vo verejnom feede; vyžadujú manuálnu kontrolu.
@@ -34,7 +34,7 @@ Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované pr�
 - NIPEZ: pridaný streamovací importer `fetch_nipez.py` a samostatná mesačná GitHub Actions automatizácia. Import spracúva veľký JSON export postupne a ponecháva iba zákazky s aktívnou budúcou lehotou na podanie. Zdroj zostáva v stave testovania, kým neprejde prvým živým behom.
 - Automatizácia: pracovné ponuky MPSV sa obnovujú každých 6 hodín; verejné obstarávania z TED majú samostatný plán každé 3 dni o 04:17 UTC. NIPEZ export sa zatiaľ obnovuje mesačne podľa periodicity zdroja; po úspešnej validácii sa vyhodnotí ďalšia frekvencia. Beh jednotlivých feedov je serializovaný.
 - Poľsko a poľský BZP importer už nie sú súčasťou produktu ani automatizácie.
-- Pracovné ponuky, brigády, súkromné zákazky a subdodávky zatiaľ nie sú v live feede.
+- Súkromné zákazky sa neimportujú z externých inzertných portálov; budú sa pridávať iba cez vlastnú inzerciu používateľov.
 
 ## Zdrojové pokrytie a obmedzenia
 
@@ -54,7 +54,7 @@ Kompletný pracovný register zdrojov je v [SOURCE_REGISTER.md](SOURCE_REGISTER.
 - TED pokrýva európske verejné oznámenia, nie všetky národné zákazky. NIPEZ má doplniť časť českých národných zákaziek, ale nebude označený za produkčný zdroj pred úspešným importom a kontrolou výsledkov.
 - České pracovné ponuky: oficiálny JSON export MPSV je identifikovaný a jeho schéma aj podmienky užitia sú verejné. Dataset sa aktualizuje denne; obsahuje len schválené, zverejňované a neexpirované miesta. Importer používa referenčné číslo, profesiu, zamestnávateľa, lokalitu, mzdu, typ vzťahu a expiráciu; nezískava kontaktné údaje fyzických osôb. Detail sa otvára na pôvodnom portáli Úradu práce. Produkčný feed bol potvrdený úspešným CI testom 22. 12. 2026.
 - Slovenské pracovné ponuky: portál Služby zamestnanosti je identifikovaný; automatizované rozhranie pre pracovné portály je viazané na dohodu/poverenie s ÚPSVaR. Pred importom treba potvrdiť legálny a technický prístup.
-- Súkromné zákazky a subdodávky vyžadujú samostatné zdroje, licenčnú kontrolu a pravidlá proti duplicitám a podvodným inzerátom.
+- Súkromné zákazky sa nebudú agregovať z externých portálov. Budú pochádzať iba z používateľských inzerátov, s moderáciou, expiráciou a nahlasovaním podvodov.
 - Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
 
 ## Lokálne spustenie
