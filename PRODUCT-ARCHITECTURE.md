@@ -29,7 +29,7 @@ New users receive 20 KC once at signup.
 | Action | Credit cost |
 |---|---:|
 | Daily meal plan | 5 KC |
-| Weekly meal plan | 18 KC |
+| Weekly meal plan | 20 KC |
 | Meal edit | 2 KC |
 | Workout plan | 12 KC |
 | Budget analysis | 8 KC |
@@ -86,7 +86,7 @@ The server authenticates the user, validates and bounds the input, checks and at
 
 ## API surface
 
-- POST `/functions/v1/generate-food-plan` – authenticate, charge 18 KC, generate and save a 7-day meal plan.
+- POST `/functions/v1/generate-food-plan` – authenticate, charge 20 KC, generate and save a 7-day meal plan.
 - GET `/rest/v1/plans` – retrieve the authenticated user's saved plans under RLS.
 - POST/PATCH `/rest/v1/goals` – manage goals under RLS.
 - Future: POST `/functions/v1/create-credit-checkout` – create one-time checkout for a fixed server-side credit pack.
