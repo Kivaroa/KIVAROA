@@ -1,8 +1,8 @@
-# Trip Radar
+# KIVAROA
 
 **Objav viac. Cestuj za menej.**
 
-Trip Radar je nový projekt na vyhľadávanie cenovo dostupných výletov a krátkych dovoleniek. Používateľ si vyberie miesto odchodu, rozpočet na osobu, dĺžku pobytu a flexibilitu termínu. Cieľom je nájsť kombinácie dopravy a ubytovania, ktoré sa zmestia do zadaného rozpočtu.
+KIVAROA je nový projekt na vyhľadávanie cenovo dostupných výletov a krátkych dovoleniek. Používateľ si vyberie miesto odchodu, rozpočet na osobu, dĺžku pobytu a flexibilitu termínu. Cieľom je nájsť kombinácie dopravy a ubytovania, ktoré sa zmestia do zadaného rozpočtu.
 
 ## Produktový smer
 
@@ -11,12 +11,12 @@ Trip Radar je nový projekt na vyhľadávanie cenovo dostupných výletov a krá
 - Vyhľadávanie podľa celkového rozpočtu, nie iba podľa destinácie.
 - Kombinácie leteckej, autobusovej a železničnej dopravy s ubytovaním.
 - Flexibilné dátumy a dĺžka pobytu.
-- Rezervácia a platba sa v MVP dokončujú priamo u externých partnerov; Trip Radar nebude na začiatku predávať vlastné balíky zájazdov.
+- Rezervácia a platba sa v MVP dokončujú priamo u externých partnerov; KIVAROA nebude na začiatku predávať vlastné balíky zájazdov.
 - Monetizácia: affiliate provízie a neskôr sponzorované umiestnenia alebo prémiové upozornenia.
 
 ## Aktuálny stav
 
-- Pôvodná domovská stránka pracovných ponúk bola nahradená novou responzívnou landing page Trip Radar.
+- Pôvodná domovská stránka pracovných ponúk bola nahradená novou responzívnou landing page KIVAROA.
 - Pripravené je prvé rozhranie vyhľadávania podľa odchodu, rozpočtu, dĺžky a termínu.
 - Zatiaľ nie sú pripojené živé ceny, inventár letov, autobusov, vlakov ani hotelov. Web to jasne komunikuje a nezobrazuje fiktívne ponuky.
 - Ďalšia technická fáza je výber a integrácia dátových/affiliate partnerov, normalizácia cien a výpočet celkovej ceny tripu.
