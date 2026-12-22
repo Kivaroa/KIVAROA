@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tender Radar CEE | Obchodné príležitosti</title>
-<meta name="description" content="Prehľad verejných zákaziek a obchodných príležitostí na Slovensku, v Česku a Poľsku.">
+<meta name="description" content="Práca, brigády, zákazky a spolupráce na Slovensku a v Česku.">
 <style>
 :root{color-scheme:dark;--bg:#090d12;--panel:#111923;--muted:#91a0b1;--line:#253241;--accent:#78e3b1;--white:#f4f7fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,system-ui,-apple-system,Arial,sans-serif}
@@ -52,22 +52,22 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </head>
 <body>
 <main class="wrap">
-<header><div class="logo">TENDER<span>RADAR</span></div><div class="navnote">Central Europe · Business opportunities</div></header>
+<header><div class="logo">TENDER<span>RADAR</span></div><div class="navnote">Slovensko · Česko · Pracovné a obchodné príležitosti</div></header>
 <section class="hero">
-<div class="eyebrow">Slovensko · Česko · Poľsko</div>
+<div class="eyebrow">Slovensko · Česko</div>
 <h1>Obchodné príležitosti.<br><span style="color:var(--accent)">Jasne a na jednom mieste.</span></h1>
-<p class="lead">Vyhľadávajte zákazky a príležitosti na spoluprácu v regióne strednej Európy. Menej manuálneho hľadania. Viac času na obchod.</p>
+<p class="lead">Nájdite si prácu, brigádu, zákazku alebo novú spoluprácu. Jedno miesto pre ľudí, živnostníkov aj firmy.</p>
 <div class="actions"><a class="btn" href="#prilezitosti">Zobraziť príležitosti</a><a class="btn secondary" href="#ako-to-funguje">Ako platforma funguje</a></div>
 </section>
 <section class="stats">
 <div class="stat"><strong id="count">—</strong><span>zverejnených príležitostí v aktuálnom prehľade</span></div>
-<div class="stat"><strong>3 krajiny</strong><span>Slovensko, Česko a Poľsko</span></div>
+<div class="stat"><strong>2 krajiny</strong><span>Slovensko a Česko</span></div>
 <div class="stat"><strong>Priebežne</strong><span>aktualizovaný prehľad</span></div>
 </section>
 <section id="prilezitosti">
-<div class="sectionhead"><div><div class="eyebrow">Aktuálny prehľad</div><h2>Najnovšie príležitosti</h2></div>
-<div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option><option value="Poľsko">Poľsko</option></select><input id="q" placeholder="Hľadať zákazku alebo zadávateľa"></div></div>
-<div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div>
+<div class="sectionhead"><div><div class="eyebrow">Práca · brigády · zákazky · spolupráce</div><h2>Najnovšie príležitosti</h2></div>
+<div class="filters"><select id="country"><option value="">Všetky krajiny</option><option value="Slovensko">Slovensko</option><option value="Česko">Česko</option></select><select id="kind"><option value="">Všetky typy</option><option value="job">Práca</option><option value="brigade">Brigády</option><option value="public_tender">Verejné zákazky</option><option value="private_contract">Súkromné zákazky</option><option value="subcontracting">Subdodávky</option><option value="freelance">Externá spolupráca</option></select><input id="q" placeholder="Hľadať pozíciu, zákazku alebo firmu"></div></div>
+<div id="feed" class="feed"><div class="empty">Načítavame aktuálne príležitosti…</div></div><p class="pricing-note">Aktuálne sú dostupné verejné zákazky. Zdroje pracovných ponúk, brigád a súkromných zákaziek pripájame postupne; nezobrazujeme ich ako dostupné, kým nemáme overené dáta.</p>
 </section>
 
 <section class="pricing" id="predplatne">
@@ -99,8 +99,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 
 <section class="info" id="ako-to-funguje">
 <div class="eyebrow">O platforme</div>
-<h2>Jedno miesto na vyhľadávanie nových zákaziek.</h2>
-<p>Tender Radar CEE zhromažďuje obchodné príležitosti z viacerých oblastí a krajín. Aktuálne je dostupný prehľad verejných zákaziek. Ďalšie kategórie a súkromné dopyty budú dopĺňané postupne.</p>
+<h2>Jedno miesto na hľadanie práce aj obchodných príležitostí.</h2>
+<p>Tender Radar zhromažďuje pracovné a obchodné príležitosti zo Slovenska a Česka. Cieľom je spojiť pracovné ponuky, brigády, verejné aj súkromné zákazky, subdodávky a externé spolupráce. Aktuálne sú dostupné verejné zákazky; ďalšie kategórie sa pripájajú postupne.</p>
 </section>
 <footer>© Tender Radar CEE. Informácie o každej príležitosti si pred obchodným rozhodnutím overte v jej pôvodnom oznámení.</footer>
 </main>
@@ -109,12 +109,14 @@ let tenders=[];
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
  const country=document.querySelector("#country").value;
+ const kind=document.querySelector("#kind").value;
  const q=document.querySelector("#q").value.toLowerCase();
- const rows=tenders.filter(t=>(!country||t.country===country)&&(!q||[t.title,t.buyer,t.cpv].join(" ").toLowerCase().includes(q)));
+ const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv].join(" ").toLowerCase().includes(q)));
  document.querySelector("#count").textContent=tenders.length;
  document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Predpokladaná hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail zákazky ↗"}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
 }
 document.querySelector("#country").addEventListener("change",render);
+document.querySelector("#kind").addEventListener("change",render);
 document.querySelector("#q").addEventListener("input",render);
 fetch("./tenders.json").then(r=>{if(!r.ok)throw new Error("feed unavailable");return r.json();}).then(d=>{tenders=Array.isArray(d.tenders)?d.tenders:[];render();}).catch(()=>{document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';});
 </script>
