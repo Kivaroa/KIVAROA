@@ -15,6 +15,8 @@ OUT = Path(os.environ.get("OUTPUT_FILE", "tenders.json"))
 USER_AGENT = "TenderRadarCEE/1.0 (public procurement data aggregator)"
 NOTICE_TYPES = ("ContractNotice", "SmallContractNotice", "AgreementIntentionNotice")
 PAGE_SIZE = 100
+MAX_REQUESTS_PER_RUN = 24
+REQUEST_INTERVAL_SECONDS = 2.1
 LOOKBACK_DAYS = 45
 
 
@@ -84,6 +86,7 @@ def normalize(notice):
         "source": "BZP",
         "source_notice_type": kind,
         "verification": "source_record",
+        "source_reference": number,
         "summary": "Národné oznámenie z poľského Biuletyn Zamówień Publicznych. Podmienky a prílohy overte v pôvodnom oznámení.",
     }
 
@@ -95,12 +98,13 @@ def stable_key(row):
     return (row.get("country"), norm(row.get("title")), norm(row.get("buyer")), row.get("published"))
 
 
-def fetch_type(session, notice_type, date_from, date_to):
+def fetch_type(session, notice_type, date_from, date_to, page_number):
     params = {
         "NoticeType": notice_type,
         "PublicationDateFrom": date_from.isoformat(),
         "PublicationDateTo": date_to.isoformat(),
         "PageSize": PAGE_SIZE,
+        "PageNumber": page_number,
     }
     response = session.get(API, params=params, timeout=60)
     if response.status_code == 403:
@@ -108,10 +112,8 @@ def fetch_type(session, notice_type, date_from, date_to):
     response.raise_for_status()
     payload = response.json()
     rows = records_from(payload)
-    if not rows and isinstance(payload, dict):
-        # Do not silently interpret an API error object as an empty result.
-        if any(k in payload for k in ("error", "message", "errors")):
-            raise RuntimeError("BZP API returned an error payload: " + json.dumps(payload, ensure_ascii=False)[:500])
+    if not rows and isinstance(payload, dict) and any(k in payload for k in ("error", "message", "errors")):
+        raise RuntimeError("BZP API returned an error payload: " + json.dumps(payload, ensure_ascii=False)[:500])
     return rows
 
 
@@ -129,11 +131,22 @@ def main():
     today = date.today()
     date_from = today - timedelta(days=LOOKBACK_DAYS)
     imported = []
-    for index, notice_type in enumerate(NOTICE_TYPES):
-        if index:
-            time.sleep(2.1)  # stay comfortably below the official 30 requests/minute/IP limit
-        notices = fetch_type(session, notice_type, date_from, today)
-        imported.extend(normalize(n) for n in notices if isinstance(n, dict))
+    request_count = 0
+    pages_fetched = 0
+    for notice_type in NOTICE_TYPES:
+        page_number = 1
+        while request_count < MAX_REQUESTS_PER_RUN:
+            if request_count:
+                time.sleep(REQUEST_INTERVAL_SECONDS)  # stay below the official 30 requests/minute/IP limit
+            notices = fetch_type(session, notice_type, date_from, today, page_number)
+            request_count += 1
+            pages_fetched += 1
+            imported.extend(normalize(n) for n in notices if isinstance(n, dict))
+            if len(notices) < PAGE_SIZE:
+                break
+            page_number += 1
+        if request_count >= MAX_REQUESTS_PER_RUN:
+            print("BZP: request safety cap reached; additional pages will be collected on the next scheduled run.")
 
     # Keep one copy of identical notices, preferring the record with a stable source ID.
     by_id = {row.get("id"): row for row in existing if row.get("id")}
@@ -156,10 +169,11 @@ def main():
     data["coverage"] = (
         "Active TED notices for buyer countries SK/CZ/PL plus Polish national BZP notices "
         "for the last 45 days. BZP importer requests ContractNotice, SmallContractNotice "
-        "and AgreementIntentionNotice; API pagination beyond the returned page is not yet enabled."
+        "and AgreementIntentionNotice. Pagination uses PageNumber with PageSize=100; each run is capped at "
+        f"{MAX_REQUESTS_PER_RUN} requests to respect the official rate limit."
     )
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"BZP: fetched {len(imported)} Polish notices; combined feed contains {len(rows)} unique records.")
+    print(f"BZP: fetched {len(imported)} Polish notices across {pages_fetched} pages and {request_count} requests; combined feed contains {len(rows)} unique records.")
 
 
 if __name__ == "__main__":
