@@ -34,7 +34,8 @@ Kým prístup nie je udelený, bezpečný fallback je presmerovanie na Booking.c
 
 ## Čo je potrebné pred zapnutím reálnych dát
 
-- Travelpayouts účet a Aviasales program; požiadať o prístup k Data API.
+- Vytvoriť Travelpayouts účet, pripojiť Aviasales program a získať Data API token v profile.
+- Overiť, ktoré Data API endpointy a polia pokrývajú odletiská a destinácie, ktoré KIVAROA zobrazuje; výsledky musia niesť čas poslednej aktualizácie a označenie cache ceny.
 - Pri živom vyhľadávaní overiť aktuálnu oprávnenosť KIVAROA podľa MAU a schválenia.
 - Booking.com Managed Affiliate Partner schválenie a API credentials.
 - Serverové prostredie a doména/HTTPS.
@@ -46,3 +47,19 @@ Kým prístup nie je udelený, bezpečný fallback je presmerovanie na Booking.c
 - Neprezentovať cache ceny ako garantovanú aktuálnu cenu.
 - Pri každej ponuke ukazovať zdroj a čas overenia.
 - Ak cena alebo dostupnosť nie je potvrdená, zobrazovať „Overiť u predajcu“, nie vymyslenú sumu.
+
+
+## Aktualizácia podmienok – 22. 12. 2026
+
+- Travelpayouts uvádza pre Aviasales Data API dostupnosť po registrácii a pripojení Aviasales programu; ceny pochádzajú z cache a ich vek závisí od typu dopytu (približne 2–7 dní).
+- Aviasales Flights Search API vyžaduje minimálne 50 000 aktuálne overených MAU; samotné splnenie hranice nezaručuje schválenie.
+- Booking.com Demand API vyžaduje Managed Affiliate Partner status, Partner Centre, API token a Affiliate ID. Bez týchto údajov nemožno vykonávať autentifikované volania.
+- Do získania prístupov zostáva frontend v režime externých presmerovaní; nesmie zobrazovať odhadované ani vymyslené ceny ako ponuky.
+
+## Implementačné poradie
+
+1. Získať Travelpayouts Data API token a pripojiť Aviasales program.
+2. Pripraviť Cloudflare Worker endpoint a uložiť token ako Worker secret.
+3. Implementovať iba tie Data API dopyty, ktorých parametre a pokrytie sú potvrdené v dokumentácii; ukladať čas načítania a časovú platnosť cache.
+4. Zobraziť cenové tipy oddelene od live výsledkov a vždy označiť „orientačná cena z cache“.
+5. Až po schválení Booking.com partnerstva pridať ubytovacie vyhľadávanie cez Demand API.
