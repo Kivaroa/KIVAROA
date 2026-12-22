@@ -1,5 +1,5 @@
-name: Pridať pracovnú alebo obchodnú príležitosť
-description: Navrhnite pracovnú ponuku, brigádu, zákazku alebo spoluprácu na zverejnenie.
+name: Pridať pracovnú ponuku, brigádu alebo zákazku
+description: Navrhnite pracovnú ponuku, brigádu alebo verejnú či súkromnú zákazku na zverejnenie.
 title: "[NOVÁ PONUKA] "
 labels: ["new-listing", "needs-review"]
 body:
@@ -16,8 +16,6 @@ body:
         - Práca
         - Brigáda
         - Súkromná zákazka
-        - Subdodávka
-        - Externá spolupráca
         - Verejná zákazka
     validations:
       required: true
@@ -53,7 +51,7 @@ body:
     id: title
     attributes:
       label: Názov ponuky
-      placeholder: napr. Hľadáme elektrikára – živnostníka
+      placeholder: napr. Hľadáme elektrikára / Rekonštrukcia bytu
     validations:
       required: true
   - type: textarea
