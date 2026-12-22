@@ -141,17 +141,24 @@ def extract_record(row, now):
     else:
         value = ""
 
-    buyer = find_value(row, (
-        "nazev_zadavatele", "nazev_zadavatele", "nazev_organizace",
-        "nazev_subjektu", "nazev"
-    ))
-    buyer = buyer or "Zadavatel neuveden"
+    buyer = ""
+    for procedure in vz.get("zadavaci_postupy") or []:
+        zadavatel = (procedure.get("zadavatel_zadavaciho_postupu") or {})
+        for party in zadavatel.get("zadavatele") or []:
+            subject = party.get("subjekt") or {}
+            buyer = text(subject.get("nazev_subjektu"))
+            if buyer:
+                break
+        if buyer:
+            break
+    if not buyer:
+        buyer = "Zadavatel neuveden"
     kind = text(vz.get("druh_verejne_zakazky"))
     regime = text(vz.get("rezim_verejne_zakazky"))
     procedure = find_value(vz, ("druh_zadavaciho_postupu",))
     source_url = "https://isvz.nipez.cz/opendata/nova"
     profile = find_value(vz, ("odkaz_na_profil",))
-    docs = find_value(vz, ("zadávací_dokumentace_je_dostupna_na", "zadávací_dokumentace_je_dostupna_na"))
+    docs = find_value(vz, ("zadavaci_dokumentace_je_dostupna_na",))
     url = profile or docs or source_url
     if url and not re.match(r"^https?://", url, re.I):
         url = source_url
@@ -163,7 +170,7 @@ def extract_record(row, now):
         "title": title,
         "buyer": buyer,
         "country": "Česko",
-        "published": text(vz.get("casova_znacka"))[:10],
+        "published": (find_value(vz, ("datum_a_cas_uverejneni_ve_VVZ", "datum_a_cas_odeslani_k_uverejneni")) or text(vz.get("casova_znacka")))[:10],
         "deadline": min(deadlines).isoformat(),
         "value": value,
         "cpv": ", ".join(sorted(set(cpv))),
