@@ -24,7 +24,8 @@
           "url": "https://portal.uvo.gov.sk/vestnik-a-registre/vestnik",
           "documentation": "https://www.uvo.gov.sk/zaujemca-uchadzac/vestnik",
           "access": "public_portal",
-          "coverage": "National notices, including notices not necessarily present in TED. Open-data distribution and machine-readable access must be validated before integration."
+          "coverage": "National notices, including notices not necessarily present in TED. Open-data distribution and machine-readable access must be validated before integration.",
+          "notes": "Official public portal is available, but a stable, documented machine-readable export/API for notice harvesting has not yet been verified. Do not scrape until permitted access and technical interface are confirmed."
         }
       ]
     },
@@ -49,8 +50,9 @@
           "status": "research_required",
           "url": "https://isvz.nipez.cz/opendata/nova",
           "documentation": "https://isvz.nipez.cz/centrum-podpory/napoveda/webovy-portal-isvz/open-data/nova-open-data-dokumentace-json-formatu",
-          "access": "public_open_data",
-          "coverage": "New public procurement open data from February 2024; published as JSON. Large monthly datasets require streaming or incremental processing."
+          "access": "public_open_data_machine_readable",
+          "coverage": "New JSON open data from February 2024. Official NIPEZ rules designate Open Data for machine processing; do not automate the consumer-facing NIPEZ API.",
+          "notes": "Use published Open Data datasets and their documented download mechanism. Do not scrape frontend API; machine access to consumer-facing APIs may be blocked."
         }
       ]
     },
@@ -75,9 +77,10 @@
           "status": "research_required",
           "url": "https://ezamowienia.gov.pl/mo-board/api/v1/notice",
           "documentation": "https://ezamowienia.gov.pl/pl/integracja/",
-          "access": "anonymous",
-          "rate_limit": "30 requests per minute per IP",
-          "coverage": "National BZP notices; does not replace TED for EU-level notices."
+          "access": "anonymous_public_api",
+          "rate_limit": "30 requests per minute per IP; HTTP 403 when exceeded",
+          "coverage": "National BZP notices; does not replace TED for EU-level notices.",
+          "notes": "Official e-Zamówienia documentation confirms free anonymous read access to national BZP notices. API schema and pagination must be validated before production integration."
         }
       ]
     }
@@ -92,6 +95,8 @@
     "A source marked connected is currently used by the TED importer.",
     "research_required sources are not yet imported into the live feed.",
     "Private opportunities and jobs need separate source discovery, terms-of-use review and source-specific adapters.",
-    "Do not claim complete country coverage until national sources are integrated and validated."
+    "Do not claim complete country coverage until national sources are integrated and validated.",
+    "Czech NIPEZ consumer-facing API must not be used for automated harvesting; use official Open Data datasets for machine processing.",
+    "Polish BZP API is free and anonymous for reading national notices, subject to a 30 requests/minute/IP limit."
   ]
 }
