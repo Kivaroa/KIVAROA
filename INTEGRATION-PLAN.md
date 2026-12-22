@@ -72,3 +72,11 @@ Kým prístup nie je udelený, bezpečný fallback je presmerovanie na Booking.c
 - Pridaný `API-DEPLOY.md` s postupom nasadenia a uloženia tokenu cez `wrangler secret put TRAVELPAYOUTS_TOKEN`.
 - Worker zatiaľ nie je nasadený a bez secretu vracia `provider_not_configured`; verejný frontend zatiaľ nie je pripojený na Worker.
 - Zdroj dát je cache Aviasales Data API. Prázdna cache neznamená, že lety neexistujú; zobrazená cena nie je garantovaná dostupná tarifa.
+
+
+## Priame odkazy na poskytovateľov – 22. 12. 2026
+
+- Výsledky vyhľadávania v režime „Let + ubytovanie“ zobrazujú samostatné priame odkazy na Google Flights, Booking.com a Airbnb.
+- Odkazy prenášajú destináciu a počet cestujúcich; pri voľbe „Najbližší víkend“ prenášajú aj vypočítaný piatkový check-in a checkout podľa zvolenej dĺžky pobytu.
+- Pri flexibilnom termíne, aktuálnom mesiaci a budúcom mesiaci sa presné dátumy zatiaľ nenastavujú; používateľ ich vyberie priamo u poskytovateľa.
+- Ide o externé vyhľadávacie odkazy, nie o affiliate deep linky ani rezervácie uskutočnené v KIVAROA. Affiliate tracking sa doplní až po schválení príslušných partnerských programov.
