@@ -48,6 +48,7 @@ button{border:0;border-radius:8px;background:var(--accent);color:#07120d;padding
 </main>
 <script>
 const cfg=window.TENDER_RADAR_SUPABASE||{};
+const el=id=>document.getElementById(id);
 const configured=cfg.url&&cfg.anonKey&&!cfg.url.includes("YOUR-PROJECT")&&!cfg.anonKey.includes("YOUR_SUPABASE");
 const authPanel=document.querySelector("#authPanel"),listingPanel=document.querySelector("#listingPanel");
 let client=null;
@@ -63,13 +64,13 @@ if(!configured||!window.supabase){
   if(session)document.querySelector("#signedInAs").textContent="Prihlásený účet: "+session.user.email;
  }
  client.auth.onAuthStateChange(()=>syncSession());syncSession();
- document.querySelector("#signIn").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:email.value,password:password.value});status("#authStatus",error?error.message:"Prihlásenie prebehlo.");};
+ document.querySelector("#signIn").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:el("email").value,password:el("password").value});status("#authStatus",error?error.message:"Prihlásenie prebehlo.");};
  document.querySelector("#signUp").onclick=async()=>{const {error}=await client.auth.signUp({email:email.value,password:password.value});status("#authStatus",error?error.message:"Registrácia odoslaná. Ak je zapnuté potvrdenie e-mailu, skontroluj schránku.");};
  document.querySelector("#signOut").onclick=async()=>{await client.auth.signOut();};
  document.querySelector("#listingForm").onsubmit=async e=>{
   e.preventDefault();const button=document.querySelector("#submitListing");button.disabled=true;
   const {data:{user}}=await client.auth.getUser();
-  const payload={owner_id:user.id,category:category.value,title:title.value.trim(),description:description.value.trim(),country:country.value,location:location.value.trim(),compensation:compensation.value.trim()||null,contact_email:contactEmail.value.trim()||null,contact_phone:contactPhone.value.trim()||null,status:"pending"};
+  const payload={owner_id:user.id,category:el("category").value,title:el("title").value.trim(),description:el("description").value.trim(),country:el("country").value,location:el("location").value.trim(),compensation:el("compensation").value.trim()||null,contact_email:el("contactEmail").value.trim()||null,contact_phone:el("contactPhone").value.trim()||null,status:"pending"};
   const {error}=await client.from("classifieds").insert(payload);
   status("#listingStatus",error?error.message:"Inzerát bol odoslaný na moderáciu.");
   if(!error)e.target.reset();button.disabled=false;
