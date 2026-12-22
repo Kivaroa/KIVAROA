@@ -20,6 +20,8 @@ Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a f
 Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy pracovných ponúk, brigád a súkromných zákaziek sa pred publikovaním moderujú a označujú oddelene od importovaných verejných zákaziek.
 
 - Pripravená je samostatná stránka `inzerat.html` pre pracovné ponuky, brigády a súkromné zákazky.
+- Pripravená je stránka `moje-inzeraty.html` na zobrazenie vlastných inzerátov a mazanie čakajúcich/zamietnutých inzerátov.
+- Verejný feed načíta schválené inzeráty zo Supabase, ak je databáza nakonfigurovaná.
 - Pripravená je Supabase databázová schéma v `supabase/schema.sql`, registrácia/prihlásenie a odoslanie inzerátu do moderácie.
 - Inzeráty sa ukladajú ako `pending`; verejne sa zobrazia až po manuálnom schválení moderátorom.
 - Súkromné zákazky sa nezískavajú z externých inzertných portálov.
