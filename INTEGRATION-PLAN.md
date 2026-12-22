@@ -12,7 +12,7 @@ Aktuálny frontend je statická aplikácia hostovaná cez GitHub Pages. Nemá se
 ## Lety – realistická cesta
 
 Travelpayouts rozlišuje:
-1. **Aviasales Data API** – cache cien nájdených používateľmi v posledných 48 hodinách. Je použiteľná na orientačné cenové tipy, nie ako garantovaná živá dostupnosť.
+1. **Aviasales Data API** – cache cien z predchádzajúcich vyhľadávaní; vek dát závisí od konkrétnej metódy a môže byť približne 2 až 7 dní. Je použiteľná na orientačné cenové tipy, nie ako garantovaná živá dostupnosť.
 2. **Aviasales Flights Search API** – živé vyhľadávanie po akcii používateľa. Prístup má aktuálne požiadavku na 50 000 overených mesačne aktívnych používateľov a projektovú kontrolu.
 
 Pri Search API musia požiadavky ísť zo servera. Výsledky sa zobrazujú v plnom rozsahu; rezervačný odkaz sa vytvára až po kliknutí používateľa na konkrétnu ponuku. Nesmie sa automaticky scrapovať ani kombinovať s inými metavyhľadávacími API.
@@ -63,3 +63,12 @@ Kým prístup nie je udelený, bezpečný fallback je presmerovanie na Booking.c
 3. Implementovať iba tie Data API dopyty, ktorých parametre a pokrytie sú potvrdené v dokumentácii; ukladať čas načítania a časovú platnosť cache.
 4. Zobraziť cenové tipy oddelene od live výsledkov a vždy označiť „orientačná cena z cache“.
 5. Až po schválení Booking.com partnerstva pridať ubytovacie vyhľadávanie cez Demand API.
+
+
+## Backend scaffold
+
+- Pridaný `worker.js`: Cloudflare Worker proxy pre `GET /api/flights/cheap`, Health endpoint `/health`, validácia vstupov, normalizácia cien a explicitný stav `cached_observation`.
+- Pridaný `wrangler.toml` pre nasadenie Workeru.
+- Pridaný `API-DEPLOY.md` s postupom nasadenia a uloženia tokenu cez `wrangler secret put TRAVELPAYOUTS_TOKEN`.
+- Worker zatiaľ nie je nasadený a bez secretu vracia `provider_not_configured`; verejný frontend zatiaľ nie je pripojený na Worker.
+- Zdroj dát je cache Aviasales Data API. Prázdna cache neznamená, že lety neexistujú; zobrazená cena nie je garantovaná dostupná tarifa.
