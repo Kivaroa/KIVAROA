@@ -37,6 +37,56 @@
           "access": "portal_and_authorised_partner_api",
           "coverage": "Slovak job vacancies. Official information says employment portals transmit vacancies through a technical API under an agreement/authorisation with the Central Office of Labour.",
           "notes": "Do not automate portal scraping. Confirm partner agreement, API specification and permitted reuse with ÚPSVaR before importing."
+        },
+        {
+          "id": "profesia-sk",
+          "name": "Profesia Slovakia",
+          "type": "job_opportunity",
+          "status": "partner_access_required",
+          "url": "https://www.profesia.sk/praca/",
+          "documentation": "https://www.profesia.sk/documents/partnerships_sk.pdf",
+          "access": "partner_rss_html_xml_export",
+          "coverage": "Job vacancies and brigades; partner export options have been documented historically, current terms and feed access must be reconfirmed."
+        },
+        {
+          "id": "brigada-sk",
+          "name": "Brigada.sk",
+          "type": "job_opportunity",
+          "status": "permission_required",
+          "url": "https://www.brigada.sk/",
+          "documentation": "https://www.brigada.sk/cms/ponukate-pracu",
+          "access": "partner_feed_or_permission",
+          "coverage": "Student, temporary and short-term work; request a feed or partnership before automated ingestion."
+        },
+        {
+          "id": "bazos-sk",
+          "name": "Bazoš Slovakia",
+          "type": "classifieds",
+          "status": "permission_required",
+          "url": "https://www.bazos.sk/",
+          "documentation": "https://www.bazos.sk/napoveda.php",
+          "access": "explicit_operator_consent_required",
+          "coverage": "Classifieds potentially containing work, services, offers and requests. Direct API use requires operator consent; no scraping before approval."
+        },
+        {
+          "id": "123dopyt-sk",
+          "name": "123dopyt.sk",
+          "type": "business_demand",
+          "status": "permission_required",
+          "url": "https://www.123dopyt.sk/",
+          "documentation": "https://www.123dopyt.sk/ako-fungujeme",
+          "access": "licensed_feed_or_syndication",
+          "coverage": "Private demand for goods and services across many categories; request redistribution rights."
+        },
+        {
+          "id": "mojedopyty-sk",
+          "name": "MojeDopyty.sk",
+          "type": "business_demand",
+          "status": "permission_required",
+          "url": "https://www.mojedopyty.sk/",
+          "documentation": "https://www.mojedopyty.sk/ako-fungujeme",
+          "access": "licensed_feed_or_partnership",
+          "coverage": "Aggregated private demand and public opportunities; negotiate licensed feed and avoid copying protected database."
         }
       ]
     },
@@ -75,6 +125,76 @@
           "access": "public_open_data_json",
           "coverage": "Daily dataset of vacancies registered by the Czech Labour Office; confirm current download URL, schema, licence and record-level links.",
           "notes": "Official National Data Catalog lists a JSON distribution and daily update frequency. Vacancy data may contain personal data; minimise it and verify licence and retention rules before import."
+        },
+        {
+          "id": "prace-cz-brigades",
+          "name": "Práce.cz brigády",
+          "type": "job_opportunity",
+          "status": "partner_access_required",
+          "url": "https://www.prace.cz/nabidky/brigady/",
+          "documentation": "https://www.prace.cz/",
+          "access": "partner_feed_or_permission",
+          "coverage": "Publicly visible short-term and temporary job listings; validate export/API and redistribution terms."
+        },
+        {
+          "id": "jobs-cz",
+          "name": "Jobs.cz",
+          "type": "job_opportunity",
+          "status": "partner_access_required",
+          "url": "https://www.jobs.cz/",
+          "documentation": "https://integrations.almacareer.com/job-boards/",
+          "access": "partner_api_or_feed",
+          "coverage": "Czech job listings; verify applicable Alma Career API and distribution permissions."
+        },
+        {
+          "id": "profesia-cz",
+          "name": "Profesia.cz",
+          "type": "job_opportunity",
+          "status": "partner_access_required",
+          "url": "https://www.profesia.cz/",
+          "documentation": "https://integrations.almacareer.com/job-boards/",
+          "access": "partner_api_or_feed",
+          "coverage": "Czech job listings; verify current partner access."
+        },
+        {
+          "id": "bazos-cz",
+          "name": "Bazoš Czechia",
+          "type": "classifieds",
+          "status": "permission_required",
+          "url": "https://www.bazos.cz/",
+          "documentation": "https://www.bazos.cz/napoveda.php",
+          "access": "explicit_operator_consent_required",
+          "coverage": "Classifieds potentially containing work, services, offers and requests. Direct API use requires operator consent; no scraping before approval."
+        },
+        {
+          "id": "sbazar-cz",
+          "name": "Sbazar.cz",
+          "type": "classifieds",
+          "status": "manual_review",
+          "url": "https://www.sbazar.cz/",
+          "documentation": "https://www.sbazar.cz/",
+          "access": "terms_and_technical_validation_required",
+          "coverage": "General classifieds and service listings; verify permitted access and reuse before automation."
+        },
+        {
+          "id": "epoptavka-cz",
+          "name": "ePoptávka.cz",
+          "type": "business_demand",
+          "status": "permission_required",
+          "url": "https://www.epoptavka.cz/",
+          "documentation": "https://www.epoptavka.cz/",
+          "access": "licensed_feed_or_syndication",
+          "coverage": "Private demand, contracts and subcontracting opportunities; request redistribution rights."
+        },
+        {
+          "id": "aaapoptavka-cz",
+          "name": "AAAPoptávka.cz",
+          "type": "business_demand",
+          "status": "permission_required",
+          "url": "https://www.aaapoptavka.cz/",
+          "documentation": "https://www.aaapoptavka.cz/",
+          "access": "licensed_feed_or_syndication",
+          "coverage": "Private business and service demand; request redistribution rights."
         }
       ]
     }
@@ -90,6 +210,8 @@
     "Only sources marked connected are used in the live feed.",
     "Jobs, brigades, private contracts and subcontracting must be imported only after source access, terms and data quality are validated.",
     "Keep opportunity_type distinct from worker/business role; a job vacancy is not the same thing as a commercial contract.",
-    "Every record should retain source URL, publication date, expiry/deadline and source verification status."
+    "Every record should retain source URL, publication date, expiry/deadline and source verification status.",
+    "A source inventory is maintained in SOURCE_REGISTER.md. Public visibility does not grant automated collection or redistribution rights.",
+    "Classifieds and demand portals are candidates only; never mark them connected until operator permission or a suitable licensed feed is confirmed."
   ]
 }
