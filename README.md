@@ -15,6 +15,15 @@ Jedno miesto, kde si používateľ vyberie podľa toho, čo hľadá a v akej poz
 
 Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a firma.
 
+## Marketplace – smerovanie produktu
+
+Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy sa pred publikovaním moderujú a označujú oddelene od importovaných záznamov.
+
+- Pripravený je prvý formulár na návrh ponuky cez GitHub Issue Forms.
+- Návrhy sa zatiaľ nezobrazujú automaticky vo verejnom feede; vyžadujú manuálnu kontrolu.
+- Formulár momentálne vyžaduje GitHub účet a podanie je verejné. Nepýta si súkromné kontaktné údaje.
+- Plnohodnotné používateľské účty, databáza, vlastný formulár, správa inzerátov a bezpečné súkromné kontakty vyžadujú samostatný backend. Tie zatiaľ nie sú implementované.
+
 ## Aktuálny stav
 
 - Web: `index.html`.
