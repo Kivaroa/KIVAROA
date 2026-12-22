@@ -21,7 +21,7 @@ header{height:74px;border-bottom:1px solid var(--line);position:sticky;top:0;bac
 </style>
 </head>
 <body>
-<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#modules">Explore</a><a href="#dashboard">My life</a><a href="#pricing">Pricing</a><span class="plan-pill" id="currentPlan">FREE PLAN</span><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
+<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#modules">Explore</a><a href="#dashboard">My life</a><a href="#pricing">Pricing</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">YOUR EVERYDAY LIFE, SIMPLIFIED</div><h1>Make everyday<br><span>work for you.</span></h1><p>Jedno miesto na plánovanie, nakupovanie, zdravší život a osobné ciele. KIVAROA ti pomáha robiť každodenné rozhodnutia jednoduchšie.</p></div><div class="hero-card"><div class="eyebrow">ONE PERSONAL SPACE</div><strong>Menej hľadania. Viac vybaveného.</strong><p>Prepoj svoje plány, rozpočet a ciele. Začni jednou úlohou a postupne si vytvor vlastný systém.</p></div></section>
 <section class="ask"><div class="spark">✳</div><input id="assistantPrompt" placeholder="Čo dnes potrebuješ vyriešiť? Napr. jedálniček do 50 €..."><button class="btn" id="askBtn">Opýtať sa AI ↗</button></section>
@@ -50,7 +50,7 @@ header{height:74px;border-bottom:1px solid var(--line);position:sticky;top:0;bac
 <div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">KIVAROA</div><h2 id="modalTitle" style="margin:3px 0">Modul</h2></div><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
 <script>
-const $=s=>document.querySelector(s);const sb=(window.supabase&&window.KIVAROA_SUPABASE_CONFIG?.url&&window.KIVAROA_SUPABASE_CONFIG?.publishableKey)?window.supabase.createClient(window.KIVAROA_SUPABASE_CONFIG.url,window.KIVAROA_SUPABASE_CONFIG.publishableKey):null;let currentUser=null;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)};
+const $=s=>document.querySelector(s);const sb=(window.supabase&&window.KIVAROA_SUPABASE_CONFIG?.url&&window.KIVAROA_SUPABASE_CONFIG?.publishableKey)?window.supabase.createClient(window.KIVAROA_SUPABASE_CONFIG.url,window.KIVAROA_SUPABASE_CONFIG.publishableKey):null;let currentUser=null;let currentCredits=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)};
 let state={};try{state=JSON.parse(localStorage.getItem('kivaroa-demo')||'{}')||{}}catch(error){state={}}state.goal=state.goal&&typeof state.goal==='object'?state.goal:{name:'Nové slúchadlá',target:250,saved:85};state.goal.target=Math.max(1,Number(state.goal.target)||250);state.goal.saved=Math.max(0,Number(state.goal.saved)||0);state.goal.name=String(state.goal.name||'Môj cieľ');
 function save(){try{localStorage.setItem('kivaroa-demo',JSON.stringify(state))}catch(error){toast('Úložisko nie je dostupné. Zmeny sa nemusia zachovať.')}renderGoal()}
 function renderGoal(){const g=state.goal,p=Math.min(100,Math.round(g.saved/g.target*100));$('#goalName').textContent=g.name;$('#goalMeta').textContent=g.target+' € cieľ · '+g.saved+' € nasporené';$('#goalProgress').style.width=p+'%';$('#goalPercent').textContent=p+' % splnené'}
@@ -95,7 +95,16 @@ function showAuth(){
  }
  $('#modal').style.display='flex';
 }
-function syncAuth(){const b=$('#authButton');if(b)b.textContent=currentUser?'Môj účet':'Prihlásiť sa';}
+async function refreshCredits(){
+ const el=$('#creditBalance');
+ if(!el)return;
+ if(!currentUser||!sb){currentCredits=0;el.textContent='0 KC';return}
+ const {data,error}=await sb.from('credit_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();
+ if(error){el.textContent='KC —';return}
+ currentCredits=Number(data?.balance??0);
+ el.textContent=currentCredits+' KC';
+}
+function syncAuth(){const b=$('#authButton');if(b)b.textContent=currentUser?'Môj účet':'Prihlásiť sa';refreshCredits();}
 $('#authButton').addEventListener('click',()=>{if(!sb){toast('Supabase konfigurácia chýba');return}showAuth()});
 if(sb){sb.auth.getSession().then(({data})=>{currentUser=data.session?.user??null;syncAuth()});sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user??null;syncAuth()})}
 
