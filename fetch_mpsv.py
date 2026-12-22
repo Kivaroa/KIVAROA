@@ -20,7 +20,9 @@ def fetch_json(url, session):
     response = session.get(url, timeout=TIMEOUT)
     response.raise_for_status()
     content = response.content
-    if url.endswith(".gz"):
+    # The server may transparently decompress .gz resources based on
+    # Accept-Encoding. Detect gzip magic bytes instead of trusting the URL.
+    if content[:2] == bytes((31, 139)):
         content = gzip.decompress(content)
     return json.loads(content.decode("utf-8-sig"))
 
