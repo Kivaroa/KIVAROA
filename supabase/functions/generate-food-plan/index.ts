@@ -114,7 +114,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: "invalid_input", message: "Check goal, weekly_budget (10–1000), servings (1–12), and ISO currency." }, 400, headers);
   }
 
-  // Charge 18 KIVAROA Credits for a weekly meal plan.
+  // Charge 20 KIVAROA Credits for a weekly meal plan.
   const requestId = crypto.randomUUID();
   const creditCall = async (amount: number, type: "usage" | "refund", key: string) => {
     const response = await fetch(`${supabaseUrl}/rest/v1/rpc/apply_kivaroa_credit_transaction`, {
@@ -135,10 +135,10 @@ Deno.serve(async (req: Request) => {
 
   let charged = false;
   try {
-    const debit = await creditCall(-18, "usage", "food-week-" + requestId);
+    const debit = await creditCall(-20, "usage", "food-week-" + requestId);
     const debitResult = Array.isArray(debit) ? debit[0] : debit;
     if (!debitResult?.applied) {
-      return json({ error: "insufficient_credits", required: 18, balance: debitResult?.balance ?? 0 }, 402, headers);
+      return json({ error: "insufficient_credits", required: 20, balance: debitResult?.balance ?? 0 }, 402, headers);
     }
     charged = true;
   } catch (error) {
@@ -149,7 +149,7 @@ Deno.serve(async (req: Request) => {
   const refund = async () => {
     if (!charged) return;
     try {
-      await creditCall(18, "refund", "food-refund-" + requestId);
+      await creditCall(20, "refund", "food-refund-" + requestId);
       charged = false;
     } catch (error) {
       console.error("Credit refund failed", error);
@@ -251,5 +251,5 @@ Deno.serve(async (req: Request) => {
   }
 
   const saved = await saveResponse.json();
-  return json({ plan: saved?.[0] ?? null, credits_charged: 18 }, 200, headers);
+  return json({ plan: saved?.[0] ?? null, credits_charged: 20 }, 200, headers);
 });
