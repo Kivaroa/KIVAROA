@@ -114,6 +114,48 @@ Deno.serve(async (req: Request) => {
     return json({ error: "invalid_input", message: "Check goal, weekly_budget (10–1000), servings (1–12), and ISO currency." }, 400, headers);
   }
 
+  // Charge 18 KIVAROA Credits for a weekly meal plan.
+  const requestId = crypto.randomUUID();
+  const creditCall = async (amount: number, type: "usage" | "refund", key: string) => {
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/apply_kivaroa_credit_transaction`, {
+      method: "POST",
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        p_user_id: user.id,
+        p_amount: amount,
+        p_type: type,
+        p_idempotency_key: key,
+        p_description: type === "usage" ? "Týždenný jedálniček" : "Vrátenie kreditov po chybe generovania",
+        p_metadata: { request_id: requestId, module: "food" },
+      }),
+    });
+    if (!response.ok) throw new Error("credit_transaction_failed");
+    return await response.json();
+  };
+
+  let charged = false;
+  try {
+    const debit = await creditCall(-18, "usage", "food-week-" + requestId);
+    const debitResult = Array.isArray(debit) ? debit[0] : debit;
+    if (!debitResult?.applied) {
+      return json({ error: "insufficient_credits", required: 18, balance: debitResult?.balance ?? 0 }, 402, headers);
+    }
+    charged = true;
+  } catch (error) {
+    console.error("Credit debit failed", error);
+    return json({ error: "credit_service_unavailable" }, 503, headers);
+  }
+
+  const refund = async () => {
+    if (!charged) return;
+    try {
+      await creditCall(18, "refund", "food-refund-" + requestId);
+      charged = false;
+    } catch (error) {
+      console.error("Credit refund failed", error);
+    }
+  };
+
   const model = Deno.env.get("OPENAI_MODEL") ?? "gpt-6.3-astra";
   const prompt = {
     goal,
@@ -152,18 +194,19 @@ Deno.serve(async (req: Request) => {
   if (!aiResponse.ok) {
     const errorText = await aiResponse.text();
     console.error("AI provider error", aiResponse.status, errorText.slice(0, 1000));
+    await refund();
     return json({ error: "generation_failed" }, 502, headers);
   }
 
   const ai = await aiResponse.json();
-  if (ai.status !== "completed") return json({ error: "generation_incomplete" }, 502, headers);
+  if (ai.status !== "completed") { await refund(); return json({ error: "generation_incomplete" }, 502, headers); }
 
   let outputText = "";
   for (const item of ai.output ?? []) {
     if (item.type === "message") {
       for (const part of item.content ?? []) {
         if (part.type === "output_text") outputText += part.text ?? "";
-        if (part.type === "refusal") return json({ error: "generation_refused" }, 422, headers);
+        if (part.type === "refusal") { await refund(); return json({ error: "generation_refused" }, 422, headers); }
       }
     }
   }
@@ -172,12 +215,13 @@ Deno.serve(async (req: Request) => {
   try {
     plan = JSON.parse(outputText);
   } catch {
+    await refund();
     return json({ error: "invalid_model_output" }, 502, headers);
   }
 
   if (!Array.isArray(plan.days) || plan.days.length !== 7 ||
       !Array.isArray(plan.shopping_list) || typeof plan.estimated_total_eur !== "number") {
-    return json({ error: "invalid_plan_shape" }, 502, headers);
+    { await refund(); return json({ error: "invalid_plan_shape" }, 502, headers); }
   }
 
   // Persist only after the authenticated user and model output have been validated.
@@ -202,9 +246,10 @@ Deno.serve(async (req: Request) => {
   if (!saveResponse.ok) {
     const saveError = await saveResponse.text();
     console.error("Plan persistence failed", saveResponse.status, saveError.slice(0, 1000));
+    await refund();
     return json({ error: "save_failed" }, 500, headers);
   }
 
   const saved = await saveResponse.json();
-  return json({ plan: saved?.[0] ?? null }, 200, headers);
+  return json({ plan: saved?.[0] ?? null, credits_charged: 18 }, 200, headers);
 });
