@@ -21,7 +21,7 @@ Tento register je pracovný inventár zdrojov pre Tender Radar. Verejne viditeľ
 | [Bazoš.sk](https://www.bazos.sk/) | Práca, brigády, služby, dopyty a ponuky | PERMISSION_REQUIRED | P1 | Prevádzkovateľ uvádza, že priame API vyžaduje jeho súhlas. Vyžiadať povolenie; bez neho iba odkazovať používateľa na pôvodný inzerát, nie automaticky kopírovať obsah. |
 | [123dopyt.sk](https://www.123dopyt.sk/) | Súkromné dopyty, služby, remeslá, B2B | PERMISSION_REQUIRED | P1 | Verejne zobrazované dopyty v mnohých kategóriách. Vyžiadať syndikáciu/feed a právo na ďalšie zobrazenie. |
 | [MojeDopyty.sk](https://www.mojedopyty.sk/) | Súkromné dopyty, remeslá, stavebné zákazky, verejné zákazky | PERMISSION_REQUIRED | P1 | Agreguje dopyty z viacerých zdrojov vrátane 123dopyt/AAAdopyt/ÚradnáNástenka. Rokovať o licencovanom feede, nekopírovať chránenú databázu. |
-| [ÚVO – Vestník a registre](https://portal.uvo.gov.sk/vestnik-a-registre) | Národné verejné zákazky | MANUAL_REVIEW | P1 | Potvrdiť stabilný strojovo čitateľný export/API a podmienky. TED nepokrýva všetky národné záznamy. |
+| [ÚVO – Vestník a registre](https://portal.uvo.gov.sk/vestnik-a-registre) / [Národný katalóg otvorených dát](https://data.slovensko.sk/datasety) | Národné verejné zákazky | OPEN_DATA – testovanie | P1 | Jednotlivé vydania Vestníka sú publikované ako JSON v katalógu, s licenciou CC BY 4.0 a deklaráciou bez osobných údajov. Katalóg poskytuje SPARQL endpoint `https://data.slovensko.sk/api/sparql`; automatizované vyhľadanie distribúcií a kontrola štruktúry sú predmetom CI probe. Neoznačovať ako CONNECTED pred úspešným testom a normalizáciou lehôt. TED nepokrýva všetky národné záznamy. |
 
 ## Česko
 | Zdroj | Typy príležitostí | Prístup | Priorita | Stav / ďalší krok |
@@ -49,6 +49,7 @@ Tento register je pracovný inventár zdrojov pre Tender Radar. Verejne viditeľ
 
 ## Implementačné poradie
 - **Fáza 1:** potvrdiť a otestovať MPSV JSON dataset; pripraviť žiadosť o partner API ÚPSVaR.
+- **Fáza 1B:** overiť ÚVO JSON distribúcie cez oficiálny SPARQL endpoint a vytvoriť normalizovaný import; zatiaľ iba diagnostický probe.
 - **Fáza 2:** osloviť Profesia/Alma Career a Brigada.sk kvôli pracovným a brigádnickým feedom.
 - **Fáza 3:** vyžiadať licencovaný feed od 123dopyt/MojeDopyty a českých dopytových portálov.
 - **Fáza 4:** vyžiadať súhlas Bazoš SK/CZ; preveriť Sbazar.
@@ -64,3 +65,10 @@ Tento register je pracovný inventár zdrojov pre Tender Radar. Verejne viditeľ
 - MojeDopyty: https://www.mojedopyty.sk/ako-fungujeme
 - Práce.cz brigády: https://www.prace.cz/nabidky/brigady/
 - Alma Career job boards API: https://integrations.almacareer.com/job-boards/
+
+## ÚVO / Národný katalóg otvorených dát – technické zistenia (22. 12. 2026)
+- Katalóg eviduje samostatné datasety pre jednotlivé vydania Vestníka, napr. Vestník 253/2026 (11. 12. 2026).
+- Pri vydaniach je uvedený formát JSON, licencia Creative Commons Attribution 4.0 International a deklarácia, že dataset neobsahuje osobné údaje.
+- Oficiálna metodika opisuje SPARQL endpoint: `https://data.slovensko.sk/api/sparql?query={SPARQLQuery}`. Katalóg je založený na DCAT-AP-SK; staré CKAN API sa nemá považovať za primárne rozhranie.
+- V repozitári je diagnostický skript `probe_uvo.py` a workflow `.github/workflows/uvo-probe.yml`. Ich úlohou je nájsť najnovšie vydania, získať `dcat:downloadURL` a vypísať štruktúru prvého JSON súboru. Produkčný importer sa vytvorí až po potvrdení reálneho payloadu a polí pre deadline, identifikátor, zadávateľa a pôvodný detailný odkaz.
+- Metodika SPARQL: https://opendata.gov.sk/ (vyhľadanie „Poskytuje portál data.slovensko.sk API na strojové získavanie otvorených údajov?“).
