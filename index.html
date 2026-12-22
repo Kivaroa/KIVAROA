@@ -111,14 +111,24 @@ function render(){
  const country=document.querySelector("#country").value;
  const kind=document.querySelector("#kind").value;
  const q=document.querySelector("#q").value.toLowerCase();
- const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv].join(" ").toLowerCase().includes(q)));
+ const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv,t.location,t.summary].join(" ").toLowerCase().includes(q)));
  document.querySelector("#count").textContent=tenders.length;
- document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Predpokladaná hodnota: ${esc(t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail zákazky ↗"}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
+ document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span><span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Zobraziť pracovnú ponuku ↗":(t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail príležitosti ↗")}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
 }
 document.querySelector("#country").addEventListener("change",render);
 document.querySelector("#kind").addEventListener("change",render);
 document.querySelector("#q").addEventListener("input",render);
-fetch("./tenders.json").then(r=>{if(!r.ok)throw new Error("feed unavailable");return r.json();}).then(d=>{tenders=Array.isArray(d.tenders)?d.tenders:[];render();}).catch(()=>{document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';});
+Promise.all([
+ fetch("./tenders.json").then(r=>r.ok?r.json():{tenders:[]}),
+ fetch("./jobs.json").then(r=>r.ok?r.json():{opportunities:[]})
+]).then(([tenderData,jobData])=>{
+ const publicTenders=Array.isArray(tenderData.tenders)?tenderData.tenders:[];
+ const jobs=Array.isArray(jobData.opportunities)?jobData.opportunities:[];
+ tenders=[...publicTenders,...jobs];
+ render();
+}).catch(()=>{
+ document.querySelector("#feed").innerHTML='<div class="empty">Aktuálny prehľad sa momentálne nepodarilo načítať. Skúste to neskôr.</div>';
+});
 </script>
 </body>
 </html>
