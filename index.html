@@ -25,7 +25,7 @@ h1{font-size:clamp(42px,6.6vw,72px);line-height:1.02;letter-spacing:-.05em;margi
 h2{font-size:25px;letter-spacing:-.025em;margin:3px 0 0}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 select,input{background:#0d141c;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}
-input{min-width:230px}.feed{display:grid;gap:11px}
+input{min-width:230px}.feed{display:grid;gap:11px}.feed-more{display:flex;justify-content:center;margin-top:16px}.feed-more button{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.feed-summary{color:var(--muted);font-size:12px;margin:10px 0}
 .item h3{font-size:17px;line-height:1.35;margin:0 0 9px}.meta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .pill{display:inline-block;border:1px solid #285540;color:var(--accent);border-radius:30px;padding:3px 9px;font-size:11px;margin-bottom:9px}
 .item p{color:#c3ccd5;margin:10px 0}.item a{color:var(--accent);font-weight:700;text-decoration:none}
@@ -106,18 +106,25 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </main>
 <script>
 let tenders=[];
+let visibleLimit=50;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
  const country=document.querySelector("#country").value;
  const kind=document.querySelector("#kind").value;
- const q=document.querySelector("#q").value.toLowerCase();
- const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv,t.location,t.summary].join(" ").toLowerCase().includes(q)));
- document.querySelector("#count").textContent=tenders.length;
- document.querySelector("#feed").innerHTML=rows.length?rows.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span>${t.location?`<span>Lokalita: ${esc(t.location)}</span>`:""}<span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Otvoriť portál Úradu práce ↗":(t.source==="BZP"?"Otvoriť register BZP – vyhľadať podľa čísla ↗":"Zobraziť detail príležitosti ↗")}</a></article>`).join(""):'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
+ const q=document.querySelector("#q").value.toLowerCase().trim();
+ const rows=tenders.filter(t=>(!country||t.country===country)&&(!kind||t.opportunity_type===kind)&&(!q||[t.title,t.buyer,t.cpv,t.location,t.summary,t.source_reference].join(" ").toLowerCase().includes(q)));
+ document.querySelector("#count").textContent=tenders.length.toLocaleString("sk-SK");
+ const visible=rows.slice(0,visibleLimit);
+ const cards=visible.map(t=>`<article class="item"><h3>${esc(t.title||"Názov zákazky neuvedený")}</h3><div class="meta"><span>Zadávateľ: ${esc(t.buyer||"Neuvedený")}</span>${t.location?`<span>Lokalita: ${esc(t.location)}</span>`:""}<span>Zverejnené: ${esc(t.published||"—")}</span><span>Termín: ${esc(t.deadline||"Neuvedený")}</span>${t.source_reference?`<span>Číslo oznámenia: ${esc(t.source_reference)}</span>`:""}<span>Odmena / hodnota: ${esc(t.compensation||t.value||"Neuvedená")}</span></div><p>${esc(t.summary||"Podrobnosti nájdete v pôvodnom oznámení.")}</p><a href="${esc(t.url||"#")}" target="_blank" rel="noopener noreferrer">${t.source==="MPSV / Úřad práce ČR"?"Otvoriť portál Úradu práce ↗":"Zobraziť detail príležitosti ↗"}</a></article>`).join("");
+ const more=rows.length>visible.length?`<div class="feed-more"><button type="button" id="loadMore">Načítať ďalšie (${Math.min(50,rows.length-visible.length).toLocaleString("sk-SK")})</button></div>`:"";
+ document.querySelector("#feed").innerHTML=rows.length?`<div class="feed-summary">Zobrazené ${visible.length.toLocaleString("sk-SK")} z ${rows.length.toLocaleString("sk-SK")} výsledkov</div>${cards}${more}`:'<div class="empty">Pre zadané kritériá sa nenašli žiadne príležitosti.</div>';
+ const button=document.querySelector("#loadMore");
+ if(button) button.addEventListener("click",()=>{visibleLimit+=50;render();});
 }
-document.querySelector("#country").addEventListener("change",render);
-document.querySelector("#kind").addEventListener("change",render);
-document.querySelector("#q").addEventListener("input",render);
+function resetAndRender(){visibleLimit=50;render();}
+document.querySelector("#country").addEventListener("change",resetAndRender);
+document.querySelector("#kind").addEventListener("change",resetAndRender);
+document.querySelector("#q").addEventListener("input",resetAndRender);
 Promise.all([
  fetch("./tenders.json").then(r=>r.ok?r.json():{tenders:[]}),
  fetch("./jobs.json").then(r=>r.ok?r.json():{opportunities:[]})
