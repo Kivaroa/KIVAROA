@@ -116,6 +116,7 @@ def main():
         relations = load_lookup(session, "pracovnepravni-vztahy")
         wage_types = load_lookup(session, "typy-mzdy")
         municipalities = load_lookup(session, "obce")
+        suitability_lookup = load_lookup(session, "vhodnosti-pro-typ-zamestnance")
 
         output = []
         seen = set()
@@ -147,14 +148,13 @@ def main():
             relation_ids = item.get("pracovnePravniVztahy") or []
             relation_labels = lookup_labels(relation_ids, relations)
             opportunity_type = classify_relationship(relation_labels, description)
+            suitable_for = lookup_labels(item.get("vhodnostiPracovnihoMista") or [], suitability_lookup)
 
             wage_from = item.get("mesicniMzdaOd")
             wage_to = item.get("mesicniMzdaDo")
             wage_type_id = (item.get("typMzdy") or {}).get("id")
             wage_label = wage_types.get(str(wage_type_id), "")
-            wage_unit = "Kč"
-            if wage_label:
-                wage_unit = f"Kč ({wage_label})"
+            wage_unit = wage_label or "Kč"
             compensation = ""
             if wage_from is not None or wage_to is not None:
                 low = str(wage_from) if wage_from is not None else "?"
@@ -200,6 +200,7 @@ def main():
                 "verification": "source_record",
                 "summary": " · ".join(summary_parts) or "Pracovná ponuka z oficiálnej evidencie Úřadu práce ČR.",
                 "target_audience": [],
+                "suitable_for": suitable_for,
                 "employment_relationships": relation_labels,
                 "available_positions": item.get("pocetMist"),
                 "weekly_hours": hours,
