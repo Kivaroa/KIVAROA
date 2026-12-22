@@ -1,89 +1,55 @@
-# Tender Radar
+# Trip Radar
 
-Platforma na vyhľadávanie práce, brigád a obchodných príležitostí na Slovensku a v Česku.
+**Objav viac. Cestuj za menej.**
 
-## Produktový zámer
+Trip Radar je nový projekt na vyhľadávanie cenovo dostupných výletov a krátkych dovoleniek. Používateľ si vyberie miesto odchodu, rozpočet na osobu, dĺžku pobytu a flexibilitu termínu. Cieľom je nájsť kombinácie dopravy a ubytovania, ktoré sa zmestia do zadaného rozpočtu.
 
-Jedno miesto, kde si používateľ vyberie podľa toho, čo hľadá a v akej pozícii vystupuje:
+## Produktový smer
 
-- Práca – plný a skrátený úväzok.
-- Brigády – krátkodobá, sezónna a príležitostná práca.
-- Verejné zákazky – obstarávania a výzvy.
-- Súkromné zákazky – dopyty firiem a zákazníkov na dodanie služby alebo realizáciu.
-- Subdodávky – firmy hľadajúce živnostníkov a dodávateľov.
-- Externá spolupráca – freelance a B2B spolupráce.
-
-Cieľové roly: zamestnanec/uchádzač, brigádnik, živnostník, freelancer a firma.
-
-## Marketplace – smerovanie produktu
-
-Tender Radar sa rozvíja ako hybridný marketplace: automaticky importované príležitosti z overených zdrojov sa budú zobrazovať vedľa ponúk pridávaných používateľmi. Používateľské návrhy pracovných ponúk, brigád a súkromných zákaziek sa pred publikovaním moderujú a označujú oddelene od importovaných verejných zákaziek.
-
-- Pripravená je samostatná stránka `inzerat.html` pre pracovné ponuky, brigády a súkromné zákazky.
-- Pripravená je stránka `moje-inzeraty.html` na zobrazenie vlastných inzerátov a mazanie čakajúcich/zamietnutých inzerátov.
-- Verejný feed načíta schválené inzeráty zo Supabase, ak je databáza nakonfigurovaná.
-- Pripravená je Supabase databázová schéma v `supabase/schema.sql`, registrácia/prihlásenie a odoslanie inzerátu do moderácie.
-- Inzeráty sa ukladajú ako `pending`; verejne sa zobrazia až po manuálnom schválení moderátorom.
-- Súkromné zákazky sa nezískavajú z externých inzertných portálov.
-- Backend zatiaľ nie je aktívny: treba vytvoriť Supabase projekt, spustiť SQL schému a doplniť URL + publishable/anon key do `supabase-config.js`.
+- Lacné city breaky, víkendové výlety a krátke dovolenky.
+- Primárny štartovací trh: Slovensko, Česko a okolité odletové/odchodové uzly (Bratislava, Viedeň, Budapešť, Praha, Košice).
+- Vyhľadávanie podľa celkového rozpočtu, nie iba podľa destinácie.
+- Kombinácie leteckej, autobusovej a železničnej dopravy s ubytovaním.
+- Flexibilné dátumy a dĺžka pobytu.
+- Rezervácia a platba sa v MVP dokončujú priamo u externých partnerov; Trip Radar nebude na začiatku predávať vlastné balíky zájazdov.
+- Monetizácia: affiliate provízie a neskôr sponzorované umiestnenia alebo prémiové upozornenia.
 
 ## Aktuálny stav
 
-- Web: `index.html`.
-- Overené produkčné zdroje: TED Search API pre verejné zákazky na Slovensku a v Česku; oficiálny denný JSON dataset MPSV/Úřadu práce ČR pre pracovné ponuky v Česku.
-- MPSV importer `fetch_mpsv.py` úspešne prešiel GitHub Actions runom `51100240851`; vytvoril `jobs.json` s 38 966 záznamami pri overenom behu 22. 12. 2026.
-- TED importer `fetch_tenders.py` vytvoril `tenders.json` s 998 oznámeniami; overené krajiny sú Slovensko a Česko.
-- Web načítava TED, MPSV a NIPEZ feedy; pri nedostupnom alebo zatiaľ nevygenerovanom NIPEZ feede pokračuje bez neho. Zoznam používa stránkovanie po 50 výsledkoch, aby sa desaťtisíce ponúk nevykresľovali naraz.
-- NIPEZ: pridaný streamovací importer `fetch_nipez.py` a samostatná mesačná GitHub Actions automatizácia. Import spracúva veľký JSON export postupne a ponecháva iba zákazky s aktívnou budúcou lehotou na podanie. Zdroj zostáva v stave testovania, kým neprejde prvým živým behom.
-- Automatizácia: pracovné ponuky MPSV sa obnovujú každých 6 hodín; verejné obstarávania z TED majú samostatný plán každé 3 dni o 04:17 UTC. NIPEZ export sa zatiaľ obnovuje mesačne podľa periodicity zdroja; po úspešnej validácii sa vyhodnotí ďalšia frekvencia. Beh jednotlivých feedov je serializovaný.
-- Poľsko a poľský BZP importer už nie sú súčasťou produktu ani automatizácie.
-- Súkromné zákazky sa neimportujú z externých inzertných portálov; budú sa pridávať iba cez vlastnú inzerciu používateľov.
+- Pôvodná domovská stránka pracovných ponúk bola nahradená novou responzívnou landing page Trip Radar.
+- Pripravené je prvé rozhranie vyhľadávania podľa odchodu, rozpočtu, dĺžky a termínu.
+- Zatiaľ nie sú pripojené živé ceny, inventár letov, autobusov, vlakov ani hotelov. Web to jasne komunikuje a nezobrazuje fiktívne ponuky.
+- Ďalšia technická fáza je výber a integrácia dátových/affiliate partnerov, normalizácia cien a výpočet celkovej ceny tripu.
 
-## Zdrojové pokrytie a obmedzenia
+## Produktové pravidlá
 
-Kompletný pracovný register zdrojov je v [SOURCE_REGISTER.md](SOURCE_REGISTER.md), strojovo čitateľný zoznam v [sources.json](sources.json).
+1. Nikdy nezobrazovať odhadovanú alebo starú cenu ako aktuálne dostupnú ponuku.
+2. Pri každej ponuke uvádzať dátum a čas poslednej kontroly ceny.
+3. Zobrazovať cenu na osobu aj celkovú cenu pre zadaný počet cestujúcich.
+4. Oddeliť cenu dopravy, ubytovania a prípadné povinné poplatky.
+5. Jasne uviesť, čo je zahrnuté a čo nie (batožina, transfer, raňajky, dane).
+6. Používateľa presmerovať na externého poskytovateľa na rezerváciu; neinkasovať platbu za zájazd v prvej verzii.
+7. Dodržiavať podmienky API a affiliate partnerov; neobchádzať blokovanie, CAPTCHA ani prístupové obmedzenia.
 
-- TED a české MPSV sú aktuálne overené zdroje produkčného feedu. TED sa obnovuje každé 3 dni. Slovenský ÚVO Open Data má potvrdený SPARQL katalóg a funkčné JSON distribúcie; eForms parser a výber otvorených lehôt sa ešte pripravujú. NIPEZ importer je implementovaný, čaká na prvú živú validáciu.
-- České MPSV/Národní katalog otevřených dat: oficiálny JSON dataset bol úspešne importovaný a overený. Záznamy sa odkazujú na portál Úradu práce, pretože export neposkytuje overený stabilný detailný odkaz na každú ponuku.
-- Slovenské Služby zamestnanosti/ÚPSVaR: vyžiadať technickú špecifikáciu a dohodu/poverenie pre API.
-- Profesia, Brigada.sk, Práce.cz a Jobs.cz: preveriť partnerské exporty alebo API.
-- Bazoš SK/CZ, Sbazar, 123dopyt, MojeDopyty, ePoptávka a AAAPoptávka: potenciálne zdroje inzerátov a dopytov; automatický import až po potvrdení súhlasu/licencie a podmienok ďalšieho zobrazovania.
-- České NIPEZ Open Data: importér používa oficiálny mesačný JSON export; strojové spracovanie je smerované na Open Data, nie na používateľské API. Zdrojový export sa publikuje mesačne, preto je aktuálne plánovaný mesačný import. Export agreguje verejné údaje z VVZ, NEN, Tender arena a TENDERMARKET.
-- Verejná dostupnosť stránky nie je automatickým povolením na scraping alebo ďalšie publikovanie. Neobchádzať CAPTCHA, prihlásenie ani technické obmedzenia.
-- Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
+## Plán
 
+### Fáza 1 — produktové MVP
+- Dokončiť špecifikáciu vyhľadávania a výsledkov.
+- Vybrať dostupné affiliate/API zdroje pre lety, autobusy/vlaky a ubytovanie.
+- Overiť, ktoré zdroje umožňujú vyhľadávanie cien a komerčné zobrazovanie.
+- Navrhnúť dátový model tripu a cache cien.
 
+### Fáza 2 — živé vyhľadávanie
+- Napojenie zdrojov.
+- Kombinovanie dopravy a ubytovania.
+- Filtrovanie podľa rozpočtu, termínu a dĺžky.
+- Označenie poslednej kontroly cien a presmerovanie na rezerváciu.
 
-- TED pokrýva európske verejné oznámenia, nie všetky národné zákazky. NIPEZ má doplniť časť českých národných zákaziek, ale nebude označený za produkčný zdroj pred úspešným importom a kontrolou výsledkov.
-- České pracovné ponuky: oficiálny JSON export MPSV je identifikovaný a jeho schéma aj podmienky užitia sú verejné. Dataset sa aktualizuje denne; obsahuje len schválené, zverejňované a neexpirované miesta. Importer používa referenčné číslo, profesiu, zamestnávateľa, lokalitu, mzdu, typ vzťahu a expiráciu; nezískava kontaktné údaje fyzických osôb. Detail sa otvára na pôvodnom portáli Úradu práce. Produkčný feed bol potvrdený úspešným CI testom 22. 12. 2026.
-- Slovenské pracovné ponuky: portál Služby zamestnanosti je identifikovaný; automatizované rozhranie pre pracovné portály je viazané na dohodu/poverenie s ÚPSVaR. Pred importom treba potvrdiť legálny a technický prístup.
-- Súkromné zákazky sa nebudú agregovať z externých portálov. Budú pochádzať iba z používateľských inzerátov, s moderáciou, expiráciou a nahlasovaním podvodov.
-- Neoznačovať zdroj ako napojený, kým import neprejde testom a údaje nie sú overené.
+### Fáza 3 — rast a monetizácia
+- Affiliate tracking.
+- Upozornenia na pokles cien.
+- Uložené vyhľadávania a personalizované odporúčania.
 
-## Lokálne spustenie
+## Vývoj
 
-Vyžaduje Python 3.10+ a balík `requests`; pre NIPEZ import aj `ijson`.
-
-```bash
-pip install requests ijson
-python fetch_tenders.py
-python fetch_nipez.py
-python -m http.server 8000
-```
-
-Potom otvorte `http://localhost:8000`.
-
-## Monetizácia — zatiaľ neaktívna
-
-Plánované úrovne na webe: FREE 0 €, PRO 9,90 €/mesiac, BUSINESS 24,90 €/mesiac. Účty a platby nie sú nastavené; nič sa neúčtuje.
-
-
-## Aktivácia používateľskej inzercie
-
-1. Vytvoriť Supabase projekt.
-2. V Supabase SQL Editor spustiť obsah `supabase/schema.sql`.
-3. V Authentication nastaviť povolené e-mailové registrácie a URL webu `https://tender-radar-cee.github.io`.
-4. Do `supabase-config.js` doplniť Project URL a verejný publishable/anon key. Nikdy nevkladať service-role key.
-5. Moderátor schvaľuje ponuky z `pending` na `published` v Supabase Table Editor.
-
-Kým sa tieto kroky nevykonajú, stránka inzercie zobrazuje stav „pripravuje sa“ a neukladá údaje.
+Web je statická stránka hostovaná cez GitHub Pages. Zatiaľ nie je potrebný používateľský účet ani databáza. Backend sa doplní až vtedy, keď bude jasný zdroj živých cien a spôsob ich licencovaného použitia.
