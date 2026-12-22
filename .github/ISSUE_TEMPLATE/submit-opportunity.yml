@@ -1,5 +1,5 @@
 name: Pridať pracovnú ponuku, brigádu alebo zákazku
-description: Navrhnite pracovnú ponuku, brigádu alebo verejnú či súkromnú zákazku na zverejnenie.
+description: Pridajte pracovnú ponuku, brigádu alebo súkromnú zákazku do inzercie.
 title: "[NOVÁ PONUKA] "
 labels: ["new-listing", "needs-review"]
 body:
@@ -16,7 +16,6 @@ body:
         - Práca
         - Brigáda
         - Súkromná zákazka
-        - Verejná zákazka
     validations:
       required: true
   - type: dropdown
