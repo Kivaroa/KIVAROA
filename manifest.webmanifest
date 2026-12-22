@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "KIVAROA – Lacné výlety",
+  "name": "KIVAROA – Everyday Life Assistant",
   "short_name": "KIVAROA",
-  "description": "Objav výlety a dovolenky podľa svojho rozpočtu.",
+  "description": "Osobný pomocník pre každodenný život, nákupy, jedlo, fitness a ciele.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f6f8fb",
-  "theme_color": "#ffffff",
+  "background_color": "#0d100e",
+  "theme_color": "#0d100e",
   "icons": [
     {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
