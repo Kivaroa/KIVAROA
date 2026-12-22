@@ -105,6 +105,7 @@ def main():
             all_rows.append({
                 "id": publication_number,
                 "opportunity_type": "public_tender",
+                "target_audience": ["Firma / dodávateľ"],
                 "title": title,
                 "buyer": first_text(notice.get("buyer-name")),
                 "country": COUNTRIES[country_code],
