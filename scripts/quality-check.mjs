@@ -19,6 +19,7 @@ assert.equal(manifest.short_name, "KIVAROA");
 assert.ok(html.includes('<script src="./app-enhancements.js"></script>'), "Enhancement script must be loaded");
 assert.ok(html.indexOf('id="workspaceContent"') < html.indexOf('src="./app-enhancements.js"'), "Workspace must exist before enhancements load");
 assert.ok(serviceWorker.includes("kivaroa-life-v6"), "PWA cache must be versioned for the release");
+assert.ok(serviceWorker.includes("./app-enhancements.js"), "PWA must precache the functional module bundle");
 for (const required of ["goals", "planner_tasks"]) {
   assert.ok(app.includes('"' + required + '"'), "Missing expected data module: " + required);
 }
