@@ -117,7 +117,7 @@ body.workspace-ready main.shell,body.workspace-ready footer.shell,body.workspace
 </style>
 </head>
 <body>
-<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#modules">Explore</a><a href="#dashboard">My life</a><a href="#pricing">Pricing</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
+<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#" data-page="explore">Explore</a><a href="#" data-page="plans">My plans</a><a href="#" data-page="credits">Credits</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
 
 <div class="workspace" id="workspace">
  <div class="workspace-top">
@@ -345,15 +345,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   root.querySelectorAll('[data-fav-plan]').forEach(b=>b.addEventListener('click',()=>toggleFavorite(b.dataset.favPlan)));
   root.querySelectorAll('[data-buy-pack]').forEach(b=>b.addEventListener('click',()=>startCreditCheckout(b.dataset.buyPack,b)));
  }
- document.querySelectorAll('#workspaceTabs [data-page],#workspaceMobileNav [data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();setPage(b.dataset.page)}));
  document.getElementById('workspaceSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();if(activePage==='home'||activePage==='explore')setPage('explore');else render()});
  window.workspaceRefreshPlans=loadPlans;
  window.workspaceSetPage=setPage;
- const oldSync=window.syncAuth;
- document.getElementById('authButton').addEventListener('click',()=>{setTimeout(loadPlans,600)});
- const originalRefresh=window.refreshCredits;
+ if(sb){sb.auth.onAuthStateChange(()=>{setTimeout(loadPlans,250)});}
+ const previousRefresh=refreshCredits;
+ refreshCredits=async function(){await previousRefresh();if(activePage==='home'||activePage==='credits')render()};
  loadPlans();
- setInterval(()=>{if(currentUser&&activePage==='home')document.getElementById('workspaceCreditValue')?.replaceChildren(document.createTextNode(currentCredits+' KC'))},1500);
 })();
 </script>
 </body></html>
