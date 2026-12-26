@@ -232,6 +232,7 @@ async function generateFoodPlan(data){
  out.innerHTML=markup;
  await refreshCredits();
  window.workspaceFoodGeneratedPlan=result.plan;
+ selectedFoodPlanId=result.plan.id;foodView='detail';
  if(window.workspaceRefreshPlans) await window.workspaceRefreshPlans();
 }
 function showAuth(){
