@@ -42,7 +42,7 @@ header{background:#f6f3eddf;border-bottom:1px solid #e6dfd4}
 .module::before{content:"";display:block;height:112px;width:100%;border-radius:15px;background-position:center;background-size:cover;margin-bottom:5px}
 .module:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80')}
 .module:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80')}
-.module:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-149 shopper?auto=format&fit=crop&w=800&q=80')}
+
 .module:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80')}
 .module:nth-child(4)::before{background-image:url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80')}
 .module:nth-child(5)::before{background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80')}
@@ -64,10 +64,140 @@ header{background:#f6f3eddf;border-bottom:1px solid #e6dfd4}
 .toast{background:#25283a;color:#fff}
 @media(max-width:850px){.hero{grid-template-columns:1fr .85fr;gap:20px}.hero-card{min-height:250px}}
 @media(max-width:560px){.hero{grid-template-columns:1fr;padding-top:34px;gap:18px}.hero h1{font-size:44px}.hero-card{display:flex;min-height:190px}.grid,.dashboard,.pricing{grid-template-columns:1fr 1fr;gap:10px}.module{padding:10px;min-height:225px}.module::before{height:85px}.section{margin:32px 0}.section h2{font-size:21px}.ask{padding:11px}.price-card{padding:12px}}
+
+/* KIVAROA workspace navigation and multi-page shell */
+.workspace{display:none;max-width:1180px;margin:0 auto;padding:24px 24px 100px}
+body.workspace-ready .workspace{display:block}
+body.workspace-ready main.shell,body.workspace-ready footer.shell,body.workspace-ready nav.bottom{display:none!important}
+.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 24px}
+.workspace-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.workspace-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:800}
+.workspace-tab.active{background:#25283a;color:#fff;border-color:#25283a}
+.workspace-search{width:min(360px,100%);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--text);outline:none}
+.workspace-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:20px 0}
+.workspace-title h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:4px 0}
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.workspace-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;min-width:0;box-shadow:0 8px 25px #40362b08}
+.workspace-card h3{margin:8px 0 5px;font-size:16px}
+.workspace-card p{color:var(--muted);font-size:12px;line-height:1.55}
+.workspace-card .workspace-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.workspace-card .workspace-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800}
+.workspace-card .workspace-actions button.primary{background:var(--lime);color:#fff;border-color:var(--lime)}
+.workspace-kpi{font-size:30px;font-weight:900;letter-spacing:-1px}
+.workspace-muted{color:var(--muted);font-size:12px}
+.workspace-empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.workspace-list{display:grid;gap:10px}
+.workspace-plan{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.workspace-plan-main{flex:1;min-width:0}
+.workspace-plan-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-plan-main small{color:var(--muted)}
+.workspace-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--panel2);font-size:20px;flex:none}
+.workspace-plan-actions{display:flex;gap:6px;flex-wrap:wrap}
+.workspace-plan-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:11px}
+.workspace-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.workspace-stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.workspace-stat span{display:block;color:var(--muted);font-size:11px}
+.workspace-stat strong{font-size:25px;letter-spacing:-1px}
+.workspace-mobile-nav{display:none}
+@media(max-width:700px){
+ .workspace{padding:16px 14px 110px}
+ .workspace-top{display:block}
+ .workspace-search{width:100%;margin-top:12px}
+ .workspace-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .workspace-card{padding:13px}
+ .workspace-stat-row{gap:7px}
+ .workspace-stat{padding:11px}
+ .workspace-stat strong{font-size:20px}
+ .workspace-mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:35;justify-content:space-around;gap:2px;background:var(--panel);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+ .workspace-mobile-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .workspace-mobile-nav b{font-size:18px;color:var(--lime)}
+ .workspace-plan{align-items:flex-start}
+ .workspace-plan-actions{flex-direction:column}
+}
+
+/* Food & Nutrition dedicated workspace */
+.food-nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.food-nav button,.food-day-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:11px;font-size:12px;font-weight:800}
+.food-nav button.active,.food-day-tabs button.active{background:#25283a;color:white;border-color:#25283a}
+.food-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.7fr);gap:14px;align-items:start}
+.food-form-card{padding:22px}
+.food-form-card h2{margin:8px 0;font-size:25px;letter-spacing:-.8px}
+.food-form-card>p{color:var(--muted);font-size:13px}
+.food-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.food-fields .food-wide{grid-column:1/-1}
+.food-fields .field label{font-size:11px}
+.food-fields .field input,.food-fields .field select,.food-fields .field textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font-size:13px}
+.food-fields .field textarea{min-height:100px}
+.food-form-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.food-side{position:sticky;top:90px}
+.food-side ol{padding-left:20px;color:var(--muted);font-size:12px;line-height:2}
+.food-note{background:#fff5e7;border:1px solid #f1dfc2;color:#7a5a31;border-radius:12px;padding:12px;font-size:11px;line-height:1.55}
+.food-day-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px}
+.food-day-tabs button{white-space:nowrap}
+.food-meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food-meal h3{font-size:18px}
+.food-meal h4{font-size:12px;margin:16px 0 6px}
+.food-meal ul,.food-meal ol{padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7}
+.food-budget{margin-top:14px}
+.food-shopping-items{display:grid;gap:0;margin:15px 0}
+.food-shopping-item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.food-shopping-item input{width:18px;height:18px;accent-color:#5b55d9}
+.food-shopping-item span{display:grid;gap:2px}
+.food-shopping-item small{font-size:11px;color:var(--muted)}
+.food-shopping-item input:checked+span strong{text-decoration:line-through;color:var(--muted)}
+@media(max-width:760px){.food-layout{grid-template-columns:1fr}.food-side{position:static}.food-meal-grid{grid-template-columns:1fr}.food-form-card{padding:15px}.food-fields{grid-template-columns:1fr}.food-fields .food-wide{grid-column:auto}.food-form-footer{align-items:stretch}.food-form-footer .btn{width:100%}}
+
+/* Responsive polish and accessible focus states */
+.workspace-card,.workspace-plan,.workspace-stat{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.workspace-card:hover{transform:translateY(-2px);border-color:#cbc6f2;box-shadow:0 14px 34px #29223a12}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ee785f;outline-offset:3px}
+.workspace-tab:hover,.food-nav button:hover,.food-day-tabs button:hover{border-color:#aaa4eb;color:#5149c8}
+.workspace-search:focus{border-color:#8b85e8;box-shadow:0 0 0 4px #5b55d91a}
+.workspace-title .btn{flex:none}
+@media(max-width:700px){
+ .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace-top{position:relative}
+ .workspace-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .workspace-tab{padding:9px 5px;font-size:10px}
+ .workspace-search{margin-top:10px}
+ .workspace-title{align-items:flex-start;flex-wrap:wrap}
+ .workspace-title>.btn{width:100%}
+ .workspace-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .workspace-mobile-nav{backdrop-filter:blur(16px);background:#fffdfaeF}
+ .workspace-plan{gap:9px;padding:11px}
+ .workspace-plan-actions{flex-direction:row}
+ .workspace-plan-actions button{padding:7px}
+}
+@media(max-width:420px){
+ .workspace-grid{grid-template-columns:1fr}
+ .workspace-stat-row{grid-template-columns:1fr 1fr}
+ .workspace-stat-row .workspace-stat:last-child{grid-column:1/-1}
+ .workspace{padding-left:12px;padding-right:12px}
+ .workspace-title h1{letter-spacing:-1px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#modules">Explore</a><a href="#dashboard">My life</a><a href="#pricing">Pricing</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
+<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#" data-page="explore">Explore</a><a href="#" data-page="plans">My plans</a><a href="#" data-page="credits">Credits</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
+
+<div class="workspace" id="workspace">
+ <div class="workspace-top">
+  <div class="workspace-tabs" id="workspaceTabs">
+   <button class="workspace-tab active" data-page="home">Prehľad</button>
+   <button class="workspace-tab" data-page="explore">Explore</button>
+   <button class="workspace-tab" data-page="plans">Moje plány</button>
+   <button class="workspace-tab" data-page="favorites">Obľúbené</button>
+   <button class="workspace-tab" data-page="history">História</button>
+   <button class="workspace-tab" data-page="credits">Kredity</button>
+  </div>
+  <input class="workspace-search" id="workspaceSearch" type="search" placeholder="Hľadať moduly a uložené plány…">
+ </div>
+ <div id="workspaceContent" aria-live="polite"></div>
+</div>
+<nav class="workspace-mobile-nav" id="workspaceMobileNav">
+ <button data-page="home"><b>⌂</b>Domov</button><button data-page="explore"><b>✳</b>Explore</button><button data-page="plans"><b>▤</b>Plány</button><button data-page="favorites"><b>♡</b>Obľúbené</button><button data-page="credits"><b>◈</b>Kredity</button>
+</nav>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">YOUR EVERYDAY LIFE, SIMPLIFIED</div><h1>Make everyday<br><span>work for you.</span></h1><p>Jedno miesto na plánovanie, nakupovanie, zdravší život a osobné ciele. KIVAROA ti pomáha robiť každodenné rozhodnutia jednoduchšie.</p></div><div class="hero-card"><div class="eyebrow">ONE PERSONAL SPACE</div><strong>Menej hľadania. Viac vybaveného.</strong><p>Prepoj svoje plány, rozpočet a ciele. Začni jednou úlohou a postupne si vytvor vlastný systém.</p></div></section>
 <section class="ask"><div class="spark">✳</div><input id="assistantPrompt" placeholder="Čo dnes potrebuješ vyriešiť? Napr. jedálniček do 50 €..."><button class="btn" id="askBtn">Opýtať sa AI ↗</button></section>
@@ -109,7 +239,7 @@ finance:{title:'Smart Finance',intro:'Zadaj svoj mesačný rozpočet a hlavné v
 goals:{title:'Smart Goals',intro:'Nastav si cieľ sporenia a sleduj progres.',fields:[['name','Názov cieľa','text',state.goal.name],['target','Cieľová suma (€)','number',String(state.goal.target)],['saved','Už nasporené (€)','number',String(state.goal.saved)],['weekly','Koľko chceš odkladať týždenne (€)','number','20']],action:'Uložiť cieľ'},
 planner:{title:'Daily Planner',intro:'Priprav si jednoduchý plán dňa.',fields:[['date','Dátum','date',new Date().toISOString().slice(0,10)],['tasks','Čo potrebuješ vybaviť?','textarea','Práca, tréning, nákup'],['time','Koľko máš voľného času?','text','3 hodiny'],['priority','Hlavná priorita','text','Dokončiť najdôležitejšiu úlohu']],action:'Vytvoriť plán'}
 };
-function openModule(key){const m=modules[key];if(!m)return;$('#modalEyebrow').textContent='KIVAROA / '+key.toUpperCase();$('#modalTitle').textContent=m.title;$('#modalBody').innerHTML='<p class="sub">'+m.intro+'</p><form id="moduleForm" class="form-grid">'+m.fields.map(([id,label,type,val])=>'<div class="field '+(type==='textarea'?'full':'')+'"><label for="f_'+id+'">'+label+'</label>'+(type==='select'?'<select id="f_'+id+'">'+val.map(v=>'<option>'+v+'</option>').join('')+'</select>':type==='textarea'?'<textarea id="f_'+id+'">'+val+'</textarea>':'<input id="f_'+id+'" type="'+type+'" value="'+String(val).replace(/"/g,'&quot;')+'">')+'</div>').join('')+'<div class="full"><button class="btn" type="submit">'+m.action+'</button></div></form><div id="moduleOutput"></div>';$('#moduleForm').addEventListener('submit',e=>{e.preventDefault();const data={};m.fields.forEach(([id])=>data[id]=$('#f_'+id).value);if(key==='food'){generateFoodPlan(data);return}if(key==='goals'){state.goal={name:data.name,target:Math.max(1,Number(data.target)),saved:Math.max(0,Number(data.saved))};save();$('#moduleOutput').innerHTML='<div class="output">Cieľ uložený. Nasporené: '+state.goal.saved+' € z '+state.goal.target+' €.</div>';toast('Cieľ sporenia uložený');return}if(key==='finance'){const remain=Number(data.income)-Number(data.fixed)-Number(data.variable);$('#moduleOutput').innerHTML='<div class="output">Orientačný zostatok: '+remain.toFixed(2)+' € mesačne.\nToto je jednoduchý výpočet z údajov, ktoré si zadal.</div>';return}let summary='ZADANIE PRE KIVAROA\n\n'+Object.entries(data).map(([k,v])=>k+': '+v).join('\n')+'\n\nToto zadanie je pripravené. Živé AI generovanie a externé dátové zdroje budú pripojené v ďalšej fáze vývoja.';$('#moduleOutput').innerHTML='<div class="output">'+summary.replace(/</g,'&lt;')+'</div><button class="btn secondary small" style="margin-top:9px" id="copyOutput">Kopírovať zadanie</button>';$('#copyOutput').onclick=()=>navigator.clipboard?.writeText(summary).then(()=>toast('Zadanie skopírované')).catch(()=>toast('Kopírovanie sa nepodarilo'))});$('#modal').style.display='flex'}
+function openModule(key){const m=modules[key];if(!m)return;if(key==='food'&&window.workspaceSetPage){window.workspaceSetPage('food');return}$('#modalEyebrow').textContent='KIVAROA / '+key.toUpperCase();$('#modalTitle').textContent=m.title;$('#modalBody').innerHTML='<p class="sub">'+m.intro+'</p><form id="moduleForm" class="form-grid">'+m.fields.map(([id,label,type,val])=>'<div class="field '+(type==='textarea'?'full':'')+'"><label for="f_'+id+'">'+label+'</label>'+(type==='select'?'<select id="f_'+id+'">'+val.map(v=>'<option>'+v+'</option>').join('')+'</select>':type==='textarea'?'<textarea id="f_'+id+'">'+val+'</textarea>':'<input id="f_'+id+'" type="'+type+'" value="'+String(val).replace(/"/g,'&quot;')+'">')+'</div>').join('')+'<div class="full"><button class="btn" type="submit">'+m.action+'</button></div></form><div id="moduleOutput"></div>';$('#moduleForm').addEventListener('submit',e=>{e.preventDefault();const data={};m.fields.forEach(([id])=>data[id]=$('#f_'+id).value);if(key==='food'){generateFoodPlan(data);return}if(key==='goals'){state.goal={name:data.name,target:Math.max(1,Number(data.target)),saved:Math.max(0,Number(data.saved))};save();$('#moduleOutput').innerHTML='<div class="output">Cieľ uložený. Nasporené: '+state.goal.saved+' € z '+state.goal.target+' €.</div>';toast('Cieľ sporenia uložený');return}if(key==='finance'){const remain=Number(data.income)-Number(data.fixed)-Number(data.variable);$('#moduleOutput').innerHTML='<div class="output">Orientačný zostatok: '+remain.toFixed(2)+' € mesačne.\nToto je jednoduchý výpočet z údajov, ktoré si zadal.</div>';return}let summary='ZADANIE PRE KIVAROA\n\n'+Object.entries(data).map(([k,v])=>k+': '+v).join('\n')+'\n\nToto zadanie je pripravené. Živé AI generovanie a externé dátové zdroje budú pripojené v ďalšej fáze vývoja.';$('#moduleOutput').innerHTML='<div class="output">'+summary.replace(/</g,'&lt;')+'</div><button class="btn secondary small" style="margin-top:9px" id="copyOutput">Kopírovať zadanie</button>';$('#copyOutput').onclick=()=>navigator.clipboard?.writeText(summary).then(()=>toast('Zadanie skopírované')).catch(()=>toast('Kopírovanie sa nepodarilo'))});$('#modal').style.display='flex'}
 
 async function generateFoodPlan(data){
  const out=$('#moduleOutput');
@@ -124,13 +254,16 @@ async function generateFoodPlan(data){
  let result={};try{result=await response.json()}catch(e){}
  if(!response.ok){if(result.error==='insufficient_credits'){await refreshCredits();out.innerHTML='<div class="output">Na týždenný jedálniček potrebuješ 20 KC. Aktuálny zostatok: '+Number(result.balance??currentCredits)+' KC. Kredity môžeš doplniť v sekcii Dobitie kreditov, keď aktivujeme platby.</div>';return}out.innerHTML='<div class="output">Generovanie sa nepodarilo: '+String(result.message||result.error||('HTTP '+response.status)).replace(/</g,'&lt;')+'. Skontroluj konfiguráciu servera.</div>';return}
  const plan=result.plan?.content;
- if(!plan){out.innerHTML='<div class="output">Server nevrátil uložený jedálniček.</div>';return}
+ if(!plan||!Array.isArray(plan.days)||!Array.isArray(plan.shopping_list)){out.innerHTML='<div class="output">Server vrátil neúplný jedálniček. Kredity si over v peňaženke a skús to znova.</div>';await refreshCredits();return}
  const safe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let markup='<div class="output"><strong>'+safe(plan.title)+'</strong><p>'+safe(plan.summary)+'</p><p><strong>Odhadovaný rozpočet:</strong> '+safe(plan.estimated_total_eur)+' €</p>';
- for(const day of plan.days){markup+='<h3>'+safe(day.day)+'</h3>';for(const meal of day.meals){markup+='<p><strong>'+safe(meal.name)+'</strong> · '+safe(meal.type)+' · '+safe(meal.estimated_cost_eur)+' €<br>Ingrediencie: '+meal.ingredients.map(safe).join(', ')+'<br>Postup: '+meal.steps.map(safe).join(' ')+'</p>'}}
- markup+='<h3>Nákupný zoznam</h3><ul>'+plan.shopping_list.map(x=>'<li>'+safe(x.item)+' — '+safe(x.quantity)+'</li>').join('')+'</ul><p>'+safe(plan.budget_notes)+'</p><p><strong>Upozornenia:</strong> '+plan.safety_notes.map(safe).join(' ')+'</p></div>';
+ for(const day of plan.days){markup+='<h3>'+safe(day.day)+'</h3>';for(const meal of (day.meals||[])){markup+='<p><strong>'+safe(meal.name)+'</strong> · '+safe(meal.type)+' · '+safe(meal.estimated_cost_eur)+' €<br>Ingrediencie: '+(meal.ingredients||[]).map(safe).join(', ')+'<br>Postup: '+(meal.steps||[]).map(safe).join(' ')+'</p>'}}
+ markup+='<h3>Nákupný zoznam</h3><ul>'+plan.shopping_list.map(x=>'<li>'+safe(x.item)+' — '+safe(x.quantity)+'</li>').join('')+'</ul><p>'+safe(plan.budget_notes)+'</p><p><strong>Upozornenia:</strong> '+(plan.safety_notes||[]).map(safe).join(' ')+'</p></div>';
  out.innerHTML=markup;
  await refreshCredits();
+ window.workspaceFoodGeneratedPlan=result.plan;
+ selectedFoodPlanId=result.plan.id;foodView='detail';
+ if(window.workspaceRefreshPlans) await window.workspaceRefreshPlans();
 }
 function showAuth(){
  $('#modalEyebrow').textContent='KIVAROA ACCOUNT';$('#modalTitle').textContent=currentUser?'Tvoj účet':'Prihlásenie / registrácia';
@@ -196,5 +329,156 @@ if(paymentState){const cleanUrl=window.location.pathname+window.location.hash;wi
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').style.display='none';if(e.key==='Enter'&&e.target.id==='assistantPrompt')$('#askBtn').click()});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline režim sa nepodarilo aktivovať.')))}
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById('workspaceContent');
+ const modulesMeta=[
+  ['food','🥗','Food & Nutrition','Jedálničky, recepty, výživové ciele a nákupné zoznamy.'],
+  ['fitness','🏋️','Fitness','Tréningové plány, rozvrhy a progres.'],
+  ['shopping','🛍️','Smart Shopping','Vyhľadávanie produktov, porovnávanie cien a alternatív.'],
+  ['finance','💳','Smart Finance','Rozpočet, výdavky a plánovanie úspor.'],
+  ['goals','🎯','Smart Goals','Ciele, sporenie a sledovanie pokroku.'],
+  ['planner','🗓️','Daily Planner','Úlohy, priority a denný rozvrh.']
+ ];
+ let activePage='home',savedPlans=[],searchTerm='';
+ let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('kivaroa-favorites')||'[]'))}catch(e){}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>{try{return new Date(v).toLocaleDateString('sk-SK',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+ const moduleName=k=>(modulesMeta.find(x=>x[0]===k)||[])[2]||k;
+ function setPage(page){activePage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='food')foodView='overview';render()}
+ function planMatches(p){return (String(p.title||'')+' '+String(p.module||'')).toLowerCase().includes(searchTerm)}
+ function planCard(p){const fav=favorites.has(p.id);return '<article class="workspace-plan"><div class="workspace-icon">'+(p.module==='food'?'🥗':'🏋️')+'</div><div class="workspace-plan-main"><strong>'+esc(p.title)+'</strong><small>'+esc(moduleName(p.module))+' · '+date(p.created_at)+(p.status==='archived'?' · Archivované':'')+'</small></div><div class="workspace-plan-actions"><button data-open-plan="'+esc(p.id)+'">Otvoriť</button><button data-fav-plan="'+esc(p.id)+'">'+(fav?'♥':'♡')+'</button></div></article>'}
+ function renderHome(){
+  const active=savedPlans.filter(p=>p.status==='active').length;
+  return '<div class="workspace-title"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Vitaj späť v KIVAROA.</h1><div class="workspace-muted">Tvoje každodenné plány, ciele a nástroje na jednom mieste.</div></div><button class="btn" data-page="explore">+ Nový plán</button></div>'+
+  '<div class="workspace-stat-row"><div class="workspace-stat"><span>Uložené plány</span><strong>'+savedPlans.length+'</strong></div><div class="workspace-stat"><span>Aktívne plány</span><strong>'+active+'</strong></div><div class="workspace-stat"><span>Kreditový zostatok</span><strong id="workspaceCreditValue">'+(currentUser?currentCredits:'—')+' KC</strong></div></div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">QUICK ACCESS</div><h1 style="font-size:24px">Čo chceš dnes vyriešiť?</h1></div><span class="workspace-muted">Vyber si modul</span></div>'+
+  '<div class="workspace-grid">'+modulesMeta.map(m=>'<article class="workspace-card"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť modul →</button></div></article>').join('')+'</div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">RECENT ACTIVITY</div><h1 style="font-size:24px">Nedávne plány</h1></div><button class="btn secondary small" data-page="plans">Zobraziť všetky</button></div>'+
+  '<div class="workspace-list">'+(savedPlans.slice(0,3).map(planCard).join('')||'<div class="workspace-empty">Zatiaľ nemáš uložené žiadne plány. Vytvor si prvý v niektorom z modulov.</div>')+'</div>';
+ }
+ function renderExplore(){
+  const found=modulesMeta.filter(m=>(m[2]+' '+m[3]).toLowerCase().includes(searchTerm));
+  return '<div class="workspace-title"><div><div class="eyebrow">DISCOVER</div><h1>Explore</h1><div class="workspace-muted">Vyber službu a vytvor si vlastný plán.</div></div></div><div class="workspace-grid">'+(found.map(m=>'<article class="workspace-card"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť →</button></div></article>').join('')||'<div class="workspace-empty">Nenašli sa žiadne moduly.</div>')+'</div>';
+ }
+ function renderPlans(mode){
+  let list=savedPlans.filter(p=>planMatches(p));
+  if(mode==='favorites')list=list.filter(p=>favorites.has(p.id));
+  if(mode==='plans')list=list.filter(p=>p.status!=='archived');
+  if(mode==='history')list=list.filter(p=>p.status==='archived');
+  return '<div class="workspace-title"><div><div class="eyebrow">'+(mode==='favorites'?'SAVED FOR LATER':mode==='history'?'YOUR ACTIVITY':'YOUR LIBRARY')+'</div><h1>'+(mode==='favorites'?'Obľúbené':mode==='history'?'História':'Moje plány')+'</h1><div class="workspace-muted">'+list.length+' položiek · Vyhľadávaj podľa názvu alebo modulu.</div></div></div><div class="workspace-list">'+(list.map(planCard).join('')||'<div class="workspace-empty">'+(currentUser?'Zatiaľ tu nič nie je. Po vytvorení plánu sa zobrazí v tvojej knižnici.':'Prihlás sa, aby si videl svoje uložené plány.')+'</div>')+'</div>';
+ }
+ function renderCredits(){
+  return '<div class="workspace-title"><div><div class="eyebrow">KIVAROA CREDITS</div><h1>Kreditová peňaženka</h1><div class="workspace-muted">Platíš iba za konkrétne AI výstupy. Bez predplatného.</div></div></div><div class="workspace-stat-row"><div class="workspace-stat"><span>Aktuálny zostatok</span><strong>'+currentCredits+' KC</strong></div><div class="workspace-stat"><span>Uvítací bonus</span><strong>20 KC</strong></div><div class="workspace-stat"><span>Predplatné</span><strong>Žiadne</strong></div></div><div class="workspace-grid">'+[['starter','Starter','80 KC','5,99 €'],['standard','Standard','220 KC','12,99 €'],['premium','Premium','500 KC','24,99 €'],['ultimate','Ultimate','1 100 KC','49,99 €']].map(p=>'<article class="workspace-card"><div class="eyebrow">'+p[1]+'</div><h3>'+p[2]+'</h3><div class="workspace-kpi">'+p[3]+'</div><p>Jednorazové dobitie kreditov.</p><div class="workspace-actions"><button class="primary" data-buy-pack="'+p[0]+'">Kúpiť kredity</button></div></article>').join('')+'</div>';
+ }
+ 
+ let foodView='overview',selectedFoodPlanId=null,selectedFoodDay=0;
+ let checkedShopping={};try{checkedShopping=JSON.parse(localStorage.getItem('kivaroa-food-shopping')||'{}')}catch(e){}
+ function foodPlans(){return savedPlans.filter(p=>p.module==='food')}
+ function activeFoodPlan(){return foodPlans().find(p=>p.id===selectedFoodPlanId)||foodPlans()[0]||null}
+ function setFoodView(view){foodView=view;selectedFoodPlanId=selectedFoodPlanId||foodPlans()[0]?.id||null;render()}
+ function foodNav(){return '<div class="food-nav">'+[['overview','Prehľad'],['generate','Nový jedálniček'],['plans','Moje jedálničky'],['shopping','Nákupný zoznam']].map(x=>'<button class="'+(foodView===x[0]?'active':'')+'" data-food-view="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'}
+ function foodHeader(){return '<div class="workspace-title"><div><div class="eyebrow">KIVAROA / FOOD & NUTRITION</div><h1>Jedlo pod kontrolou.</h1><div class="workspace-muted">Jedálničky, recepty a nákupy prepojené v jednom priestore.</div></div><button class="btn" data-food-view="generate">+ Vytvoriť jedálniček</button></div>'+foodNav()}
+ function renderFoodOverview(){
+  const plans=foodPlans(),latest=plans[0],content=latest?.content||{};
+  return foodHeader()+'<div class="workspace-stat-row"><div class="workspace-stat"><span>Uložené jedálničky</span><strong>'+plans.length+'</strong></div><div class="workspace-stat"><span>Posledný plán</span><strong style="font-size:17px">'+(latest?esc(date(latest.created_at)):'—')+'</strong></div><div class="workspace-stat"><span>Odhadovaný rozpočet</span><strong style="font-size:20px">'+(content.estimated_total_eur!=null?esc(content.estimated_total_eur)+' €':'—')+'</strong></div></div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">GET STARTED</div><h1 style="font-size:24px">Čo potrebuješ?</h1></div></div><div class="workspace-grid">'+
+  '<article class="workspace-card"><div class="workspace-icon">✨</div><h3>Vygenerovať jedálniček</h3><p>Vytvor 7-dňový plán podľa cieľa, rozpočtu, porcií a preferencií.</p><div class="workspace-actions"><button class="primary" data-food-view="generate">Spustiť generátor →</button></div></article>'+
+  '<article class="workspace-card"><div class="workspace-icon">📚</div><h3>Moje jedálničky</h3><p>Vráť sa k uloženým plánom a receptom, ktoré už máš vytvorené.</p><div class="workspace-actions"><button data-food-view="plans">Otvoriť knižnicu →</button></div></article>'+
+  '<article class="workspace-card"><div class="workspace-icon">🛒</div><h3>Nákupný zoznam</h3><p>Všetky ingrediencie z vybraného jedálnička na jednom mieste.</p><div class="workspace-actions"><button data-food-view="shopping">Otvoriť zoznam →</button></div></article></div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">LATEST PLAN</div><h1 style="font-size:24px">Naposledy vytvorené</h1></div><button class="btn secondary small" data-food-view="plans">Všetky plány</button></div>'+
+  (latest?foodPlanCard(latest):'<div class="workspace-empty">Zatiaľ nemáš jedálniček. Vytvor prvý plán a nájdeš ho tu uložený aj nabudúce.</div>');
+ }
+ function foodPlanCard(p){const c=p.content||{};return '<article class="workspace-card"><div class="eyebrow">7-DŇOVÝ JEDÁLNIČEK</div><h3>'+esc(p.title)+'</h3><p>'+esc(c.summary||'Uložený jedálniček')+'</p><div class="workspace-muted">'+date(p.created_at)+' · '+(c.estimated_total_eur!=null?esc(c.estimated_total_eur)+' € odhad':'Rozpočet neuvedený')+'</div><div class="workspace-actions"><button class="primary" data-food-plan="'+esc(p.id)+'">Otvoriť plán →</button><button data-food-shop="'+esc(p.id)+'">Nákupný zoznam</button></div></article>'}
+ function renderFoodGenerator(){
+  return foodHeader()+'<div class="food-layout"><section class="workspace-card food-form-card"><div class="eyebrow">PERSONALIZED MEAL PLAN</div><h2>Vytvor si týždenný jedálniček</h2><p>AI pripraví 7 dní jedál a spoločný nákupný zoznam. Cena generovania je 20 KC.</p><form id="foodWorkspaceForm" class="food-form"><div class="food-fields"><div class="field"><label for="f_goal">Tvoj cieľ</label><select id="f_goal"><option>Naberanie</option><option>Chudnutie</option><option>Udržiavanie</option></select></div><div class="field"><label for="f_budget">Týždenný rozpočet (€)</label><input id="f_budget" type="number" min="10" max="1000" value="60" required></div><div class="field"><label for="f_servings">Počet porcií</label><input id="f_servings" type="number" min="1" max="12" value="1" required></div><div class="field"><label for="f_appliances">Kuchynské vybavenie</label><input id="f_appliances" value="Sporák, rúra, air fryer"></div><div class="field food-wide"><label for="f_allergies">Alergie a intolerancie</label><input id="f_allergies" placeholder="Napr. arašidy, laktóza"></div><div class="field food-wide"><label for="f_notes">Preferencie a obmedzenia</label><textarea id="f_notes" placeholder="Napr. vysoký obsah bielkovín, bez bravčového mäsa…"></textarea></div></div><div class="food-form-footer"><span class="workspace-muted">Cena: <strong>20 KC</strong> · Uloží sa do tvojich plánov</span><button class="btn" type="submit">Vygenerovať jedálniček · 20 KC</button></div></form><div id="moduleOutput"></div></section><aside class="workspace-card food-side"><div class="workspace-icon">🥑</div><h3>Ako to funguje</h3><ol><li>Nastavíš cieľ a rozpočet.</li><li>AI pripraví 7 dní jedál.</li><li>Dostaneš recepty aj nákupný zoznam.</li><li>Plán sa automaticky uloží do knižnice.</li></ol><div class="food-note">Ceny potravín sú orientačné odhady, nie živé ceny obchodov. Pri alergiách vždy kontroluj etikety a možné krížové kontaminácie.</div></aside></div>';
+ }
+ function renderFoodPlans(){
+  const plans=foodPlans();
+  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">YOUR MEAL LIBRARY</div><h1 style="font-size:27px">Moje jedálničky</h1><div class="workspace-muted">Všetky tvoje uložené týždenné plány.</div></div></div><div class="workspace-grid">'+(plans.map(foodPlanCard).join('')||'<div class="workspace-empty">Zatiaľ nemáš uložený žiadny jedálniček.</div>')+'</div>';
+ }
+ function renderFoodPlanDetail(p){
+  const c=p.content||{},days=c.days||[],day=days[Math.min(selectedFoodDay,Math.max(0,days.length-1))],meals=day?.meals||[];
+  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">SAVED MEAL PLAN</div><h1 style="font-size:27px">'+esc(p.title)+'</h1><div class="workspace-muted">'+esc(c.summary||'')+'</div></div><button class="btn secondary small" data-food-view="plans">← Všetky plány</button></div>'+
+  '<div class="workspace-stat-row"><div class="workspace-stat"><span>Odhadovaný rozpočet</span><strong>'+esc(c.estimated_total_eur??'—')+' €</strong></div><div class="workspace-stat"><span>Počet dní</span><strong>'+days.length+'</strong></div><div class="workspace-stat"><span>Vytvorené</span><strong style="font-size:16px">'+date(p.created_at)+'</strong></div></div>'+
+  '<div class="food-day-tabs">'+days.map((d,i)=>'<button class="'+(i===selectedFoodDay?'active':'')+'" data-food-day="'+i+'">'+esc(d.day||('Deň '+(i+1)))+'</button>').join('')+'</div>'+
+  '<div class="food-meal-grid">'+meals.map(m=>'<article class="workspace-card food-meal"><div class="eyebrow">'+esc(m.type||'JEDLO')+'</div><h3>'+esc(m.name)+'</h3><div class="workspace-muted">Odhad na jedlo: '+esc(m.estimated_cost_eur??'—')+' €</div><h4>Ingrediencie</h4><ul>'+((m.ingredients||[]).map(x=>'<li>'+esc(x)+'</li>').join(''))+'</ul><h4>Postup</h4><ol>'+((m.steps||[]).map(x=>'<li>'+esc(x)+'</li>').join(''))+'</ol></article>').join('')+'</div>'+
+  '<div class="workspace-card food-budget"><h3>Poznámky k rozpočtu</h3><p>'+esc(c.budget_notes||'Odhady cien sa môžu líšiť podľa obchodu a lokality.')+'</p>'+(c.safety_notes||[]).map(x=>'<p class="workspace-muted">ⓘ '+esc(x)+'</p>').join('')+'</div>';
+ }
+ function renderFoodShopping(){
+  const p=activeFoodPlan(),items=Array.isArray(p?.content?.shopping_list)?p.content.shopping_list:[],key=p?.id||'none',done=checkedShopping[key]||[];
+  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">SHOPPING LIST</div><h1 style="font-size:27px">Nákupný zoznam</h1><div class="workspace-muted">Odškrtávaj položky priamo pri nákupe.</div></div></div>'+
+  (p?'<div class="workspace-card"><div class="field"><label for="foodShoppingPlan">Jedálniček</label><select id="foodShoppingPlan">'+foodPlans().map(x=>'<option value="'+esc(x.id)+'" '+(x.id===p.id?'selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select></div><div class="goal-row" style="margin-top:14px"><strong>'+items.length+' položiek</strong><span class="workspace-muted">'+done.length+' / '+items.length+' vybavených</span></div><div class="progress"><span style="width:'+(items.length?Math.round(done.length/items.length*100):0)+'%"></span></div><div class="food-shopping-items">'+items.map((x,i)=>'<label class="food-shopping-item"><input type="checkbox" data-shop-check="'+i+'" '+(done.includes(i)?'checked':'')+'><span><strong>'+esc(x.item)+'</strong><small>'+esc(x.quantity)+' · '+esc(x.category)+'</small></span></label>').join('')+'</div><div class="workspace-actions"><button id="foodResetShopping">Resetovať zoznam</button><button class="primary" id="foodCopyShopping">Kopírovať zoznam</button></div></div>':'<div class="workspace-empty">Najprv vytvor alebo vyber jedálniček. Nákupný zoznam sa vytvorí automaticky.</div>');
+ }
+ function renderFood(){
+  if(foodView==='generate')root.innerHTML=renderFoodGenerator();
+  else if(foodView==='plans')root.innerHTML=renderFoodPlans();
+  else if(foodView==='detail'){const p=activeFoodPlan();root.innerHTML=p?renderFoodPlanDetail(p):renderFoodPlans()}
+  else if(foodView==='shopping')root.innerHTML=renderFoodShopping();
+  else root.innerHTML=renderFoodOverview();
+  bindFood();
+ }
+ function bindFood(){
+  root.querySelectorAll('[data-food-view]').forEach(b=>b.addEventListener('click',()=>setFoodView(b.dataset.foodView)));
+  root.querySelectorAll('[data-food-plan]').forEach(b=>b.addEventListener('click',()=>{selectedFoodPlanId=b.dataset.foodPlan;selectedFoodDay=0;setFoodView('detail')}));
+  root.querySelectorAll('[data-food-shop]').forEach(b=>b.addEventListener('click',()=>{selectedFoodPlanId=b.dataset.foodShop;setFoodView('shopping')}));
+  root.querySelectorAll('[data-food-day]').forEach(b=>b.addEventListener('click',()=>{selectedFoodDay=Number(b.dataset.foodDay);renderFood()}));
+  const form=document.getElementById('foodWorkspaceForm');
+  if(form)form.addEventListener('submit',e=>{e.preventDefault();generateFoodPlan({goal:document.getElementById('f_goal').value,budget:document.getElementById('f_budget').value,servings:document.getElementById('f_servings').value,appliances:document.getElementById('f_appliances').value,allergies:document.getElementById('f_allergies').value,notes:document.getElementById('f_notes').value})});
+  const select=document.getElementById('foodShoppingPlan');if(select)select.addEventListener('change',()=>{selectedFoodPlanId=select.value;renderFood()});
+  root.querySelectorAll('[data-shop-check]').forEach(el=>el.addEventListener('change',()=>{const p=activeFoodPlan(),key=p.id,done=checkedShopping[key]||[];checkedShopping[key]=el.checked?[...new Set([...done,Number(el.dataset.shopCheck)])]:done.filter(i=>i!==Number(el.dataset.shopCheck));localStorage.setItem('kivaroa-food-shopping',JSON.stringify(checkedShopping));renderFood()}));
+  const reset=document.getElementById('foodResetShopping');if(reset)reset.onclick=()=>{const p=activeFoodPlan();checkedShopping[p.id]=[];localStorage.setItem('kivaroa-food-shopping',JSON.stringify(checkedShopping));renderFood()};
+  const copy=document.getElementById('foodCopyShopping');if(copy)copy.onclick=()=>{const p=activeFoodPlan(),items=p.content.shopping_list||[];const t=items.map(x=>'[ ] '+x.item+' — '+x.quantity).join('\n');navigator.clipboard?.writeText(t).then(()=>toast('Nákupný zoznam skopírovaný')).catch(()=>toast('Kopírovanie sa nepodarilo'))};
+ }
+ function render(){
+  document.body.classList.add('workspace-ready');
+  document.querySelectorAll('#workspaceTabs [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===activePage));
+  if(activePage==='home')root.innerHTML=renderHome();
+  else if(activePage==='explore')root.innerHTML=renderExplore();
+  else if(activePage==='plans'||activePage==='favorites'||activePage==='history')root.innerHTML=renderPlans(activePage);
+  else if(activePage==='credits')root.innerHTML=renderCredits();
+  else if(activePage==='food')renderFood();
+  bindDynamic();
+ }
+ async function loadPlans(){
+  if(!sb||!currentUser){savedPlans=[];render();return}
+  const {data,error}=await sb.from('plans').select('id,module,title,input,content,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+  if(error){toast('Plány sa nepodarilo načítať. Skontroluj pripojenie.');savedPlans=[]}
+  else savedPlans=data||[];
+  render();
+ }
+ function openPlan(id){
+  const p=savedPlans.find(x=>x.id===id);if(!p)return;
+  const content=p.content||{};
+  $('#modalEyebrow').textContent='KIVAROA / '+String(p.module).toUpperCase();
+  $('#modalTitle').textContent=p.title;
+  let html='<div class="output"><p>'+esc(content.summary||'Uložený plán')+'</p>';
+  if(Array.isArray(content.days)){for(const day of content.days){html+='<h3>'+esc(day.day)+'</h3>';for(const meal of (day.meals||[])){html+='<p><strong>'+esc(meal.name)+'</strong> · '+esc(meal.type||'')+'<br>'+esc((meal.ingredients||[]).join(', '))+'</p>'}}}
+  else html+='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(content,null,2))+'</pre>';
+  html+='</div><div class="workspace-actions"><button id="archivePlanBtn">'+(p.status==='archived'?'Obnoviť plán':'Archivovať plán')+'</button><button id="favoritePlanBtn">'+(favorites.has(p.id)?'Odobrať z obľúbených':'Pridať medzi obľúbené')+'</button></div>';
+  $('#modalBody').innerHTML=html;$('#modal').style.display='flex';
+  $('#favoritePlanBtn').onclick=()=>toggleFavorite(id);
+  $('#archivePlanBtn').onclick=async()=>{if(!sb||!currentUser)return;const next=p.status==='archived'?'active':'archived';const {error}=await sb.from('plans').update({status:next}).eq('id',id).eq('user_id',currentUser.id);if(error){toast('Zmenu sa nepodarilo uložiť');return}$('#modal').style.display='none';await loadPlans();toast(next==='archived'?'Plán archivovaný':'Plán obnovený')};
+ }
+ function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('kivaroa-favorites',JSON.stringify([...favorites]))}catch(e){}render()}
+ function bindDynamic(){
+  root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+  root.querySelectorAll('[data-open-module]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.openModule==='food'){setPage('food');setFoodView('overview')}else openModule(b.dataset.openModule)}));
+  root.querySelectorAll('[data-open-plan]').forEach(b=>b.addEventListener('click',()=>openPlan(b.dataset.openPlan)));
+  root.querySelectorAll('[data-fav-plan]').forEach(b=>b.addEventListener('click',()=>toggleFavorite(b.dataset.favPlan)));
+  root.querySelectorAll('[data-buy-pack]').forEach(b=>b.addEventListener('click',()=>startCreditCheckout(b.dataset.buyPack,b)));
+ }
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();setPage(b.dataset.page)}));
+ document.getElementById('workspaceSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();if(activePage==='home'||activePage==='explore')setPage('explore');else render()});
+ window.workspaceRefreshPlans=loadPlans;
+ window.workspaceSetPage=setPage;
+ window.workspaceOpenFoodPlan=(id)=>{selectedFoodPlanId=id;selectedFoodDay=0;setFoodView('detail')};
+ if(sb){sb.auth.onAuthStateChange(()=>{setTimeout(loadPlans,250)});}
+ const previousRefresh=refreshCredits;
+ refreshCredits=async function(){await previousRefresh();if(activePage==='home'||activePage==='credits')render()};
+ loadPlans();
+})();
 </script>
 </body></html>
