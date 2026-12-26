@@ -50,21 +50,36 @@ Only the weekly meal plan is currently connected to paid AI generation and charg
 
 ## Not yet production-complete
 
-- Credit pack checkout and verified payment webhook are not connected. Users cannot buy credits yet.
-- The general AI assistant is still a UI prototype, not a connected AI endpoint.
-- Fitness, Smart Shopping and Daily Planner are not yet backed by production AI workflows or complete account-synced functionality.
-- Smart Shopping has no live product-price or stock feed.
-- The production OpenAI model and required Edge Function secrets still need a live configuration check and a real authenticated end-to-end generation test.
+- One-time Stripe Checkout and a signature-verified credit webhook are deployed. Their production secrets, Stripe endpoint configuration, live/test mode and a real payment round-trip still require verification before accepting public payments.
+- The general AI assistant remains a clearly labelled UI placeholder; it does not claim to generate answers.
+- Fitness currently creates and saves a structured template plan; it is not AI-generated and does not charge credits.
+- Smart Shopping currently compares offers entered by the user, including delivery costs. It has no live product-price, merchant or stock feed.
+- Smart Finance currently calculates a monthly budget locally on the device; it is not connected to bank accounts or cross-device finance sync.
+- Smart Goals and Daily Planner use authenticated Supabase tables and account-scoped data.
+- The production OpenAI model and required Edge Function secrets still need a live configuration check and a real authenticated end-to-end meal-plan generation test.
 - Account export/deletion, rate limits, monitoring and broader privacy/abuse controls need to be completed before public launch.
+
 
 ## Engineering priorities
 
-1. Complete and test Food & Nutrition end to end with a real test account.
-2. Connect one-time credit purchases and a signed, idempotent payment webhook.
-3. Build AI-backed Fitness and saved plan history.
-4. Implement the general assistant and remaining modules, with server-side credit metering for every paid AI action.
-5. Add trustworthy product/price data for Smart Shopping.
-6. Finish account privacy controls, rate limiting, monitoring and production QA.
+1. Verify Food & Nutrition end to end with a real test account and production AI configuration.
+2. Verify Stripe Checkout and webhook in test mode, then confirm live-mode configuration before public sales.
+3. Expand Fitness from saved templates to a validated AI workflow with server-side credit metering.
+4. Add a production AI endpoint for the general assistant and define credit costs per paid action.
+5. Integrate a licensed product/price source for Smart Shopping.
+6. Move Finance calculations to account-backed storage if cross-device sync is required; complete account export/deletion, rate limits, monitoring and production QA.
+
+## Current module behavior
+
+| Module | Current behavior | Data scope |
+|---|---|---|
+| Food & Nutrition | AI-generated seven-day meal plan, saved recipes and shopping list | Supabase account |
+| Fitness | Structured training template saved as a plan | Supabase account |
+| Smart Shopping | Manual offer comparison including delivery | This device |
+| Smart Finance | Monthly budget calculator | This device |
+| Smart Goals | Create goals and update saved progress | Supabase account |
+| Daily Planner | Create tasks, set due dates/priorities and mark complete | Supabase account |
+| General assistant | UI placeholder; no AI response endpoint | Not connected |
 
 ## Security principles
 
