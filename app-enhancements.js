@@ -193,7 +193,7 @@
   async function renderFitness() {
     if (!requireAccount()) return;
     modal("FITNESS", "Tréningový plán",
-      '<p class="sub">Vytvoríš si štruktúrovanú tréningovú šablónu. Nejde o AI generovanie a neúčtujú sa kredity.</p>' +
+      '<p class="sub">Vytvoríš si štruktúrovanú tréningovú šablónu. Nejde o AI generovanie a neúčtujú sa kredity. Cieľ a obmedzenia sa uložia do poznámok; šablóna automaticky neupravuje cviky podľa zdravotných obmedzení.</p>' +
       '<form id="fitnessForm" class="form-grid">' +
       '<div class="field full"><label for="fitGoal">Cieľ</label><select id="fitGoal"><option>Naberanie svalov</option><option>Sila</option><option>Kondícia</option><option>Chudnutie</option></select></div>' +
       '<div class="field"><label for="fitLevel">Skúsenosti</label><select id="fitLevel"><option>Začiatočník</option><option selected>Mierne pokročilý</option><option>Pokročilý</option></select></div>' +
