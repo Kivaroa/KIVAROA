@@ -11,7 +11,7 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
   .map((match) => match[1]).filter((source) => source.trim());
 
 assert.equal(inlineScripts.length, 2, "Expected the two existing inline application scripts");
-inlineScripts.forEach((source, index) => new vm.Script(source, { filename: \`index-inline-\${index}.js\` }));
+inlineScripts.forEach((source, index) => new vm.Script(source, { filename: "index-inline-" + index + ".js" }));
 new vm.Script(app, { filename: "app-enhancements.js" });
 
 const manifest = JSON.parse(manifestText);
@@ -20,7 +20,7 @@ assert.ok(html.includes('<script src="./app-enhancements.js"></script>'), "Enhan
 assert.ok(html.indexOf('id="workspaceContent"') < html.indexOf('src="./app-enhancements.js"'), "Workspace must exist before enhancements load");
 assert.ok(serviceWorker.includes("kivaroa-life-v6"), "PWA cache must be versioned for the release");
 for (const required of ["goals", "planner_tasks"]) {
-  assert.ok(app.includes(\`"\${required}"\`), \`Missing expected data module: \${required}\`);
+  assert.ok(app.includes('"' + required + '"'), "Missing expected data module: " + required);
 }
 assert.ok(app.includes("window.openModule = function"), "Functional module entry point must be registered");
 assert.ok(app.includes("renderShopping") && app.includes("renderFinance") && app.includes("renderFitness"));
