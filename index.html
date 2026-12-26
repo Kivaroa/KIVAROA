@@ -252,6 +252,158 @@ header{height:76px;background:rgba(255,255,255,.9);border-bottom:1px solid #e8e9
 @media(max-width:700px){.workspace{padding-top:14px}.workspace-top{margin:0 -5px 18px;padding:9px 5px}.workspace-search{margin-top:9px}.workspace-title{margin:22px 0 13px}.workspace-title h1{font-size:30px}.workspace-stat-row{gap:8px;margin:15px 0 20px}.workspace-stat{padding:12px}.workspace-stat strong{font-size:21px}.workspace-grid{grid-template-columns:1fr 1fr;gap:10px}.workspace-card{padding:13px;border-radius:16px}.workspace-card[data-visual]::before{height:112px;margin:-13px -13px 11px;border-radius:14px 14px 10px 10px}.workspace-card h3{font-size:14px}.workspace-card p{font-size:11px}.workspace-card .workspace-actions button{padding:8px 9px;font-size:10px}.food-nav{top:112px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.food-nav button{padding:9px 7px}.module-visual{height:145px}}
 @media(max-width:420px){.workspace-grid{grid-template-columns:1fr}.workspace-card[data-visual]::before{height:135px}.workspace-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.workspace-tab{font-size:10px;padding:9px 3px}}
 
+
+/* KIVAROA — premium product experience v3 */
+.ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.module .ico{background:linear-gradient(145deg,#f1efff,#e8e5ff);border:1px solid #e0dcff}
+:root{
+ --bg:#f5f6f8;--panel:#ffffff;--panel2:#f0f2f5;--line:#e4e7ec;
+ --text:#171b24;--muted:#707887;--lime:#6558e8;--lime2:#8c82ff;
+ --accent:#6558e8;--accent-soft:#f0eeff;--danger:#d94b55;
+ --radius:22px;--shadow-sm:0 2px 8px rgba(20,25,40,.04);
+ --shadow-md:0 12px 32px rgba(20,25,40,.07);
+ --shadow-lg:0 24px 70px rgba(20,25,40,.14)
+}
+html{scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);letter-spacing:-.01em}
+::selection{background:#dcd8ff;color:#241d66}
+button,input,select,textarea{font-family:inherit}
+button{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #9a92ff!important;outline-offset:3px}
+header{height:76px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);box-shadow:0 3px 18px rgba(20,25,40,.035)}
+.shell{max-width:1280px;padding-left:28px;padding-right:28px}
+.head{gap:24px}
+.logo{font-size:26px;letter-spacing:-1.7px;color:#171b24}
+.logo i{color:var(--accent)}
+.nav{gap:20px;color:#596171;font-size:12px}
+.nav a{padding:9px 2px;transition:color .18s}
+.nav a:hover{color:var(--accent)}
+.plan-pill{background:var(--accent-soft);border:1px solid #dedaff;color:#4f43c9;padding:8px 13px;font-weight:850}
+.install-btn{background:var(--accent);border:1px solid var(--accent);color:white;border-radius:12px;box-shadow:0 5px 13px rgba(101,88,232,.2)}
+.install-btn:hover{background:#5144d1;box-shadow:0 8px 18px rgba(101,88,232,.25)}
+.btn{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:12px;padding:11px 16px;font-weight:800;box-shadow:0 5px 14px rgba(101,88,232,.14)}
+.btn:hover{background:#5144d1;border-color:#5144d1}
+.btn.secondary{background:#fff;color:#343b49;border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn.secondary:hover{background:#f6f5ff;border-color:#cfcaff;color:var(--accent)}
+.workspace{max-width:1280px;padding:26px 28px 112px}
+.workspace-top{position:sticky;top:76px;z-index:15;margin:0 -1px 28px;padding:12px 0;background:rgba(245,246,248,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,231,236,.8)}
+.workspace-tabs{gap:5px;padding:5px;background:#e9ebf0;border:1px solid #e1e4eb;border-radius:15px;flex-wrap:nowrap}
+.workspace-tab{background:transparent;border:1px solid transparent;color:#697181;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:780;white-space:nowrap}
+.workspace-tab:hover{background:rgba(255,255,255,.72);color:#292f3b}
+.workspace-tab.active{background:#fff;color:var(--accent);border-color:#e7e4ff;box-shadow:0 2px 7px rgba(28,32,50,.07)}
+.workspace-search{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);min-height:42px}
+.workspace-search:focus{border-color:#aaa2ff;box-shadow:0 0 0 4px rgba(101,88,232,.1)}
+.workspace-title{margin:28px 0 20px;align-items:center}
+.workspace-title h1{color:#171b24;font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-2px;line-height:1.08}
+.workspace-title .eyebrow,.eyebrow{color:var(--accent);font-weight:850;letter-spacing:.13em;font-size:10px}
+.workspace-stat-row{gap:13px}
+.workspace-stat,.workspace-kpi,.workspace-list,.workspace-empty,.workspace-plan,.workspace-card,.panel,.price-card,.hero-card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.workspace-stat{border-radius:17px;padding:17px}
+.workspace-stat strong{color:#171b24;letter-spacing:-1px}
+.workspace-grid{gap:17px}
+.workspace-card{border-radius:20px;padding:19px;box-shadow:0 3px 14px rgba(20,25,40,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.workspace-card:hover{transform:translateY(-3px);border-color:#d4d0ff;box-shadow:var(--shadow-md)}
+.workspace-card h3{font-size:16px;letter-spacing:-.4px;color:#202532}
+.workspace-card p{color:#737c8c;font-size:12px;line-height:1.65}
+.workspace-card .workspace-actions button{background:#f5f6f9;border:1px solid #e7e9ef;border-radius:10px;color:#3b4352;padding:9px 12px}
+.workspace-card .workspace-actions button:hover{background:var(--accent-soft);border-color:#d9d4ff;color:var(--accent)}
+.workspace-card .workspace-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.workspace-card .workspace-actions button.primary:hover{background:#5144d1}
+.workspace-card[data-visual]::before{border-radius:15px 15px 12px 12px;filter:saturate(.88)}
+.workspace-icon,.ico{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:22px;box-shadow:inset 0 0 0 1px rgba(101,88,232,.07)}
+.workspace-list,.workspace-plan{border-radius:16px}
+.workspace-empty{border-radius:18px;padding:30px}
+.workspace-muted,.muted{color:#7b8493}
+.food-nav{background:#fff;border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:var(--shadow-sm)}
+.food-nav button{border:1px solid transparent;border-radius:10px;color:#626b7a;font-weight:750}
+.food-nav button.active,.food-nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);border-color:#e2deff}
+.food-form-card,.food-side,.food-meal,.food-budget{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
+input,select,textarea{color:var(--text)}
+.field input,.field select,.field textarea,.food-form input,.food-form select,.food-form textarea{background:#fff;border:1px solid #dfe3ea;border-radius:11px;min-height:43px;padding:10px 12px}
+.field input:focus,.field select:focus,.field textarea:focus,.food-form input:focus,.food-form select:focus,.food-form textarea:focus{border-color:#aaa2ff;box-shadow:0 0 0 4px rgba(101,88,232,.09);outline:0}
+label,.field label{color:#424a59;font-weight:750}
+.modal-back{background:rgba(18,22,32,.52);backdrop-filter:blur(5px)}
+.modal{background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:var(--shadow-lg)}
+.modal-head{border-bottom:1px solid var(--line)}
+.close{background:#f0f1f5;border:1px solid var(--line);border-radius:10px;color:#50596a}
+.close:hover{background:#e8e5ff;color:var(--accent)}
+.output{background:#f8f8fb;border:1px solid var(--line);border-radius:15px}
+.hero{padding-top:68px;padding-bottom:48px;gap:40px}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-3.5px;color:#171b24}
+.hero h1 span{color:var(--accent)}
+.hero p{color:#687181;max-width:590px;font-size:15px;line-height:1.8}
+.hero-card{border-radius:22px;padding:26px;box-shadow:var(--shadow-md)}
+.ask{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-md);padding:13px}
+.ask input{background:transparent;color:var(--text)}
+.section{margin:46px 0}
+.section h2{color:#1d2330;letter-spacing:-1px;font-size:26px}
+.module{background:#fff;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,box-shadow .2s}
+.module:hover{transform:translateY(-4px);border-color:#d4d0ff;box-shadow:var(--shadow-md)}
+.module h3{color:#202633;letter-spacing:-.4px}
+.module p{color:#737c8c;line-height:1.65}
+.module button{border:1px solid #dedaff;background:var(--accent-soft);color:var(--accent);border-radius:11px;padding:10px 13px;font-weight:800}
+.module button:hover{background:var(--accent);color:white}
+.pricing .price-card{border-radius:20px}
+.price-card.featured{border-color:#aaa2ff;box-shadow:0 12px 32px rgba(101,88,232,.1)}
+.footer{color:#7b8493}
+.workspace-mobile-nav{background:rgba(255,255,255,.94);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(20,25,40,.07);backdrop-filter:blur(18px)}
+.workspace-mobile-nav button{color:#778091;font-weight:750}
+.workspace-mobile-nav button.active{color:var(--accent)}
+.workspace-mobile-nav button b{font-size:19px}
+.toast{border:1px solid var(--line);box-shadow:var(--shadow-lg);border-radius:14px}
+@media(max-width:980px){
+ .shell{padding-left:20px;padding-right:20px}
+ .workspace{padding-left:20px;padding-right:20px}
+ .workspace-top{top:76px;display:block}
+ .workspace-tabs{overflow-x:auto;scrollbar-width:none}
+ .workspace-tabs::-webkit-scrollbar{display:none}
+ .workspace-search{width:100%;margin-top:10px}
+ .nav{gap:12px}
+}
+@media(max-width:700px){
+ header{height:66px}
+ .head{gap:10px}
+ .logo{font-size:23px}
+ .nav{gap:8px}
+ .nav>a{display:none}
+ .plan-pill{padding:7px 9px;font-size:10px}
+ .install-btn{padding:9px 10px}
+ .install-btn span{display:none}
+ .workspace{padding:14px 14px 100px}
+ .workspace-top{top:66px;margin:0 0 20px;padding:9px 0}
+ .workspace-tabs{border-radius:13px;padding:4px}
+ .workspace-tab{padding:9px 12px;font-size:11px}
+ .workspace-title{align-items:flex-start;flex-direction:column}
+ .workspace-title h1{font-size:31px;letter-spacing:-1.4px}
+ .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .workspace-card{padding:14px;border-radius:16px}
+ .workspace-card[data-visual]::before{margin:-14px -14px 10px;height:120px}
+ .workspace-card .workspace-actions button{font-size:10px}
+ .hero{padding-top:42px;padding-bottom:30px;gap:20px}
+ .hero h1{font-size:43px;letter-spacing:-2.2px}
+ .hero p{font-size:13px}
+ .ask{flex-wrap:wrap}
+ .ask input{min-width:0}
+ .section{margin:34px 0}
+ .section h2{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .module{padding:15px;border-radius:16px}
+ .module .ico{width:40px;height:40px;font-size:19px}
+ .module h3{font-size:14px}
+ .module p{font-size:11px}
+ .workspace-mobile-nav{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:420px){
+ .workspace-grid,.grid{grid-template-columns:1fr}
+ .hero h1{font-size:38px}
+ .workspace-card[data-visual]::before{height:135px}
+ .workspace-tabs{gap:3px}
+ .workspace-tab{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -279,12 +431,12 @@ header{height:76px;background:rgba(255,255,255,.9);border-bottom:1px solid #e8e9
 <section class="ask"><div class="spark">✳</div><input id="assistantPrompt" placeholder="Čo dnes potrebuješ vyriešiť? Napr. jedálniček do 50 €..."><button class="btn" id="askBtn">Opýtať sa AI ↗</button></section>
 <section class="section" id="modules"><div class="section-head"><div><div class="eyebrow">KIVAROA ECOSYSTEM</div><h2>Všetko pre každodenný život</h2></div><span class="sub">6 prepojených modulov</span></div>
 <div class="grid">
-<article class="module"><div class="ico">🥑</div><h3>Food & Nutrition</h3><p>Jedálničky podľa cieľa, budgetu, alergií, obchodu a kuchynského vybavenia.</p><button data-module="food">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico">🏋</div><h3>Fitness</h3><p>Tréningové plány podľa skúseností, času, cieľa a dostupného vybavenia.</p><button data-module="fitness">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico">🛍</div><h3>Smart Shopping</h3><p>Nájdi produkt, porovnaj obchody, ceny, dopravu a dostupné alternatívy.</p><button data-module="shopping">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico">◈</div><h3>Smart Finance</h3><p>Maj prehľad o rozpočte, výdavkoch a možnostiach, kde ušetriť.</p><button data-module="finance">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico">◎</div><h3>Smart Goals</h3><p>Plánuj sporenie na produkty, dovolenky a vlastné životné ciele.</p><button data-module="goals">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico">▦</div><h3>Daily Planner</h3><p>Organizuj si úlohy, čas, nákupy a každodenné povinnosti.</p><button data-module="planner">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2.7 0-4.1 3.2-5.3 5.3C4.8 11.6 4.3 15 6 18a6.7 6.7 0 0 0 12 0c1.7-3 1.2-6.4-.7-9.7C16.1 6.2 14.7 3 12 3Z"/><circle cx="12" cy="15" r="2.2"/></svg></div><h3>Food & Nutrition</h3><p>Jedálničky podľa cieľa, budgetu, alergií, obchodu a kuchynského vybavenia.</p><button data-module="food">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-8v10m10-10v10m3-8v6M7 12h10M4 10h3m10 0h3M4 14h3m10 0h3"/></svg></div><h3>Fitness</h3><p>Tréningové plány podľa skúseností, času, cieľa a dostupného vybavenia.</p><button data-module="fitness">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h3>Smart Shopping</h3><p>Nájdi produkt, porovnaj obchody, ceny, dopravu a dostupné alternatívy.</p><button data-module="shopping">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7 15l3-3 2 2 4-5M7 9h2"/></svg></div><h3>Smart Finance</h3><p>Maj prehľad o rozpočte, výdavkoch a možnostiach, kde ušetriť.</p><button data-module="finance">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5-5"/></svg></div><h3>Smart Goals</h3><p>Plánuj sporenie na produkty, dovolenky a vlastné životné ciele.</p><button data-module="goals">Otvoriť modul ↗</button></article>
+<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4m8-4v4M4 10h16M8 14h3m2 0h3m-8 3h3"/></svg></div><h3>Daily Planner</h3><p>Organizuj si úlohy, čas, nákupy a každodenné povinnosti.</p><button data-module="planner">Otvoriť modul ↗</button></article>
 </div></section>
 <section class="section" id="dashboard"><div class="section-head"><div><div class="eyebrow">YOUR SPACE</div><h2>Osobný prehľad</h2></div><span class="sub">Lokálny demo profil</span></div>
 <div class="dashboard"><div class="panel"><div class="goal-row"><h3>Aktívny cieľ sporenia</h3><span class="label">SMART GOALS</span></div><div class="metric" id="goalName">Nové slúchadlá</div><p class="sub" id="goalMeta">250 € cieľ · 85 € nasporené</p><div class="progress"><span id="goalProgress"></span></div><div class="goal-row"><small class="muted" id="goalPercent">34 % splnené</small><button class="btn secondary small" data-module="goals">Upraviť cieľ</button></div></div>
