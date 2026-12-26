@@ -706,6 +706,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   let html='<div class="output"><p>'+esc(content.summary||'Uložený plán')+'</p>';
   if(Array.isArray(content.days)){for(const day of content.days){html+='<h3>'+esc(day.day)+'</h3>';for(const meal of (day.meals||[])){html+='<p><strong>'+esc(meal.name)+'</strong> · '+esc(meal.type||'')+'<br>'+esc((meal.ingredients||[]).join(', '))+'</p>'}for(const exercise of (day.exercises||[])){html+='<p><strong>'+esc(exercise.name)+'</strong> · '+esc(exercise.sets_reps)+'</p>'}}}
   else html+='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(content,null,2))+'</pre>';
+  if(Array.isArray(content.notes)&&content.notes.length){html+='<h3>Poznámky</h3><ul>'+content.notes.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul>'}
   html+='</div><div class="workspace-actions"><button id="archivePlanBtn">'+(p.status==='archived'?'Obnoviť plán':'Archivovať plán')+'</button><button id="favoritePlanBtn">'+(favorites.has(p.id)?'Odobrať z obľúbených':'Pridať medzi obľúbené')+'</button></div>';
   $('#modalBody').innerHTML=html;$('#modal').style.display='flex';
   $('#favoritePlanBtn').onclick=()=>toggleFavorite(id);
