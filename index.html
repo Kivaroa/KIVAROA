@@ -64,10 +64,78 @@ header{background:#f6f3eddf;border-bottom:1px solid #e6dfd4}
 .toast{background:#25283a;color:#fff}
 @media(max-width:850px){.hero{grid-template-columns:1fr .85fr;gap:20px}.hero-card{min-height:250px}}
 @media(max-width:560px){.hero{grid-template-columns:1fr;padding-top:34px;gap:18px}.hero h1{font-size:44px}.hero-card{display:flex;min-height:190px}.grid,.dashboard,.pricing{grid-template-columns:1fr 1fr;gap:10px}.module{padding:10px;min-height:225px}.module::before{height:85px}.section{margin:32px 0}.section h2{font-size:21px}.ask{padding:11px}.price-card{padding:12px}}
+
+/* KIVAROA workspace navigation and multi-page shell */
+.workspace{display:none;max-width:1180px;margin:0 auto;padding:24px 24px 100px}
+body.workspace-ready .workspace{display:block}
+body.workspace-ready main.shell,body.workspace-ready footer.shell,body.workspace-ready nav.bottom{display:none!important}
+.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 24px}
+.workspace-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.workspace-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:800}
+.workspace-tab.active{background:#25283a;color:#fff;border-color:#25283a}
+.workspace-search{width:min(360px,100%);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--text);outline:none}
+.workspace-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:20px 0}
+.workspace-title h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:4px 0}
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.workspace-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;min-width:0;box-shadow:0 8px 25px #40362b08}
+.workspace-card h3{margin:8px 0 5px;font-size:16px}
+.workspace-card p{color:var(--muted);font-size:12px;line-height:1.55}
+.workspace-card .workspace-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.workspace-card .workspace-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800}
+.workspace-card .workspace-actions button.primary{background:var(--lime);color:#fff;border-color:var(--lime)}
+.workspace-kpi{font-size:30px;font-weight:900;letter-spacing:-1px}
+.workspace-muted{color:var(--muted);font-size:12px}
+.workspace-empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.workspace-list{display:grid;gap:10px}
+.workspace-plan{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.workspace-plan-main{flex:1;min-width:0}
+.workspace-plan-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-plan-main small{color:var(--muted)}
+.workspace-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--panel2);font-size:20px;flex:none}
+.workspace-plan-actions{display:flex;gap:6px;flex-wrap:wrap}
+.workspace-plan-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:11px}
+.workspace-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.workspace-stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.workspace-stat span{display:block;color:var(--muted);font-size:11px}
+.workspace-stat strong{font-size:25px;letter-spacing:-1px}
+.workspace-mobile-nav{display:none}
+@media(max-width:700px){
+ .workspace{padding:16px 14px 110px}
+ .workspace-top{display:block}
+ .workspace-search{width:100%;margin-top:12px}
+ .workspace-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .workspace-card{padding:13px}
+ .workspace-stat-row{gap:7px}
+ .workspace-stat{padding:11px}
+ .workspace-stat strong{font-size:20px}
+ .workspace-mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:35;justify-content:space-around;gap:2px;background:var(--panel);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+ .workspace-mobile-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .workspace-mobile-nav b{font-size:18px;color:var(--lime)}
+ .workspace-plan{align-items:flex-start}
+ .workspace-plan-actions{flex-direction:column}
+}
 </style>
 </head>
 <body>
 <header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#modules">Explore</a><a href="#dashboard">My life</a><a href="#pricing">Pricing</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
+
+<div class="workspace" id="workspace">
+ <div class="workspace-top">
+  <div class="workspace-tabs" id="workspaceTabs">
+   <button class="workspace-tab active" data-page="home">Prehľad</button>
+   <button class="workspace-tab" data-page="explore">Explore</button>
+   <button class="workspace-tab" data-page="plans">Moje plány</button>
+   <button class="workspace-tab" data-page="favorites">Obľúbené</button>
+   <button class="workspace-tab" data-page="history">História</button>
+   <button class="workspace-tab" data-page="credits">Kredity</button>
+  </div>
+  <input class="workspace-search" id="workspaceSearch" type="search" placeholder="Hľadať moduly a uložené plány…">
+ </div>
+ <div id="workspaceContent" aria-live="polite"></div>
+</div>
+<nav class="workspace-mobile-nav" id="workspaceMobileNav">
+ <button data-page="home"><b>⌂</b>Domov</button><button data-page="explore"><b>✳</b>Explore</button><button data-page="plans"><b>▤</b>Plány</button><button data-page="favorites"><b>♡</b>Obľúbené</button><button data-page="credits"><b>◈</b>Kredity</button>
+</nav>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">YOUR EVERYDAY LIFE, SIMPLIFIED</div><h1>Make everyday<br><span>work for you.</span></h1><p>Jedno miesto na plánovanie, nakupovanie, zdravší život a osobné ciele. KIVAROA ti pomáha robiť každodenné rozhodnutia jednoduchšie.</p></div><div class="hero-card"><div class="eyebrow">ONE PERSONAL SPACE</div><strong>Menej hľadania. Viac vybaveného.</strong><p>Prepoj svoje plány, rozpočet a ciele. Začni jednou úlohou a postupne si vytvor vlastný systém.</p></div></section>
 <section class="ask"><div class="spark">✳</div><input id="assistantPrompt" placeholder="Čo dnes potrebuješ vyriešiť? Napr. jedálniček do 50 €..."><button class="btn" id="askBtn">Opýtať sa AI ↗</button></section>
@@ -131,6 +199,7 @@ async function generateFoodPlan(data){
  markup+='<h3>Nákupný zoznam</h3><ul>'+plan.shopping_list.map(x=>'<li>'+safe(x.item)+' — '+safe(x.quantity)+'</li>').join('')+'</ul><p>'+safe(plan.budget_notes)+'</p><p><strong>Upozornenia:</strong> '+plan.safety_notes.map(safe).join(' ')+'</p></div>';
  out.innerHTML=markup;
  await refreshCredits();
+ if(window.workspaceRefreshPlans) await window.workspaceRefreshPlans();
 }
 function showAuth(){
  $('#modalEyebrow').textContent='KIVAROA ACCOUNT';$('#modalTitle').textContent=currentUser?'Tvoj účet':'Prihlásenie / registrácia';
@@ -196,5 +265,95 @@ if(paymentState){const cleanUrl=window.location.pathname+window.location.hash;wi
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').style.display='none';if(e.key==='Enter'&&e.target.id==='assistantPrompt')$('#askBtn').click()});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline režim sa nepodarilo aktivovať.')))}
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById('workspaceContent');
+ const modulesMeta=[
+  ['food','🥗','Food & Nutrition','Jedálničky, recepty, výživové ciele a nákupné zoznamy.'],
+  ['fitness','🏋️','Fitness','Tréningové plány, rozvrhy a progres.'],
+  ['shopping','🛍️','Smart Shopping','Vyhľadávanie produktov, porovnávanie cien a alternatív.'],
+  ['finance','💳','Smart Finance','Rozpočet, výdavky a plánovanie úspor.'],
+  ['goals','🎯','Smart Goals','Ciele, sporenie a sledovanie pokroku.'],
+  ['planner','🗓️','Daily Planner','Úlohy, priority a denný rozvrh.']
+ ];
+ let activePage='home',savedPlans=[],searchTerm='';
+ let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('kivaroa-favorites')||'[]'))}catch(e){}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>{try{return new Date(v).toLocaleDateString('sk-SK',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+ const moduleName=k=>(modulesMeta.find(x=>x[0]===k)||[])[2]||k;
+ function setPage(page){activePage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+ function planMatches(p){return (p.title+' '+p.module).toLowerCase().includes(searchTerm)}
+ function planCard(p){const fav=favorites.has(p.id);return '<article class="workspace-plan"><div class="workspace-icon">'+(p.module==='food'?'🥗':'🏋️')+'</div><div class="workspace-plan-main"><strong>'+esc(p.title)+'</strong><small>'+esc(moduleName(p.module))+' · '+date(p.created_at)+(p.status==='archived'?' · Archivované':'')+'</small></div><div class="workspace-plan-actions"><button data-open-plan="'+esc(p.id)+'">Otvoriť</button><button data-fav-plan="'+esc(p.id)+'">'+(fav?'♥':'♡')+'</button></div></article>'}
+ function renderHome(){
+  const active=savedPlans.filter(p=>p.status==='active').length;
+  return '<div class="workspace-title"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Vitaj späť v KIVAROA.</h1><div class="workspace-muted">Tvoje každodenné plány, ciele a nástroje na jednom mieste.</div></div><button class="btn" data-page="explore">+ Nový plán</button></div>'+
+  '<div class="workspace-stat-row"><div class="workspace-stat"><span>Uložené plány</span><strong>'+savedPlans.length+'</strong></div><div class="workspace-stat"><span>Aktívne plány</span><strong>'+active+'</strong></div><div class="workspace-stat"><span>Kreditový zostatok</span><strong id="workspaceCreditValue">'+(currentUser?currentCredits:'—')+' KC</strong></div></div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">QUICK ACCESS</div><h1 style="font-size:24px">Čo chceš dnes vyriešiť?</h1></div><span class="workspace-muted">Vyber si modul</span></div>'+
+  '<div class="workspace-grid">'+modulesMeta.map(m=>'<article class="workspace-card"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť modul →</button></div></article>').join('')+'</div>'+
+  '<div class="workspace-title"><div><div class="eyebrow">RECENT ACTIVITY</div><h1 style="font-size:24px">Nedávne plány</h1></div><button class="btn secondary small" data-page="plans">Zobraziť všetky</button></div>'+
+  '<div class="workspace-list">'+(savedPlans.slice(0,3).map(planCard).join('')||'<div class="workspace-empty">Zatiaľ nemáš uložené žiadne plány. Vytvor si prvý v niektorom z modulov.</div>')+'</div>';
+ }
+ function renderExplore(){
+  const found=modulesMeta.filter(m=>(m[2]+' '+m[3]).toLowerCase().includes(searchTerm));
+  return '<div class="workspace-title"><div><div class="eyebrow">DISCOVER</div><h1>Explore</h1><div class="workspace-muted">Vyber službu a vytvor si vlastný plán.</div></div></div><div class="workspace-grid">'+(found.map(m=>'<article class="workspace-card"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť →</button></div></article>').join('')||'<div class="workspace-empty">Nenašli sa žiadne moduly.</div>')+'</div>';
+ }
+ function renderPlans(mode){
+  let list=savedPlans.filter(p=>planMatches(p));
+  if(mode==='favorites')list=list.filter(p=>favorites.has(p.id));
+  if(mode==='plans')list=list.filter(p=>p.status==='active');
+  return '<div class="workspace-title"><div><div class="eyebrow">'+(mode==='favorites'?'SAVED FOR LATER':mode==='history'?'YOUR ACTIVITY':'YOUR LIBRARY')+'</div><h1>'+(mode==='favorites'?'Obľúbené':mode==='history'?'História':'Moje plány')+'</h1><div class="workspace-muted">'+list.length+' položiek · Vyhľadávaj podľa názvu alebo modulu.</div></div></div><div class="workspace-list">'+(list.map(planCard).join('')||'<div class="workspace-empty">'+(currentUser?'Zatiaľ tu nič nie je. Po vytvorení plánu sa zobrazí v tvojej knižnici.':'Prihlás sa, aby si videl svoje uložené plány.')+'</div>')+'</div>';
+ }
+ function renderCredits(){
+  return '<div class="workspace-title"><div><div class="eyebrow">KIVAROA CREDITS</div><h1>Kreditová peňaženka</h1><div class="workspace-muted">Platíš iba za konkrétne AI výstupy. Bez predplatného.</div></div></div><div class="workspace-stat-row"><div class="workspace-stat"><span>Aktuálny zostatok</span><strong>'+currentCredits+' KC</strong></div><div class="workspace-stat"><span>Uvítací bonus</span><strong>20 KC</strong></div><div class="workspace-stat"><span>Predplatné</span><strong>Žiadne</strong></div></div><div class="workspace-grid">'+[['starter','Starter','80 KC','5,99 €'],['standard','Standard','220 KC','12,99 €'],['premium','Premium','500 KC','24,99 €'],['ultimate','Ultimate','1 100 KC','49,99 €']].map(p=>'<article class="workspace-card"><div class="eyebrow">'+p[1]+'</div><h3>'+p[2]+'</h3><div class="workspace-kpi">'+p[3]+'</div><p>Jednorazové dobitie kreditov.</p><div class="workspace-actions"><button class="primary" data-buy-pack="'+p[0]+'">Kúpiť kredity</button></div></article>').join('')+'</div>';
+ }
+ function render(){
+  document.body.classList.add('workspace-ready');
+  document.querySelectorAll('#workspaceTabs [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===activePage));
+  if(activePage==='home')root.innerHTML=renderHome();
+  else if(activePage==='explore')root.innerHTML=renderExplore();
+  else if(activePage==='plans'||activePage==='favorites'||activePage==='history')root.innerHTML=renderPlans(activePage);
+  else if(activePage==='credits')root.innerHTML=renderCredits();
+  bindDynamic();
+ }
+ async function loadPlans(){
+  if(!sb||!currentUser){savedPlans=[];render();return}
+  const {data,error}=await sb.from('plans').select('id,module,title,input,content,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+  if(error){toast('Plány sa nepodarilo načítať. Skontroluj pripojenie.');savedPlans=[]}
+  else savedPlans=data||[];
+  render();
+ }
+ function openPlan(id){
+  const p=savedPlans.find(x=>x.id===id);if(!p)return;
+  const content=p.content||{};
+  $('#modalEyebrow').textContent='KIVAROA / '+String(p.module).toUpperCase();
+  $('#modalTitle').textContent=p.title;
+  let html='<div class="output"><p>'+esc(content.summary||'Uložený plán')+'</p>';
+  if(Array.isArray(content.days)){for(const day of content.days){html+='<h3>'+esc(day.day)+'</h3>';for(const meal of (day.meals||[])){html+='<p><strong>'+esc(meal.name)+'</strong> · '+esc(meal.type||'')+'<br>'+esc((meal.ingredients||[]).join(', '))+'</p>'}}}
+  else html+='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(content,null,2))+'</pre>';
+  html+='</div><div class="workspace-actions"><button id="archivePlanBtn">'+(p.status==='archived'?'Obnoviť plán':'Archivovať plán')+'</button><button id="favoritePlanBtn">'+(favorites.has(p.id)?'Odobrať z obľúbených':'Pridať medzi obľúbené')+'</button></div>';
+  $('#modalBody').innerHTML=html;$('#modal').style.display='flex';
+  $('#favoritePlanBtn').onclick=()=>toggleFavorite(id);
+  $('#archivePlanBtn').onclick=async()=>{if(!sb||!currentUser)return;const next=p.status==='archived'?'active':'archived';const {error}=await sb.from('plans').update({status:next}).eq('id',id).eq('user_id',currentUser.id);if(error){toast('Zmenu sa nepodarilo uložiť');return}$('#modal').style.display='none';await loadPlans();toast(next==='archived'?'Plán archivovaný':'Plán obnovený')};
+ }
+ function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('kivaroa-favorites',JSON.stringify([...favorites]))}catch(e){}render()}
+ function bindDynamic(){
+  root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+  root.querySelectorAll('[data-open-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.openModule)));
+  root.querySelectorAll('[data-open-plan]').forEach(b=>b.addEventListener('click',()=>openPlan(b.dataset.openPlan)));
+  root.querySelectorAll('[data-fav-plan]').forEach(b=>b.addEventListener('click',()=>toggleFavorite(b.dataset.favPlan)));
+  root.querySelectorAll('[data-buy-pack]').forEach(b=>b.addEventListener('click',()=>startCreditCheckout(b.dataset.buyPack,b)));
+ }
+ document.querySelectorAll('#workspaceTabs [data-page],#workspaceMobileNav [data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+ document.getElementById('workspaceSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();if(activePage==='home'||activePage==='explore')setPage('explore');else render()});
+ window.workspaceRefreshPlans=loadPlans;
+ window.workspaceSetPage=setPage;
+ const oldSync=window.syncAuth;
+ document.getElementById('authButton').addEventListener('click',()=>{setTimeout(loadPlans,600)});
+ const originalRefresh=window.refreshCredits;
+ loadPlans();
+ setInterval(()=>{if(currentUser&&activePage==='home')document.getElementById('workspaceCreditValue')?.replaceChildren(document.createTextNode(currentCredits+' KC'))},1500);
+})();
 </script>
 </body></html>
