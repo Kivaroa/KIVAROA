@@ -6,12 +6,12 @@ KIVAROA is one personal daily-life assistant, not a collection of unrelated mini
 
 ## MVP sequence
 
-1. **Food & Nutrition** – weekly meal plan with budget, servings, allergies, dietary preferences and available equipment.
-2. **Fitness** – weekly training plan with goal, experience, schedule, equipment and limitations.
-3. **Smart Goals** – savings target and progress, linked to the user's budget.
-4. **Daily Planner** – tasks and a simple daily schedule.
-5. **Smart Finance** – manual budget first; do not imply bank connectivity.
-6. **Smart Shopping** – add only after a licensed product data source is selected.
+1. **Food & Nutrition** – production-shaped weekly meal plan workflow with budget, servings, allergies, preferences, equipment, credit metering and saved output; requires live authenticated QA.
+2. **Fitness** – saved deterministic training templates; AI personalization is not connected.
+3. **Smart Goals** – authenticated savings goals and progress tracking.
+4. **Daily Planner** – authenticated tasks, due dates, priorities and completion state.
+5. **Smart Finance** – local manual monthly budget calculator; no bank connectivity or cloud sync.
+6. **Smart Shopping** – local manual offer comparison including delivery; no licensed live product feed.
 
 ## Monetization: credit-only
 
@@ -89,8 +89,9 @@ The server authenticates the user, validates and bounds the input, checks and at
 - POST `/functions/v1/generate-food-plan` – authenticate, charge 20 KC, generate and save a 7-day meal plan.
 - GET `/rest/v1/plans` – retrieve the authenticated user's saved plans under RLS.
 - POST/PATCH `/rest/v1/goals` – manage goals under RLS.
-- Future: POST `/functions/v1/create-credit-checkout` – create one-time checkout for a fixed server-side credit pack.
-- Future: POST `/functions/v1/stripe-webhook` – verify Stripe signatures and credit the wallet exactly once.
+- POST `/functions/v1/create-credit-checkout` – deployed; creates one-time checkout for a fixed server-side credit pack.
+- POST `/functions/v1/stripe-credit-webhook` – deployed; verifies Stripe signatures and applies purchases/refunds idempotently.
+- Payment secrets, webhook endpoint registration, expected live/test mode and a full Stripe round-trip still require verification.
 
 ## Security and privacy
 
@@ -106,8 +107,9 @@ The server authenticates the user, validates and bounds the input, checks and at
 
 ## Release gates
 
-1. Finish and test Food & Nutrition end to end, including credit deduction and refunds.
-2. Add one-time credit checkout and webhook, then test duplicate webhook delivery.
-3. Implement and test Fitness generation and saved history.
-4. Add other modules based on user demand and retention.
-5. Complete privacy, deletion/export, monitoring and abuse protections before public launch.
+1. Run authenticated Food & Nutrition end-to-end tests, including credit deduction, persistence and refund paths.
+2. Verify Stripe test-mode checkout, duplicate webhook delivery, refunds and dispute handling before enabling live payments.
+3. Add a validated AI Fitness workflow with server-side credit metering if demand justifies its model cost.
+4. Select a licensed live product data provider before advertising live Smart Shopping prices.
+5. Add cloud persistence for Finance if cross-device sync is required.
+6. Complete privacy, deletion/export, monitoring, rate limits and abuse protections before public launch.
