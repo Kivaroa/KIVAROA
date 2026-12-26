@@ -167,29 +167,36 @@ Deno.serve(async (req: Request) => {
     equipment,
   };
 
-  const aiResponse = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${openAiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model,
-      input: [
-        {
-          role: "system",
-          content: "Create a practical 7-day meal plan. Respect every stated allergy as a strict exclusion, but explicitly warn that ingredient labels and cross-contamination must be checked. Do not provide medical advice or claim the plan treats a condition. Use common ingredients and realistic portions. Cost values are rough estimates, not live store prices; say so. If the budget is too low, explain the limitation rather than hiding it. Output only the required structured data.",
+  let aiResponse: Response;
+  try {
+    aiResponse = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${openAiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        input: [
+          {
+            role: "system",
+            content: "Create a practical 7-day meal plan. Respect every stated allergy as a strict exclusion, but explicitly warn that ingredient labels and cross-contamination must be checked. Do not provide medical advice or claim the plan treats a condition. Use common ingredients and realistic portions. Cost values are rough estimates, not live store prices; say so. If the budget is too low, explain the limitation rather than hiding it. Output only the required structured data.",
+          },
+          { role: "user", content: JSON.stringify(prompt) },
+        ],
+        text: {
+          format: {
+            type: "json_schema",
+            name: "kivaroa_food_plan",
+            strict: true,
+            schema: mealPlanSchema,
+          },
         },
-        { role: "user", content: JSON.stringify(prompt) },
-      ],
-      text: {
-        format: {
-          type: "json_schema",
-          name: "kivaroa_food_plan",
-          strict: true,
-          schema: mealPlanSchema,
-        },
-      },
-      max_output_tokens: 7000,
-    }),
-  });
+        max_output_tokens: 7000,
+      }),
+    });
+  } catch (error) {
+    console.error("AI provider request failed", error);
+    await refund();
+    return json({ error: "generation_unavailable" }, 502, headers);
+  }
 
   if (!aiResponse.ok) {
     const errorText = await aiResponse.text();
@@ -198,7 +205,14 @@ Deno.serve(async (req: Request) => {
     return json({ error: "generation_failed" }, 502, headers);
   }
 
-  const ai = await aiResponse.json();
+  let ai: Record<string, unknown>;
+  try {
+    ai = await aiResponse.json();
+  } catch (error) {
+    console.error("AI provider returned invalid JSON", error);
+    await refund();
+    return json({ error: "invalid_provider_response" }, 502, headers);
+  }
   if (ai.status !== "completed") { await refund(); return json({ error: "generation_incomplete" }, 502, headers); }
 
   let outputText = "";
