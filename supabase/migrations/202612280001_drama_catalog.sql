@@ -72,7 +72,7 @@ create table if not exists public.drama_unlocks (
   credits_spent integer not null check (credits_spent >= 0),
   created_at timestamptz not null default now(),
   check (
-    (unlock_type = 'episode' and episode_number between 2 and 5)
+    (unlock_type = 'episode' and episode_number is not null and episode_number between 2 and 5)
     or (unlock_type = 'full_drama' and episode_number is null)
   )
 );
