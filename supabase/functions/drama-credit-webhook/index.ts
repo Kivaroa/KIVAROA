@@ -15,7 +15,7 @@ async function verify(raw: string, header: string, secret: string): Promise<bool
   const parts = header.split(",").map(x => x.trim());
   const timestamp = parts.find(x => x.startsWith("t="))?.slice(2);
   const signatures = parts.filter(x => x.startsWith("v1=")).map(x => x.slice(3));
-  if (!timestamp || !/^\\d+$/.test(timestamp) || !signatures.length ||
+  if (!timestamp || !/^\d+$/.test(timestamp) || !signatures.length ||
       Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300) return false;
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
