@@ -1,91 +1,72 @@
-# KIVAROA
+# KIVAROA Drama
 
-**Your everyday life, simplified.**
+**Originálne krátke drámy. Päť epizód. Jeden príbeh.**
 
-KIVAROA is an everyday-life AI assistant bringing food and nutrition, fitness, smart shopping, personal finance, savings goals and daily planning into one place.
+KIVAROA sa mení z osobného AI asistenta na mobilný streamingový portál pre krátke AI drámy.
 
-## Product modules
+## Produktový formát
 
-- **Food & Nutrition** — meal planning based on budget, dietary preferences, allergies and kitchen equipment.
-- **Fitness** — workout planning based on goals, experience, schedule and available equipment.
-- **Smart Shopping** — product discovery and comparison of prices, merchants and delivery options.
-- **Smart Finance** — personal budget overview and spending plans.
-- **Smart Goals** — savings targets and progress tracking.
-- **Daily Planner** — tasks and day planning.
+- Jedna dráma má 5 epizód a približne 25–30 minút.
+- Prvá epizóda každej drámy je bezplatná.
+- Jedna platená epizóda: 59 KC.
+- Odomknutie celej drámy (epizódy 2–5): 199 KC.
+- Zakúpený obsah sa po implementácii backendu trvalo priradí k používateľskému účtu.
 
-## Monetization: credits only
+## Členstvá – aktuálny produktový návrh
 
-KIVAROA does not use subscriptions, monthly memberships or automatic renewals. Users buy one-time credit packs and spend credits when they generate or update AI outputs.
+| Plán | Cena | Reklamy |
+|---|---:|---|
+| Free | €0 | Reklamy medzi každou epizódou, náhodné reklamy pri browsovaní a bannery |
+| Plus | €4.99 / mesiac | Reklama pred a po celej dráme; bez reklám medzi epizódami, random reklám a bannerov |
+| Premium | €8.99 / mesiac | Bez reklám; prednostné premiéry; 10 % zľava na kreditové balíčky |
+| VIP | €12.99 / mesiac | Bez reklám; VIP obsah a premiéry; 20 % zľava na kreditové balíčky |
 
-| Credit pack | Credits | Price |
-|---|---:|---:|
-| Starter | 80 KC | €5.99 |
-| Standard | 220 KC | €12.99 |
-| Premium | 500 KC | €24.99 |
-| Ultimate | 1,100 KC | €49.99 |
+Členstvo a kredity sú oddelené. Členstvá neobsahujú mesačný kreditový prídel.
 
-New accounts receive 20 welcome credits.
+## Kreditové balíčky – návrh na schválenie
 
-| Action | Planned cost |
-|---|---:|
-| Daily meal plan | 5 KC |
-| Weekly meal plan | 20 KC |
-| Meal edit | 2 KC |
-| Workout plan | 12 KC |
-| Budget analysis | 8 KC |
-| Daily plan | 3 KC |
-| Complex AI task | from 10 KC |
+| Kredity | Cena |
+|---:|---:|
+| 300 KC | €3.49 |
+| 700 KC | €6.99 |
+| 1,500 KC | €13.99 |
+| 3,500 KC | €29.99 |
 
-Only the weekly meal plan is currently connected to paid AI generation and charges 20 KC server-side. The other prices are product rules for future modules.
+Cenník je produktový návrh. Pred zapnutím predaja sa musia aktualizovať Stripe Checkout, webhook, daňové spracovanie a testy.
 
-## Current implementation
+## Aktuálny stav implementácie
 
-- Responsive single-page frontend and PWA shell, published through GitHub Pages.
-- Supabase Auth sign-up, sign-in, session handling and sign-out connected in the frontend.
-- Supabase Postgres schema with Row Level Security on user data tables.
-- Credit wallets, transaction ledger, one-time welcome bonus and idempotent server-side credit transaction RPC.
-- Deployed `generate-food-plan` Edge Function. It requires a valid JWT, validates inputs, charges 20 KC, generates a structured seven-day meal plan, saves it to the signed-in user's account and refunds credits when generation or persistence fails.
-- Credit balance is displayed in the signed-in user's header.
-- Smart Goals and the basic Finance calculator currently use local/demo data.
+- Nový responzívny frontend streamingového portálu v `index.html`.
+- Katalóg ukážkových drám, žánrové filtre a detail drámy.
+- Ukážkové rozhranie prehrávača a epizód.
+- Zobrazenie cenníka členstiev a kreditových balíčkov.
+- Existujúca Supabase konfigurácia a prihlásenie/registrácia sú zachované.
+- Pracovná vetva: `feat/ai-drama-streaming-portal`.
 
-## Not yet production-complete
+## Čo ešte nie je aktívne
 
-- One-time Stripe Checkout and a signature-verified credit webhook are deployed. Their production secrets, Stripe endpoint configuration, live/test mode and a real payment round-trip still require verification before accepting public payments.
-- The general AI assistant remains a clearly labelled UI placeholder; it does not claim to generate answers.
-- Fitness currently creates and saves a structured template plan; it is not AI-generated and does not charge credits.
-- Smart Shopping currently compares offers entered by the user, including delivery costs. It has no live product-price, merchant or stock feed.
-- Smart Finance currently calculates a monthly budget locally on the device; it is not connected to bank accounts or cross-device finance sync.
-- Smart Goals and Daily Planner use authenticated Supabase tables and account-scoped data.
-- The production OpenAI model and required Edge Function secrets still need a live configuration check and a real authenticated end-to-end meal-plan generation test.
-- Account export/deletion, rate limits, monitoring and broader privacy/abuse controls need to be completed before public launch.
+- Ukážkové tituly a plagáty nie sú reálne licencované vydania; video súbory nie sú pripojené.
+- Kreditová peňaženka, nákup kreditov a odomykanie epizód ešte nie sú napojené na nový cenník.
+- Stripe predplatné pre Plus/Premium/VIP ešte nie je implementované.
+- Reklamný server, reklamné sloty a frekvenčné limity ešte nie sú implementované.
+- Admin rozhranie na správu drám, epizód a video assetov ešte nie je implementované.
+- Video hosting a bezpečné signed playback URL ešte nie sú pripojené.
 
+## Ďalšie technické kroky
 
-## Engineering priorities
+1. Pridať a otestovať databázový model pre drámy, epizódy, odomknutia, peňaženku a členstvá.
+2. Implementovať serverové RPC/Edge Functions na nákup a odomykanie; klient nesmie určovať cenu ani meniť zostatok.
+3. Aktualizovať Stripe produkty a webhook pre jednorazové kreditové balíčky a opakované členstvá.
+4. Pripojiť video hosting s krátkodobými signed playback URL.
+5. Implementovať reklamné pravidlá podľa členstva.
+6. Vytvoriť admin panel a nahrať prvé vlastné AI drámy.
+7. Otestovať RLS, duplicitné webhooky, refundácie, predplatné, odomykanie a mobilné prehrávanie pred produkčným spustením.
 
-1. Verify Food & Nutrition end to end with a real test account and production AI configuration.
-2. Verify Stripe Checkout and webhook in test mode, then confirm live-mode configuration before public sales.
-3. Expand Fitness from saved templates to a validated AI workflow with server-side credit metering.
-4. Add a production AI endpoint for the general assistant and define credit costs per paid action.
-5. Integrate a licensed product/price source for Smart Shopping.
-6. Move Finance calculations to account-backed storage if cross-device sync is required; complete account export/deletion, rate limits, monitoring and production QA.
+## Bezpečnostné pravidlá
 
-## Current module behavior
-
-| Module | Current behavior | Data scope |
-|---|---|---|
-| Food & Nutrition | AI-generated seven-day meal plan, saved recipes and shopping list | Supabase account |
-| Fitness | Structured training template saved as a plan | Supabase account |
-| Smart Shopping | Manual offer comparison including delivery | This device |
-| Smart Finance | Monthly budget calculator | This device |
-| Smart Goals | Create goals and update saved progress | Supabase account |
-| Daily Planner | Create tasks, set due dates/priorities and mark complete | Supabase account |
-| General assistant | UI placeholder; no AI response endpoint | Not connected |
-
-## Security principles
-
-- Never fabricate live product prices, stock, merchants or availability.
-- Treat allergies and stated limitations as strict constraints in generated plans.
-- Keep AI and payment secrets server-side; never commit secrets to Git.
-- Enforce credit balances and usage on the server, never only in the browser.
-- Use an append-only transaction ledger, idempotency keys and atomic balance updates.
-- Protect user data with authentication and Row Level Security.
+- Nikdy nevkladať Stripe secret, Supabase service-role key ani AI API kľúče do frontendu alebo Git repozitára.
+- Všetky kreditové operácie musia byť server-side, atomické a idempotentné.
+- Video asset identifikátory a originálne stream URL nesmú byť verejne čitateľné.
+- Používateľ môže čítať iba vlastné odomknutia, transakcie a členstvo.
+- Verejný katalóg smie zobrazovať iba publikované drámy a epizódy.
+- Reklamy nesmú prerušovať samotné prehrávanie epizódy.
