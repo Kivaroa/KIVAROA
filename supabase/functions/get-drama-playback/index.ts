@@ -48,7 +48,7 @@ Deno.serve(async (req: Request) => {
   try {
     const episode = await getOne(`drama_episodes?select=id,drama_id,episode_number,is_free,status&drama_id=eq.${dramaId}&episode_number=eq.${episodeNumber}&status=eq.published`);
     if (!episode?.id) return json({ error: "episode_not_available" }, 404, cors);
-    const drama = await getOne(`dramas?select=id,status& id=eq.${dramaId}&status=eq.published`.replace("& id", "&id"));
+    const drama = await getOne(`dramas?select=id,status&id=eq.${dramaId}&status=eq.published`);
     if (!drama?.id) return json({ error: "drama_not_available" }, 404, cors);
     const asset = await getOne(`drama_media_assets?select=provider,provider_asset_key,playback_status&episode_id=eq.${episode.id}`);
     if (!asset || asset.playback_status !== "ready") return json({ error: "video_not_ready" }, 409, cors);
