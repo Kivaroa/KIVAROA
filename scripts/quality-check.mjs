@@ -3,28 +3,25 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const app = await readFile(new URL("../app-enhancements.js", import.meta.url), "utf8");
 const manifestText = await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8");
 const serviceWorker = await readFile(new URL("../sw.js", import.meta.url), "utf8");
 
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1]).filter((source) => source.trim());
 
-assert.equal(inlineScripts.length, 2, "Expected the two existing inline application scripts");
+assert.equal(inlineScripts.length, 1, "Expected one inline KIVAROA Drama application script");
 inlineScripts.forEach((source, index) => new vm.Script(source, { filename: "index-inline-" + index + ".js" }));
-new vm.Script(app, { filename: "app-enhancements.js" });
 
 const manifest = JSON.parse(manifestText);
+assert.equal(manifest.name, "KIVAROA Drama");
 assert.equal(manifest.short_name, "KIVAROA");
-assert.ok(html.includes('<script src="./app-enhancements.js"></script>'), "Enhancement script must be loaded");
-assert.ok(html.indexOf('id="workspaceContent"') < html.indexOf('src="./app-enhancements.js"'), "Workspace must exist before enhancements load");
-assert.ok(serviceWorker.includes("kivaroa-life-v6"), "PWA cache must be versioned for the release");
-assert.ok(serviceWorker.includes("./app-enhancements.js"), "PWA must precache the functional module bundle");
-for (const required of ["goals", "planner_tasks"]) {
-  assert.ok(app.includes('"' + required + '"'), "Missing expected data module: " + required);
-}
-assert.ok(app.includes("window.openModule = function"), "Functional module entry point must be registered");
-assert.ok(app.includes("renderShopping") && app.includes("renderFinance") && app.includes("renderFitness"));
-assert.ok(app.includes("Asistent je vo vývoji"), "Assistant placeholder must be disclosed honestly");
+assert.ok(html.includes("create-drama-credit-checkout"), "Credit packs must use the drama checkout function");
+assert.ok(html.includes("drama_credit_wallets"), "Wallet balance must use the drama credit wallet");
+assert.ok(html.includes("Zmluva s diablom"), "Drama catalogue must include the first sample title");
+assert.ok(html.includes("Po polnoci"), "Drama catalogue must include the sample catalogue");
+assert.ok(html.includes("59 KC"), "Paid episode price must be displayed");
+assert.ok(html.includes("199 KC"), "Full drama unlock price must be displayed");
+assert.ok(serviceWorker.includes("kivaroa-drama-v7"), "Drama PWA cache must be versioned");
+assert.ok(serviceWorker.includes("./supabase-config.js"), "PWA must precache Supabase configuration");
 
-console.log("KIVAROA static quality checks passed.");
+console.log("KIVAROA Drama static quality checks passed.");
