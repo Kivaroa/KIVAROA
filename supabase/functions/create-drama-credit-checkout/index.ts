@@ -1,9 +1,12 @@
 // KIVAROA Drama credit checkout. All pricing is server-controlled.
 const PACKS = {
-  kc300: { name: "300 KC", credits: 300, amount: 349 },
-  kc700: { name: "700 KC", credits: 700, amount: 699 },
-  kc1500: { name: "1 500 KC", credits: 1500, amount: 1399 },
-  kc3500: { name: "3 500 KC", credits: 3500, amount: 2999 },
+  kc300: { name: "300 KC", credits: 300, amount: 399 },
+  kc550: { name: "550 KC", credits: 550, amount: 659 },
+  kc840: { name: "840 KC", credits: 840, amount: 879 },
+  kc1950: { name: "1 950 KC", credits: 1950, amount: 1979 },
+  kc3750: { name: "3 750 KC", credits: 3750, amount: 3299 },
+  kc8500: { name: "8 500 KC", credits: 8500, amount: 6599 },
+  kc20000: { name: "20 000 KC", credits: 20000, amount: 10999 },
 } as const;
 
 const json = (data: unknown, status = 200, origin = "*") => new Response(JSON.stringify(data), {
