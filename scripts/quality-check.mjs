@@ -6,7 +6,7 @@ const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const manifestText = await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8");
 const serviceWorker = await readFile(new URL("../sw.js", import.meta.url), "utf8");
 
-const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\\S]*?)<\/script>/gi)]
+const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1]).filter((source) => source.trim());
 
 assert.equal(inlineScripts.length, 1, "Expected one inline KIVAROA Drama application script");
