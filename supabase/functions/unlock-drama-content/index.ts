@@ -11,7 +11,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: {
     "Access-Control-Allow-Origin": corsOrigin,
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
-    "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary:": "Origin",
+    "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin",
   }});
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, corsOrigin);
   if (configuredOrigin && requestOrigin !== configuredOrigin) return json({ error: "origin_not_allowed" }, 403, corsOrigin);
