@@ -82,5 +82,6 @@ $("#accountBtn").onclick=()=>showAuth();$("#closeModal").onclick=closeModal;$("#
 document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>toast("Členstvo "+b.dataset.plan.toUpperCase()+" bude aktivované po Stripe integrácii."));
 if(sb){sb.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;syncAccount()});sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;syncAccount()})}
 renderCards();syncAccount();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body></html>
