@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
   const fullDrama = body.full_drama === true;
   const episode = Number(body.episode_number);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(dramaId) ||
-      (!fullDrama && (!Number.isInteger(episode) || episode < 1 || episode > 5)))
+      (!fullDrama && (!Number.isInteger(episode) || episode < 1 || episode > 10)))
     return json({ error: "invalid_unlock_request" }, 400, corsOrigin);
   const rpcName = fullDrama ? "unlock_full_drama" : "unlock_drama_episode";
   const rpcArgs = fullDrama ? { p_user_id: user.id, p_drama_id: dramaId } :
