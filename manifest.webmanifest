@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "KIVAROA – Everyday Life Assistant",
+  "name": "KIVAROA Drama",
   "short_name": "KIVAROA",
-  "description": "Osobný pomocník pre každodenný život, nákupy, jedlo, fitness a ciele.",
+  "description": "Originálne krátke AI drámy. Päť epizód. Jeden príbeh.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f5f6f8",
-  "theme_color": "#6558e8",
+  "background_color": "#100e12",
+  "theme_color": "#100e12",
   "icons": [
     {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
