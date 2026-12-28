@@ -1,5 +1,6 @@
-// Public browser configuration. Publishable keys are intended for client use; protect data with RLS.
+// Public browser configuration for KIVAROA Drama staging.
+// This branch intentionally points to the isolated staging project.
 window.KIVAROA_SUPABASE_CONFIG = {
-  url: "https://ouwvgnxqjyntjrrffjdx.supabase.co",
-  publishableKey: "sb_publishable_AXRkQO_gEHKuxxtjEyfWgg_KR3xjWnT"
+  url: "https://gcjqdksuqnpumegvdovu.supabase.co",
+  publishableKey: "sb_publishable_RpbLJCLY8hOtDodnN_2FlA_yuvW7j8n"
 };
