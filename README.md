@@ -54,13 +54,11 @@ Cenník je produktový návrh. Pred zapnutím predaja sa musia aktualizovať Str
 
 ## Ďalšie technické kroky
 
-1. Pridať a otestovať databázový model pre drámy, epizódy, odomknutia, peňaženku a členstvá.
-2. Implementovať serverové RPC/Edge Functions na nákup a odomykanie; klient nesmie určovať cenu ani meniť zostatok.
-3. Aktualizovať Stripe produkty a webhook pre jednorazové kreditové balíčky a opakované členstvá.
-4. Pripojiť video hosting s krátkodobými signed playback URL.
-5. Implementovať reklamné pravidlá podľa členstva.
-6. Vytvoriť admin panel a nahrať prvé vlastné AI drámy.
-7. Otestovať RLS, duplicitné webhooky, refundácie, predplatné, odomykanie a mobilné prehrávanie pred produkčným spustením.
+1. Aplikovať obe nové migrácie v Supabase staging a otestovať RLS/atomické RPC.
+2. Nasadiť nové Edge Functions v Stripe test mode a overiť webhook.
+3. Pripojiť video hosting s krátkodobými signed playback URL a nahrať licencovaný obsah.
+4. Implementovať recurring Stripe memberships, reklamné pravidlá a admin panel.
+5. Otestovať RLS, duplicitné webhooky, refundácie, predplatné, odomykanie a mobilné prehrávanie pred produkčným spustením.
 
 ## Bezpečnostné pravidlá
 
