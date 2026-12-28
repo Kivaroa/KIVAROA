@@ -1,9 +1,12 @@
 // Signature-verified KIVAROA Drama credit purchase webhook.
 const PACKS = {
-  kc300: { credits: 300, amount: 349 },
-  kc700: { credits: 700, amount: 699 },
-  kc1500: { credits: 1500, amount: 1399 },
-  kc3500: { credits: 3500, amount: 2999 },
+  kc300: { credits: 300, amount: 399 },
+  kc550: { credits: 550, amount: 659 },
+  kc840: { credits: 840, amount: 879 },
+  kc1950: { credits: 1950, amount: 1979 },
+  kc3750: { credits: 3750, amount: 3299 },
+  kc8500: { credits: 8500, amount: 6599 },
+  kc20000: { credits: 20000, amount: 10999 },
 } as const;
 function hexToBytes(hex: string): Uint8Array {
   if (!/^[0-9a-f]+$/i.test(hex) || hex.length % 2 !== 0) throw new Error("invalid_signature");
