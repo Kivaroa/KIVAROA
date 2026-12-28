@@ -1,735 +1,86 @@
 <!doctype html>
 <html lang="sk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10130f"><meta name="description" content="KIVAROA – osobný AI pomocník pre každodenný život.">
-<title>KIVAROA — Your everyday life, simplified.</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e12">
+<meta name="description" content="KIVAROA — krátke AI drámy. Jeden príbeh, päť epizód, veľké zvraty.">
+<title>KIVAROA — Drama streaming</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-:root{--bg:#0d100e;--panel:#151a16;--panel2:#1b221c;--line:#29332b;--text:#f2f5ef;--muted:#9ba79b;--lime:#b7f36b;--lime2:#d4ffa0;--danger:#ff8b82;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 24px}
-header{height:74px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d100eeF;backdrop-filter:blur(16px);z-index:20}.head{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:900;letter-spacing:-1.3px}.logo i{color:var(--lime);font-style:normal}.nav{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:12px;font-weight:700}.nav a:hover{color:var(--lime)}.plan-pill{border:1px solid #536a45;color:var(--lime);padding:7px 11px;border-radius:30px;font-size:11px}.install-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #536a45;background:#1a2419;color:var(--lime);padding:10px 15px;border-radius:11px;font-size:13px;font-weight:900;white-space:nowrap}.install-btn:hover{background:#263522}.install-btn svg{width:15px;height:15px;fill:currentColor}@media(max-width:560px){.install-btn{padding:9px 12px;font-size:12px}.install-btn span{display:inline}}
-.hero{padding:42px 0 25px;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:end}.eyebrow{color:var(--lime);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(35px,5vw,58px);letter-spacing:-2.5px;line-height:1.02;margin:12px 0}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);font-size:15px;max-width:560px;margin:0}.hero-card{border:1px solid var(--line);background:linear-gradient(145deg,#1d281d,#121713);border-radius:var(--radius);padding:20px}.hero-card strong{display:block;font-size:15px;margin:8px 0}.hero-card p{font-size:12px}
-.ask{margin:12px 0 25px;border:1px solid #394837;background:linear-gradient(120deg,#1b261b,#151a16);border-radius:20px;padding:17px;display:flex;gap:12px;align-items:center}.spark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#2c3b25;color:var(--lime);font-size:20px;flex:none}.ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:14px}.ask input::placeholder{color:#879387}.btn{border:0;border-radius:10px;background:var(--lime);color:#10150d;padding:11px 16px;font-weight:850;font-size:12px}.btn:hover{background:var(--lime2)}.btn.secondary{background:#263027;color:var(--text);border:1px solid var(--line)}.btn.small{padding:8px 11px}
-.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.section h2{font-size:22px;letter-spacing:-.6px;margin:3px 0}.sub{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.module{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-height:160px;display:flex;flex-direction:column;gap:9px;transition:.18s}.module:hover{border-color:#617b50;transform:translateY(-2px)}.module .ico{width:38px;height:38px;border-radius:12px;background:#263226;color:var(--lime);display:grid;place-items:center;font-size:19px}.module h3{margin:0;font-size:15px}.module p{margin:0;color:var(--muted);font-size:11px;max-width:290px}.module button{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--lime);font-size:11px;font-weight:800;padding:4px 0}
-.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.panel h3{margin:0 0 4px;font-size:15px}.metric{font-size:27px;font-weight:900;letter-spacing:-1px}.progress{height:7px;background:#303a31;border-radius:10px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;background:var(--lime);border-radius:10px;width:34%}.goal-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}
-.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:17px;display:flex;flex-direction:column;gap:12px}.price-card.featured{border-color:#789d54;background:linear-gradient(160deg,#1c281a,#151a16)}.price-card h3{margin:0;font-size:14px;letter-spacing:.06em}.price{font-size:27px;font-weight:900;letter-spacing:-1px}.price small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}.price-card ul{padding:0 0 0 17px;margin:0;color:#c1cbbf;font-size:11px;display:grid;gap:7px}.price-card .btn{margin-top:auto}.label{font-size:9px;color:var(--lime);letter-spacing:.12em;font-weight:900;text-transform:uppercase}
-.footer{border-top:1px solid var(--line);padding:25px 0 95px;margin-top:45px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
-.bottom{display:none}.modal-back{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal{width:min(560px,100%);background:#171d18;border:1px solid #3b493c;border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{background:#283128;color:#fff;border:0;border-radius:8px;padding:7px 10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:10px;color:var(--muted);font-weight:800;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0f1410;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.output{background:#101510;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap;color:#dce7d7;font-size:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--lime);color:#10150d;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:850;display:none;z-index:80}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.pricing{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-card{display:none}}
-@media(max-width:560px){.shell{padding:0 15px}header{height:62px}.nav a{display:none}.hero{padding:30px 0 15px}.hero h1{font-size:39px}.ask{padding:12px;flex-wrap:wrap}.ask input{width:calc(100% - 55px)}.ask .btn{width:100%}.grid,.dashboard,.pricing{grid-template-columns:1fr 1fr;gap:9px}.module{padding:13px;min-height:165px}.module p{font-size:10px}.section h2{font-size:19px}.price-card{padding:13px}.price{font-size:23px}.price-card ul{font-size:10px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#111712;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.bottom button{background:none;border:0;color:var(--muted);font-size:9px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom b{font-size:18px;color:var(--lime)}.footer{display:block}.footer span{display:block;margin:4px 0}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
-
-/* KIVAROA visual refresh: warm editorial, colorful and image-led */
-:root{--bg:#f6f3ed;--panel:#fffdfa;--panel2:#f0ece4;--line:#e6dfd4;--text:#20232b;--muted:#777a82;--lime:#5b55d9;--lime2:#7771ed;--danger:#c94c4c;--radius:23px}
-body{background:radial-gradient(ellipse at 10% 0%,#fce5d8 0,transparent 28%),radial-gradient(ellipse at 95% 10%,#e4e3ff 0,transparent 30%),var(--bg);color:var(--text)}
-header{background:#f6f3eddf;border-bottom:1px solid #e6dfd4}
-.logo i{color:#ee785f}
-.nav{color:#696c75}.nav a:hover{color:#5b55d9}
-.plan-pill{border-color:#d6d1fb;color:#5149c8;background:#eeedff}
-.install-btn{border:0;background:#25283a;color:#fff;box-shadow:0 6px 18px #25283a22}.install-btn:hover{background:#41465f}
-.hero{padding:55px 0 30px;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
-.hero .eyebrow,.section .eyebrow{color:#5b55d9}
-.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-3.8px;line-height:.98}
-.hero h1 span{color:#ee785f}
-.hero p{color:#686b74;max-width:520px;line-height:1.75}
-.hero-card{min-height:290px;position:relative;overflow:hidden;border:0;border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,#15162a00 20%,#15162acc 100%),url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 22px 55px #3a315322}
-.hero-card .eyebrow{color:#f5d6a5}.hero-card strong{font-size:21px;color:white;max-width:270px}.hero-card p{color:#f3eee9;max-width:290px}
-.ask{margin:18px 0 35px;background:#fff;border:1px solid #e7e1d8;box-shadow:0 12px 35px #39322a0b;border-radius:18px;padding:12px 14px}
-.spark{background:#f0edff;color:#5b55d9;border-radius:13px}.ask input{color:#242633}.ask input::placeholder{color:#92939b}
-.btn{background:#5b55d9;color:#fff;border-radius:12px}.btn:hover{background:#4842c2}.btn.secondary{background:#f0efff;color:#4f49bd;border:1px solid #dedbff}
-.section{margin:42px 0}.section h2{font-size:27px;letter-spacing:-1px}.sub{color:#85858d}
-.grid{gap:16px}.module{background:#fff;border:1px solid #ebe5dc;border-radius:22px;padding:14px;min-height:245px;box-shadow:0 9px 28px #40362b0a;overflow:hidden;gap:8px}
-.module::before{content:"";display:block;height:112px;width:100%;border-radius:15px;background-position:center;background-size:cover;margin-bottom:5px}
-.module:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80')}
-.module:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80')}
-
-.module:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80')}
-.module:nth-child(4)::before{background-image:url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80')}
-.module:nth-child(5)::before{background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80')}
-.module:nth-child(6)::before{background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80')}
-.module:hover{border-color:#c8c3f5;transform:translateY(-4px);box-shadow:0 16px 35px #40362b14}
-.module .ico{width:34px;height:34px;border-radius:11px;background:#f0efff;color:#5b55d9}
-.module:nth-child(2) .ico{background:#fff0e9;color:#e56d51}.module:nth-child(3) .ico{background:#e8f4ee;color:#298b65}.module:nth-child(4) .ico{background:#fff5d9;color:#b78318}.module:nth-child(5) .ico{background:#fceaf0;color:#c54e78}.module:nth-child(6) .ico{background:#e8f1ff;color:#4777c9}
-.module h3{font-size:16px}.module p{font-size:12px;color:#777a82;line-height:1.55}.module button{color:#5b55d9}
-.panel,.price-card{background:#fff;border:1px solid #ebe5dc;border-radius:22px;box-shadow:0 9px 28px #40362b0a}
-.panel h3{color:#292b34}.metric{color:#252638}.progress{background:#eeeaf6}.progress span{background:linear-gradient(90deg,#5b55d9,#ee785f)}
-.label{color:#5b55d9}
-.price-card.featured{border-color:#bdb8f5;background:linear-gradient(145deg,#f0efff,#fff)}
-.price-card h3{color:#292b34}.price-card ul{color:#6e7078}
-.footer{border-color:#e5ded4;color:#85858d}
-.bottom{background:#fff;border-color:#e9e3da}.bottom button{color:#777a82}.bottom b{color:#5b55d9}
-.modal-back{background:#24212a88}.modal{background:#fffdfa;border-color:#e5ded4;color:#252633;box-shadow:0 25px 80px #1c183033}.close{background:#f0efff;color:#4f49bd}
-.field label{color:#737681}.field input,.field select,.field textarea{background:#fff;border-color:#e5dfd6;color:#242633}
-.output{background:#f6f3ed;border-color:#e6dfd4;color:#33343c}
-.toast{background:#25283a;color:#fff}
-@media(max-width:850px){.hero{grid-template-columns:1fr .85fr;gap:20px}.hero-card{min-height:250px}}
-@media(max-width:560px){.hero{grid-template-columns:1fr;padding-top:34px;gap:18px}.hero h1{font-size:44px}.hero-card{display:flex;min-height:190px}.grid,.dashboard,.pricing{grid-template-columns:1fr 1fr;gap:10px}.module{padding:10px;min-height:225px}.module::before{height:85px}.section{margin:32px 0}.section h2{font-size:21px}.ask{padding:11px}.price-card{padding:12px}}
-
-/* KIVAROA workspace navigation and multi-page shell */
-.workspace{display:none;max-width:1180px;margin:0 auto;padding:24px 24px 100px}
-body.workspace-ready .workspace{display:block}
-body.workspace-ready main.shell,body.workspace-ready footer.shell,body.workspace-ready nav.bottom{display:none!important}
-.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 24px}
-.workspace-tabs{display:flex;gap:7px;flex-wrap:wrap}
-.workspace-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:800}
-.workspace-tab.active{background:#25283a;color:#fff;border-color:#25283a}
-.workspace-search{width:min(360px,100%);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--text);outline:none}
-.workspace-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:20px 0}
-.workspace-title h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:4px 0}
-.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.workspace-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;min-width:0;box-shadow:0 8px 25px #40362b08}
-.workspace-card h3{margin:8px 0 5px;font-size:16px}
-.workspace-card p{color:var(--muted);font-size:12px;line-height:1.55}
-.workspace-card .workspace-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.workspace-card .workspace-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800}
-.workspace-card .workspace-actions button.primary{background:var(--lime);color:#fff;border-color:var(--lime)}
-.workspace-kpi{font-size:30px;font-weight:900;letter-spacing:-1px}
-.workspace-muted{color:var(--muted);font-size:12px}
-.workspace-empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
-.workspace-list{display:grid;gap:10px}
-.workspace-plan{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.workspace-plan-main{flex:1;min-width:0}
-.workspace-plan-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.workspace-plan-main small{color:var(--muted)}
-.workspace-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--panel2);font-size:20px;flex:none}
-.workspace-plan-actions{display:flex;gap:6px;flex-wrap:wrap}
-.workspace-plan-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:11px}
-.workspace-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.workspace-stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
-.workspace-stat span{display:block;color:var(--muted);font-size:11px}
-.workspace-stat strong{font-size:25px;letter-spacing:-1px}
-.workspace-mobile-nav{display:none}
-@media(max-width:700px){
- .workspace{padding:16px 14px 110px}
- .workspace-top{display:block}
- .workspace-search{width:100%;margin-top:12px}
- .workspace-grid{grid-template-columns:1fr 1fr;gap:9px}
- .workspace-card{padding:13px}
- .workspace-stat-row{gap:7px}
- .workspace-stat{padding:11px}
- .workspace-stat strong{font-size:20px}
- .workspace-mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:35;justify-content:space-around;gap:2px;background:var(--panel);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
- .workspace-mobile-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
- .workspace-mobile-nav b{font-size:18px;color:var(--lime)}
- .workspace-plan{align-items:flex-start}
- .workspace-plan-actions{flex-direction:column}
-}
-
-/* Food & Nutrition dedicated workspace */
-.food-nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
-.food-nav button,.food-day-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:11px;font-size:12px;font-weight:800}
-.food-nav button.active,.food-day-tabs button.active{background:#25283a;color:white;border-color:#25283a}
-.food-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.7fr);gap:14px;align-items:start}
-.food-form-card{padding:22px}
-.food-form-card h2{margin:8px 0;font-size:25px;letter-spacing:-.8px}
-.food-form-card>p{color:var(--muted);font-size:13px}
-.food-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
-.food-fields .food-wide{grid-column:1/-1}
-.food-fields .field label{font-size:11px}
-.food-fields .field input,.food-fields .field select,.food-fields .field textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font-size:13px}
-.food-fields .field textarea{min-height:100px}
-.food-form-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
-.food-side{position:sticky;top:90px}
-.food-side ol{padding-left:20px;color:var(--muted);font-size:12px;line-height:2}
-.food-note{background:#fff5e7;border:1px solid #f1dfc2;color:#7a5a31;border-radius:12px;padding:12px;font-size:11px;line-height:1.55}
-.food-day-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px}
-.food-day-tabs button{white-space:nowrap}
-.food-meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.food-meal h3{font-size:18px}
-.food-meal h4{font-size:12px;margin:16px 0 6px}
-.food-meal ul,.food-meal ol{padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7}
-.food-budget{margin-top:14px}
-.food-shopping-items{display:grid;gap:0;margin:15px 0}
-.food-shopping-item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
-.food-shopping-item input{width:18px;height:18px;accent-color:#5b55d9}
-.food-shopping-item span{display:grid;gap:2px}
-.food-shopping-item small{font-size:11px;color:var(--muted)}
-.food-shopping-item input:checked+span strong{text-decoration:line-through;color:var(--muted)}
-@media(max-width:760px){.food-layout{grid-template-columns:1fr}.food-side{position:static}.food-meal-grid{grid-template-columns:1fr}.food-form-card{padding:15px}.food-fields{grid-template-columns:1fr}.food-fields .food-wide{grid-column:auto}.food-form-footer{align-items:stretch}.food-form-footer .btn{width:100%}}
-
-/* Responsive polish and accessible focus states */
-.workspace-card,.workspace-plan,.workspace-stat{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.workspace-card:hover{transform:translateY(-2px);border-color:#cbc6f2;box-shadow:0 14px 34px #29223a12}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ee785f;outline-offset:3px}
-.workspace-tab:hover,.food-nav button:hover,.food-day-tabs button:hover{border-color:#aaa4eb;color:#5149c8}
-.workspace-search:focus{border-color:#8b85e8;box-shadow:0 0 0 4px #5b55d91a}
-.workspace-title .btn{flex:none}
-@media(max-width:700px){
- .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .workspace-top{position:relative}
- .workspace-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .workspace-tab{padding:9px 5px;font-size:10px}
- .workspace-search{margin-top:10px}
- .workspace-title{align-items:flex-start;flex-wrap:wrap}
- .workspace-title>.btn{width:100%}
- .workspace-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
- .workspace-mobile-nav{backdrop-filter:blur(16px);background:#fffdfaeF}
- .workspace-plan{gap:9px;padding:11px}
- .workspace-plan-actions{flex-direction:row}
- .workspace-plan-actions button{padding:7px}
-}
-@media(max-width:420px){
- .workspace-grid{grid-template-columns:1fr}
- .workspace-stat-row{grid-template-columns:1fr 1fr}
- .workspace-stat-row .workspace-stat:last-child{grid-column:1/-1}
- .workspace{padding-left:12px;padding-right:12px}
- .workspace-title h1{letter-spacing:-1px}
-}
-
-
-/* Editorial image system for every KIVAROA module */
-.workspace-card[data-visual]::before{content:"";display:block;height:132px;margin:-17px -17px 14px;border-radius:20px 20px 13px 13px;background-size:cover;background-position:center}
-.workspace-card[data-visual="food"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1100&q=85')}
-.workspace-card[data-visual="fitness"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1100&q=85')}
-.workspace-card[data-visual="shopping"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1100&q=85')}
-.workspace-card[data-visual="finance"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1100&q=85')}
-.workspace-card[data-visual="goals"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1100&q=85')}
-.workspace-card[data-visual="planner"]::before{background-image:linear-gradient(180deg,#16172508,#16172520),url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1100&q=85')}
-.module-visual{height:170px;border-radius:17px;margin:0 0 16px;background-size:cover;background-position:center;box-shadow:inset 0 -45px 60px #17182730}
-.module-visual[data-visual="food"]{background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85')}
-.module-visual[data-visual="fitness"]{background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85')}
-.module-visual[data-visual="shopping"]{background-image:url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=85')}
-.module-visual[data-visual="finance"]{background-image:url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=85')}
-.module-visual[data-visual="goals"]{background-image:url('https://images.unsplash.com/photo-1518458028785-8fbcd101?auto=format&fit=crop&w=1200&q=85')}
-.module-visual[data-visual="planner"]{background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=85')}
-@media(max-width:700px){.workspace-card[data-visual]::before{height:105px;margin:-13px -13px 11px}.module-visual{height:135px}}
-
-
-/* KIVAROA premium product UI — navigation, hierarchy, cards and controls */
-:root{--bg:#f4f5f8;--panel:#fff;--panel2:#f6f7fb;--line:#e6e8ef;--text:#202331;--muted:#777d8e;--lime:#6558d9;--lime2:#7b70ec;--radius:20px}
-body{background:linear-gradient(180deg,#f7f7fb 0%,#f2f3f7 100%);color:var(--text);letter-spacing:-.01em}
-header{height:76px;background:rgba(255,255,255,.9);border-bottom:1px solid #e8e9f0;box-shadow:0 3px 18px #25283a08}
-.head{max-width:1240px}.logo{font-size:26px;letter-spacing:-1.6px}.logo i{color:#e77b62}
-.nav{gap:25px;font-size:12px;color:#686e7e}.nav a{padding:9px 0;position:relative}.nav a:hover{color:#5d54ce}.nav a:focus-visible,.workspace-tab:focus-visible,button:focus-visible{outline:3px solid #a9a2ff;outline-offset:3px}
-.plan-pill{background:#f1efff;border:1px solid #dedaff;color:#574bc8;font-weight:850}
-.install-btn{background:#242638;border-radius:12px;box-shadow:0 5px 15px #24263820}
-.btn{background:linear-gradient(135deg,#6659dc,#554ac6);box-shadow:0 5px 14px #6558d922;border-radius:12px;padding:11px 16px;transition:transform .18s,box-shadow .18s,filter .18s}
-.btn:hover{background:linear-gradient(135deg,#7569e8,#5a4ecb);transform:translateY(-1px);box-shadow:0 8px 18px #6558d933}
-.btn.secondary{background:#f0efff;color:#554bc2;border:1px solid #e0ddff;box-shadow:none}
-.workspace{max-width:1240px;padding-top:26px}
-.workspace-top{position:sticky;top:76px;z-index:15;margin:0 -10px 28px;padding:12px 10px;background:#f5f5f9eF;backdrop-filter:blur(16px);border-bottom:1px solid #e8e9ef}
-.workspace-tabs{gap:5px;padding:5px;background:#eaeaf1;border:1px solid #e3e4eb;border-radius:14px}
-.workspace-tab{border:0;background:transparent;padding:10px 15px;border-radius:10px;color:#74798a;font-size:12px;transition:background .16s,color .16s,box-shadow .16s}
-.workspace-tab:hover{background:#fff;color:#34364a}.workspace-tab.active{background:#fff;color:#5147c1;border:0;box-shadow:0 2px 8px #25283a12}
-.workspace-search{border-radius:12px;background:#fff;border-color:#e4e6ed;box-shadow:0 2px 8px #24263806}
-.workspace-title{margin:27px 0 17px;align-items:center}
-.workspace-title h1{font-size:clamp(29px,3.8vw,43px);letter-spacing:-1.9px;line-height:1.08;font-weight:850}
-.eyebrow{letter-spacing:.14em;font-size:10px;font-weight:900;color:#6558d9}
-.workspace-muted{color:#7b8090;line-height:1.6}
-.workspace-stat-row{gap:13px;margin:20px 0 26px}
-.workspace-stat{background:#fff;border:1px solid #e8e9ef;border-radius:17px;padding:17px 18px;box-shadow:0 5px 18px #25283a07;position:relative;overflow:hidden}
-.workspace-stat:after{content:"";position:absolute;right:0;top:0;width:4px;height:100%;background:linear-gradient(#8a80ef,#e98970);opacity:.75}
-.workspace-stat span{font-size:11px;font-weight:700;color:#85899a}.workspace-stat strong{display:block;margin-top:5px;font-size:27px;color:#25283a;letter-spacing:-1px}
-.workspace-grid{gap:17px}
-.workspace-card{background:#fff;border:1px solid #e8e9ef;border-radius:20px;padding:18px;box-shadow:0 6px 22px #25283a08;transition:transform .2s,border-color .2s,box-shadow .2s}
-.workspace-card:hover{transform:translateY(-3px);border-color:#d5d1fa;box-shadow:0 13px 30px #25283a12}
-.workspace-card h3{font-size:16px;letter-spacing:-.3px;margin:9px 0 5px}.workspace-card p{color:#7a7f8e;line-height:1.6;font-size:12px}
-.workspace-card[data-visual]::before{height:145px;margin:-18px -18px 15px;border-radius:19px 19px 13px 13px}
-.workspace-icon{width:39px;height:39px;border-radius:13px;background:#f0efff;color:#554bc2;box-shadow:inset 0 0 0 1px #e6e2ff}
-.workspace-actions{gap:8px}.workspace-card .workspace-actions button{border-radius:10px;padding:9px 12px;font-weight:800;transition:.16s}
-.workspace-card .workspace-actions button.primary{background:#6155d4;border-color:#6155d4;color:#fff;box-shadow:0 4px 12px #6155d426}
-.workspace-card .workspace-actions button:hover{transform:translateY(-1px);filter:brightness(.98)}
-.workspace-list{gap:11px}.workspace-plan{background:#fff;border:1px solid #e8e9ef;border-radius:15px;box-shadow:0 4px 14px #25283a06;padding:14px 16px}
-.workspace-plan:hover{border-color:#d4d0f7}.workspace-plan-main strong{font-size:13px}.workspace-plan-actions button{border-radius:9px;background:#f5f5fa}
-.workspace-empty{background:#fff;border:1px dashed #d9dce6;color:#818697;border-radius:18px;padding:34px 20px}
-.food-nav{position:sticky;top:139px;z-index:10;padding:7px;background:#ececf3;border:1px solid #e3e4eb;border-radius:14px;width:max-content;max-width:100%;margin-bottom:20px}
-.food-nav button,.food-day-tabs button{border:0;border-radius:10px;background:transparent;color:#767b8a;padding:10px 14px;font-weight:800}
-.food-nav button:hover,.food-day-tabs button:hover{background:#fff;color:#4f48b7}
-.food-nav button.active,.food-day-tabs button.active{background:#fff;color:#554bc2;box-shadow:0 2px 8px #25283a12}
-.food-form-card{padding:25px;border-radius:22px}.food-form-card h2{font-size:27px;letter-spacing:-1px}
-.food-fields{gap:15px}.food-fields .field label,.field label{font-size:11px;font-weight:800;color:#626879;letter-spacing:.01em}
-.food-fields .field input,.food-fields .field select,.food-fields .field textarea,.field input,.field select,.field textarea{border:1px solid #e1e4ec;background:#fafbfe;border-radius:11px;padding:12px 13px;color:#25283a;transition:border-color .15s,box-shadow .15s}
-.food-fields .field input:focus,.food-fields .field select:focus,.food-fields .field textarea:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#938af0;box-shadow:0 0 0 3px #6558d91c;outline:none}
-.food-side{box-shadow:0 6px 22px #25283a08}.food-note{background:#fff8ee;border-color:#f1e4d1;color:#82613b}
-.food-meal{border-radius:18px}.food-meal h3{font-size:18px}.food-meal ul,.food-meal ol{line-height:1.8}
-.food-shopping-item{padding:14px 6px}.food-shopping-item:hover{background:#fafaff}
-.module-visual{height:190px;border-radius:18px}
-.modal-back{backdrop-filter:blur(5px)}.modal{border:1px solid #e5e6ed;border-radius:22px;box-shadow:0 28px 90px #20233135;padding:23px}
-.close{border-radius:10px;background:#f0efff;color:#5148bd}
-.output{border-radius:13px;background:#f6f7fb;border-color:#e7e8ef;color:#343747;line-height:1.7}
-.footer{color:#888d9a}
-@media(max-width:850px){.workspace-top{top:62px}.workspace-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.workspace-tab{text-align:center}.workspace-grid{gap:12px}}
-@media(max-width:700px){.workspace{padding-top:14px}.workspace-top{margin:0 -5px 18px;padding:9px 5px}.workspace-search{margin-top:9px}.workspace-title{margin:22px 0 13px}.workspace-title h1{font-size:30px}.workspace-stat-row{gap:8px;margin:15px 0 20px}.workspace-stat{padding:12px}.workspace-stat strong{font-size:21px}.workspace-grid{grid-template-columns:1fr 1fr;gap:10px}.workspace-card{padding:13px;border-radius:16px}.workspace-card[data-visual]::before{height:112px;margin:-13px -13px 11px;border-radius:14px 14px 10px 10px}.workspace-card h3{font-size:14px}.workspace-card p{font-size:11px}.workspace-card .workspace-actions button{padding:8px 9px;font-size:10px}.food-nav{top:112px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.food-nav button{padding:9px 7px}.module-visual{height:145px}}
-@media(max-width:420px){.workspace-grid{grid-template-columns:1fr}.workspace-card[data-visual]::before{height:135px}.workspace-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.workspace-tab{font-size:10px;padding:9px 3px}}
-
-
-/* KIVAROA — premium product experience v3 */
-.ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.module .ico{background:linear-gradient(145deg,#f1efff,#e8e5ff);border:1px solid #e0dcff}
-:root{
- --bg:#f5f6f8;--panel:#ffffff;--panel2:#f0f2f5;--line:#e4e7ec;
- --text:#171b24;--muted:#707887;--lime:#6558e8;--lime2:#8c82ff;
- --accent:#6558e8;--accent-soft:#f0eeff;--danger:#d94b55;
- --radius:22px;--shadow-sm:0 2px 8px rgba(20,25,40,.04);
- --shadow-md:0 12px 32px rgba(20,25,40,.07);
- --shadow-lg:0 24px 70px rgba(20,25,40,.14)
-}
-html{scroll-padding-top:100px}
-body{background:var(--bg);color:var(--text);letter-spacing:-.01em}
-::selection{background:#dcd8ff;color:#241d66}
-button,input,select,textarea{font-family:inherit}
-button{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
-button:active{transform:translateY(1px)}
-:focus-visible{outline:3px solid #9a92ff!important;outline-offset:3px}
-header{height:76px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);box-shadow:0 3px 18px rgba(20,25,40,.035)}
-.shell{max-width:1280px;padding-left:28px;padding-right:28px}
-.head{gap:24px}
-.logo{font-size:26px;letter-spacing:-1.7px;color:#171b24}
-.logo i{color:var(--accent)}
-.nav{gap:20px;color:#596171;font-size:12px}
-.nav a{padding:9px 2px;transition:color .18s}
-.nav a:hover{color:var(--accent)}
-.plan-pill{background:var(--accent-soft);border:1px solid #dedaff;color:#4f43c9;padding:8px 13px;font-weight:850}
-.install-btn{background:var(--accent);border:1px solid var(--accent);color:white;border-radius:12px;box-shadow:0 5px 13px rgba(101,88,232,.2)}
-.install-btn:hover{background:#5144d1;box-shadow:0 8px 18px rgba(101,88,232,.25)}
-.btn{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:12px;padding:11px 16px;font-weight:800;box-shadow:0 5px 14px rgba(101,88,232,.14)}
-.btn:hover{background:#5144d1;border-color:#5144d1}
-.btn.secondary{background:#fff;color:#343b49;border-color:var(--line);box-shadow:var(--shadow-sm)}
-.btn.secondary:hover{background:#f6f5ff;border-color:#cfcaff;color:var(--accent)}
-.workspace{max-width:1280px;padding:26px 28px 112px}
-.workspace-top{position:sticky;top:76px;z-index:15;margin:0 -1px 28px;padding:12px 0;background:rgba(245,246,248,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,231,236,.8)}
-.workspace-tabs{gap:5px;padding:5px;background:#e9ebf0;border:1px solid #e1e4eb;border-radius:15px;flex-wrap:nowrap}
-.workspace-tab{background:transparent;border:1px solid transparent;color:#697181;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:780;white-space:nowrap}
-.workspace-tab:hover{background:rgba(255,255,255,.72);color:#292f3b}
-.workspace-tab.active{background:#fff;color:var(--accent);border-color:#e7e4ff;box-shadow:0 2px 7px rgba(28,32,50,.07)}
-.workspace-search{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);min-height:42px}
-.workspace-search:focus{border-color:#aaa2ff;box-shadow:0 0 0 4px rgba(101,88,232,.1)}
-.workspace-title{margin:28px 0 20px;align-items:center}
-.workspace-title h1{color:#171b24;font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-2px;line-height:1.08}
-.workspace-title .eyebrow,.eyebrow{color:var(--accent);font-weight:850;letter-spacing:.13em;font-size:10px}
-.workspace-stat-row{gap:13px}
-.workspace-stat,.workspace-kpi,.workspace-list,.workspace-empty,.workspace-plan,.workspace-card,.panel,.price-card,.hero-card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.workspace-stat{border-radius:17px;padding:17px}
-.workspace-stat strong{color:#171b24;letter-spacing:-1px}
-.workspace-grid{gap:17px}
-.workspace-card{border-radius:20px;padding:19px;box-shadow:0 3px 14px rgba(20,25,40,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.workspace-card:hover{transform:translateY(-3px);border-color:#d4d0ff;box-shadow:var(--shadow-md)}
-.workspace-card h3{font-size:16px;letter-spacing:-.4px;color:#202532}
-.workspace-card p{color:#737c8c;font-size:12px;line-height:1.65}
-.workspace-card .workspace-actions button{background:#f5f6f9;border:1px solid #e7e9ef;border-radius:10px;color:#3b4352;padding:9px 12px}
-.workspace-card .workspace-actions button:hover{background:var(--accent-soft);border-color:#d9d4ff;color:var(--accent)}
-.workspace-card .workspace-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.workspace-card .workspace-actions button.primary:hover{background:#5144d1}
-.workspace-card[data-visual]::before{border-radius:15px 15px 12px 12px;filter:saturate(.88)}
-.workspace-icon,.ico{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:22px;box-shadow:inset 0 0 0 1px rgba(101,88,232,.07)}
-.workspace-list,.workspace-plan{border-radius:16px}
-.workspace-empty{border-radius:18px;padding:30px}
-.workspace-muted,.muted{color:#7b8493}
-.food-nav{background:#fff;border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:var(--shadow-sm)}
-.food-nav button{border:1px solid transparent;border-radius:10px;color:#626b7a;font-weight:750}
-.food-nav button.active,.food-nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);border-color:#e2deff}
-.food-form-card,.food-side,.food-meal,.food-budget{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
-input,select,textarea{color:var(--text)}
-.field input,.field select,.field textarea,.food-form input,.food-form select,.food-form textarea{background:#fff;border:1px solid #dfe3ea;border-radius:11px;min-height:43px;padding:10px 12px}
-.field input:focus,.field select:focus,.field textarea:focus,.food-form input:focus,.food-form select:focus,.food-form textarea:focus{border-color:#aaa2ff;box-shadow:0 0 0 4px rgba(101,88,232,.09);outline:0}
-label,.field label{color:#424a59;font-weight:750}
-.modal-back{background:rgba(18,22,32,.52);backdrop-filter:blur(5px)}
-.modal{background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:var(--shadow-lg)}
-.modal-head{border-bottom:1px solid var(--line)}
-.close{background:#f0f1f5;border:1px solid var(--line);border-radius:10px;color:#50596a}
-.close:hover{background:#e8e5ff;color:var(--accent)}
-.output{background:#f8f8fb;border:1px solid var(--line);border-radius:15px}
-.hero{padding-top:68px;padding-bottom:48px;gap:40px}
-.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-3.5px;color:#171b24}
-.hero h1 span{color:var(--accent)}
-.hero p{color:#687181;max-width:590px;font-size:15px;line-height:1.8}
-.hero-card{border-radius:22px;padding:26px;box-shadow:var(--shadow-md)}
-.ask{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-md);padding:13px}
-.ask input{background:transparent;color:var(--text)}
-.section{margin:46px 0}
-.section h2{color:#1d2330;letter-spacing:-1px;font-size:26px}
-.module{background:#fff;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,box-shadow .2s}
-.module:hover{transform:translateY(-4px);border-color:#d4d0ff;box-shadow:var(--shadow-md)}
-.module h3{color:#202633;letter-spacing:-.4px}
-.module p{color:#737c8c;line-height:1.65}
-.module button{border:1px solid #dedaff;background:var(--accent-soft);color:var(--accent);border-radius:11px;padding:10px 13px;font-weight:800}
-.module button:hover{background:var(--accent);color:white}
-.pricing .price-card{border-radius:20px}
-.price-card.featured{border-color:#aaa2ff;box-shadow:0 12px 32px rgba(101,88,232,.1)}
-.footer{color:#7b8493}
-.workspace-mobile-nav{background:rgba(255,255,255,.94);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(20,25,40,.07);backdrop-filter:blur(18px)}
-.workspace-mobile-nav button{color:#778091;font-weight:750}
-.workspace-mobile-nav button.active{color:var(--accent)}
-.workspace-mobile-nav button b{font-size:19px}
-.toast{border:1px solid var(--line);box-shadow:var(--shadow-lg);border-radius:14px}
-@media(max-width:980px){
- .shell{padding-left:20px;padding-right:20px}
- .workspace{padding-left:20px;padding-right:20px}
- .workspace-top{top:76px;display:block}
- .workspace-tabs{overflow-x:auto;scrollbar-width:none}
- .workspace-tabs::-webkit-scrollbar{display:none}
- .workspace-search{width:100%;margin-top:10px}
- .nav{gap:12px}
-}
-@media(max-width:700px){
- header{height:66px}
- .head{gap:10px}
- .logo{font-size:23px}
- .nav{gap:8px}
- .nav>a{display:none}
- .plan-pill{padding:7px 9px;font-size:10px}
- .install-btn{padding:9px 10px}
- .install-btn span{display:none}
- .workspace{padding:14px 14px 100px}
- .workspace-top{top:66px;margin:0 0 20px;padding:9px 0}
- .workspace-tabs{border-radius:13px;padding:4px}
- .workspace-tab{padding:9px 12px;font-size:11px}
- .workspace-title{align-items:flex-start;flex-direction:column}
- .workspace-title h1{font-size:31px;letter-spacing:-1.4px}
- .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .workspace-card{padding:14px;border-radius:16px}
- .workspace-card[data-visual]::before{margin:-14px -14px 10px;height:120px}
- .workspace-card .workspace-actions button{font-size:10px}
- .hero{padding-top:42px;padding-bottom:30px;gap:20px}
- .hero h1{font-size:43px;letter-spacing:-2.2px}
- .hero p{font-size:13px}
- .ask{flex-wrap:wrap}
- .ask input{min-width:0}
- .section{margin:34px 0}
- .section h2{font-size:22px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .module{padding:15px;border-radius:16px}
- .module .ico{width:40px;height:40px;font-size:19px}
- .module h3{font-size:14px}
- .module p{font-size:11px}
- .workspace-mobile-nav{padding-bottom:env(safe-area-inset-bottom)}
-}
-@media(max-width:420px){
- .workspace-grid,.grid{grid-template-columns:1fr}
- .hero h1{font-size:38px}
- .workspace-card[data-visual]::before{height:135px}
- .workspace-tabs{gap:3px}
- .workspace-tab{padding:8px 10px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-
-
-/* Functional module surfaces */
-.module-loading{padding:18px;color:var(--muted);text-align:center}
-.module-list{display:grid;gap:10px;margin:18px 0}
-.module-row{background:#f8f9fc;border:1px solid var(--line);border-radius:14px;padding:13px}
-.module-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.module-row p{font-size:12px;color:var(--muted);margin:7px 0}
-.module-row small{display:block;color:var(--muted);font-size:11px;margin:5px 0 10px}
-.module-row.is-complete strong{text-decoration:line-through;color:var(--muted)}
-.module-row .progress{margin:9px 0 5px}
-.inline-form{display:flex;gap:8px;align-items:center;margin-top:6px}
-.inline-form input{flex:1;min-width:0}
-.goal-update-form{margin-top:12px}
-.goal-update-form label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
-.priority-high{color:#c94c4c;font-size:11px;font-weight:800}
-.priority-normal{color:#6b7280;font-size:11px;font-weight:800}
-.priority-low{color:#25835d;font-size:11px;font-weight:800}
-.module-row a{color:var(--accent);font-weight:750;font-size:12px}
-button:disabled{opacity:.55;cursor:not-allowed}
-@media(max-width:560px){.inline-form{align-items:stretch}.module-row{padding:11px}}
-
+:root{color-scheme:dark;--bg:#100e12;--surface:#19161d;--surface2:#211d26;--line:#332d38;--text:#f7f2f5;--muted:#aaa0ad;--pink:#ef557b;--pink2:#ff8aa5;--gold:#e6bc7a;--radius:19px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 25px}
+header{height:74px;position:sticky;top:0;z-index:20;background:#100e12eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;font-size:23px;letter-spacing:-1.3px}.brand em{font-style:normal;color:var(--pink)}.nav{display:flex;gap:25px;align-items:center;color:#c0b7c1;font-size:12px;font-weight:750}.nav a:hover{color:var(--pink2)}.head-actions{display:flex;gap:9px;align-items:center}.wallet{border:1px solid var(--line);border-radius:11px;padding:8px 11px;color:var(--gold);font-size:11px;font-weight:850}.btn{border:0;border-radius:11px;background:var(--pink);color:white;padding:11px 16px;font-weight:850;font-size:12px}.btn:hover{background:#ff7192}.btn.secondary{background:#29232d;border:1px solid var(--line);color:var(--text)}.btn.ghost{background:transparent;border:1px solid #ffffff30;color:#fff}.btn.small{padding:8px 11px}
+.hero{padding:36px 0 25px;display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch}.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:25px 0}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink2);font-weight:900}.hero h1{font-size:clamp(39px,5.6vw,68px);letter-spacing:-3.6px;line-height:.98;margin:13px 0}.hero h1 span{color:var(--pink)}.hero p{color:#c0b6c1;max-width:510px;font-size:14px;line-height:1.75}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.hero-art{min-height:360px;position:relative;overflow:hidden;border:1px solid #ffffff16;border-radius:25px;background:linear-gradient(180deg,#0d0a0b00 15%,#0d0a0be8 100%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85') center/cover}.hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#5a203d55,transparent 58%)}.hero-caption{position:absolute;left:23px;right:23px;bottom:22px}.hero-caption strong{display:block;font-size:25px;letter-spacing:-.7px}.hero-caption span{color:#e5d7df;font-size:11px}
+.section{margin:34px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px}.section h2{font-size:23px;letter-spacing:-.8px;margin:3px 0}.muted{color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:#c9c0ca;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:800}.chip.active,.chip:hover{background:#3a202b;border-color:#88415a;color:#ff9ab1}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.drama-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.18s}.drama-card:hover{transform:translateY(-3px);border-color:#795064;box-shadow:0 16px 35px #0005}.poster{height:235px;position:relative;display:flex;align-items:end;padding:14px;background-size:cover;background-position:center}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000008 20%,#09070be8 100%)}.poster-tag,.poster-title{position:relative;z-index:1}.poster-tag{position:absolute;top:12px;left:12px;background:#100d12cc;border:1px solid #ffffff24;border-radius:7px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.08em}.poster-title{font-size:22px;line-height:1.02;letter-spacing:-.7px;font-weight:950;text-shadow:0 2px 10px #000}.card-body{padding:12px 13px 14px}.card-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.card-body h3{margin:7px 0 4px;font-size:14px}.card-body p{margin:0;color:var(--muted);font-size:11px;min-height:34px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.free-tag{color:#9fe2b5;font-size:10px;font-weight:850}.drama-card .btn{padding:8px 10px;font-size:10px}
+.banner{margin:36px 0;border:1px solid #583143;background:linear-gradient(110deg,#3b1b2b,#211722 60%,#19151c);border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:4px 0;font-size:23px}.banner p{margin:0;color:#d0c0ca;font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.plan{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:9px}.plan.featured{border-color:#a34b6b;background:linear-gradient(160deg,#33202b,#19161d)}.plan h3{margin:0;font-size:13px;letter-spacing:.06em}.plan-price{font-size:27px;font-weight:950;letter-spacing:-1px}.plan-price small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:0}.plan ul{padding-left:17px;margin:0;color:#c4bac4;font-size:11px;display:grid;gap:7px}.plan .btn{margin-top:auto}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pack{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}.pack strong{font-size:18px;display:block}.pack span{color:var(--muted);font-size:11px}.pack b{display:block;color:var(--gold);font-size:16px;margin-top:8px}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding:25px 0 95px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+.modal-back{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#1a161e;border:1px solid #51404e;border-radius:20px;padding:20px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.modal h2{font-size:25px;letter-spacing:-.8px;margin:8px 0}.close{border:1px solid var(--line);background:#29232d;color:#fff;border-radius:9px;padding:8px 11px}.detail-layout{display:grid;grid-template-columns:190px 1fr;gap:18px;margin-top:12px}.detail-poster{min-height:255px;border-radius:14px;background-size:cover;background-position:center}.episode-list{display:grid;gap:8px;margin-top:13px}.episode{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#211c25;border:1px solid #38303b;border-radius:11px;padding:10px}.episode small{display:block;color:var(--muted)}.episode button{flex:none}.notice{background:#2b2029;border:1px solid #573548;border-radius:11px;padding:11px;color:#e8cbd7;font-size:11px;margin-top:12px}
+.player{background:#080709;border-radius:15px;min-height:320px;display:grid;place-items:center;text-align:center;padding:25px;margin-top:14px;border:1px solid #38303b}.player-icon{font-size:40px;color:var(--pink)}.player p{max-width:390px;color:#a99eaa;font-size:12px}.auth-form{display:grid;gap:10px;margin-top:15px}.auth-form input{width:100%;background:#100d13;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:90;background:#f6e8ed;color:#2b1520;padding:11px 16px;border-radius:10px;font-weight:850;font-size:12px;display:none;box-shadow:0 10px 35px #0006}
+.mobile-nav{display:none}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.plans,.packs{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 1fr}.hero-art{min-height:310px}}
+@media(max-width:620px){.shell{padding:0 15px}header{height:62px}.nav{display:none}.brand{font-size:21px}.wallet{font-size:10px;padding:7px 8px}.head-actions .btn{padding:9px 10px}.hero{grid-template-columns:1fr;padding-top:22px;gap:13px}.hero-copy{padding:15px 0 0}.hero h1{font-size:43px;letter-spacing:-2.5px}.hero p{font-size:12px}.hero-art{min-height:215px}.section{margin:27px 0}.section h2{font-size:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.poster{height:185px;padding:10px}.poster-title{font-size:18px}.card-body{padding:10px}.card-body h3{font-size:12px}.card-body p{font-size:10px}.card-meta{font-size:9px}.plans,.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.plan{padding:12px}.plan-price{font-size:23px}.plan ul{font-size:10px}.pack{padding:11px}.banner{padding:16px;align-items:flex-start;flex-direction:column}.detail-layout{grid-template-columns:100px 1fr;gap:12px}.detail-poster{min-height:160px}.modal{padding:15px}.episode{align-items:flex-start}.footer{display:block}.footer span{display:block;margin:4px 0}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#17131a;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobile-nav a{color:var(--muted);font-size:9px;text-align:center;display:grid;gap:2px}.mobile-nav b{font-size:17px;color:var(--pink)}}
 </style>
 </head>
 <body>
-<header><div class="shell head"><a class="logo" href="#">kiva<i>roa</i></a><nav class="nav"><a href="#" data-page="explore">Explore</a><a href="#" data-page="plans">My plans</a><a href="#" data-page="credits">Credits</a><span class="plan-pill" id="creditBalance">0 KC</span><button class="install-btn" id="installAppBtn" type="button" aria-label="Nainštalovať KIVAROA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm6-16v8.17L8.59 9.76 7.17 11.17 12 16l4.83-4.83-1.42-1.41L13 12.17V4h-2Z"/></svg><span>Aplikácia</span></button><button class="btn secondary small" id="authButton" type="button">Prihlásiť sa</button></nav></div></header>
-
-<div class="workspace" id="workspace">
- <div class="workspace-top">
-  <div class="workspace-tabs" id="workspaceTabs">
-   <button class="workspace-tab active" data-page="home">Prehľad</button>
-   <button class="workspace-tab" data-page="explore">Explore</button>
-   <button class="workspace-tab" data-page="plans">Moje plány</button>
-   <button class="workspace-tab" data-page="favorites">Obľúbené</button>
-   <button class="workspace-tab" data-page="history">História</button>
-   <button class="workspace-tab" data-page="credits">Kredity</button>
-  </div>
-  <input class="workspace-search" id="workspaceSearch" type="search" placeholder="Hľadať moduly a uložené plány…">
- </div>
- <div id="workspaceContent" aria-live="polite"></div>
-</div>
-<nav class="workspace-mobile-nav" id="workspaceMobileNav">
- <button data-page="home"><b>⌂</b>Domov</button><button data-page="explore"><b>✳</b>Explore</button><button data-page="plans"><b>▤</b>Plány</button><button data-page="favorites"><b>♡</b>Obľúbené</button><button data-page="credits"><b>◈</b>Kredity</button>
-</nav>
+<header><div class="shell head">
+<a class="brand" href="#">KIVAROA<em> DRAMA</em></a>
+<nav class="nav"><a href="#discover">Objaviť</a><a href="#genres">Žánre</a><a href="#membership">Členstvo</a><a href="#credits">Kredity</a></nav>
+<div class="head-actions"><span class="wallet" id="wallet">◈ — KC</span><button class="btn small" id="accountBtn">Prihlásiť sa</button></div>
+</div></header>
 <main class="shell">
-<section class="hero"><div><div class="eyebrow">YOUR EVERYDAY LIFE, SIMPLIFIED</div><h1>Make everyday<br><span>work for you.</span></h1><p>Jedno miesto na plánovanie, nakupovanie, zdravší život a osobné ciele. KIVAROA ti pomáha robiť každodenné rozhodnutia jednoduchšie.</p></div><div class="hero-card"><div class="eyebrow">ONE PERSONAL SPACE</div><strong>Menej hľadania. Viac vybaveného.</strong><p>Prepoj svoje plány, rozpočet a ciele. Začni jednou úlohou a postupne si vytvor vlastný systém.</p></div></section>
-<section class="ask"><div class="spark">✳</div><input id="assistantPrompt" placeholder="Čo dnes potrebuješ vyriešiť? Napr. jedálniček do 50 €..."><button class="btn" id="askBtn">Opýtať sa AI ↗</button></section>
-<section class="section" id="modules"><div class="section-head"><div><div class="eyebrow">KIVAROA ECOSYSTEM</div><h2>Všetko pre každodenný život</h2></div><span class="sub">6 prepojených modulov</span></div>
-<div class="grid">
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2.7 0-4.1 3.2-5.3 5.3C4.8 11.6 4.3 15 6 18a6.7 6.7 0 0 0 12 0c1.7-3 1.2-6.4-.7-9.7C16.1 6.2 14.7 3 12 3Z"/><circle cx="12" cy="15" r="2.2"/></svg></div><h3>Food & Nutrition</h3><p>Jedálničky podľa cieľa, budgetu, alergií, obchodu a kuchynského vybavenia.</p><button data-module="food">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-8v10m10-10v10m3-8v6M7 12h10M4 10h3m10 0h3M4 14h3m10 0h3"/></svg></div><h3>Fitness</h3><p>Uložiteľné tréningové šablóny podľa cieľa, skúseností a času.</p><button data-module="fitness">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h3>Smart Shopping</h3><p>Porovnaj ponuky, cenu produktu a dopravu na jednom mieste.</p><button data-module="shopping">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7 15l3-3 2 2 4-5M7 9h2"/></svg></div><h3>Smart Finance</h3><p>Mesačný rozpočet, výdavky a plán úspor v tomto zariadení.</p><button data-module="finance">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5-5"/></svg></div><h3>Smart Goals</h3><p>Plánuj sporenie na produkty, dovolenky a vlastné životné ciele.</p><button data-module="goals">Otvoriť modul ↗</button></article>
-<article class="module"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4m8-4v4M4 10h16M8 14h3m2 0h3m-8 3h3"/></svg></div><h3>Daily Planner</h3><p>Organizuj si úlohy, čas, nákupy a každodenné povinnosti.</p><button data-module="planner">Otvoriť modul ↗</button></article>
-</div></section>
-<section class="section" id="dashboard"><div class="section-head"><div><div class="eyebrow">YOUR SPACE</div><h2>Osobný prehľad</h2></div><span class="sub">Lokálny demo profil</span></div>
-<div class="dashboard"><div class="panel"><div class="goal-row"><h3>Aktívny cieľ sporenia</h3><span class="label">SMART GOALS</span></div><div class="metric" id="goalName">Nové slúchadlá</div><p class="sub" id="goalMeta">250 € cieľ · 85 € nasporené</p><div class="progress"><span id="goalProgress"></span></div><div class="goal-row"><small class="muted" id="goalPercent">34 % splnené</small><button class="btn secondary small" data-module="goals">Upraviť cieľ</button></div></div>
-<div class="panel"><div class="goal-row"><h3>Tvoj ďalší krok</h3><span class="label">DAILY LIFE</span></div><div class="metric" style="font-size:19px;margin-top:10px">Začni s jedným cieľom.</div><p class="sub">Pridaj si plán, ktorý chceš mať pod kontrolou. KIVAROA ho môže neskôr prepojiť s ostatnými modulmi.</p><button class="btn secondary small" data-module="planner">Otvoriť plánovač</button></div></div></section>
-<section class="section" id="pricing"><div class="section-head"><div><div class="eyebrow">KIVAROA CREDITS</div><h2>Dobitie kreditov</h2></div><span class="sub">Bez predplatného a automatických platieb</span></div>
-<div class="pricing">
-<article class="price-card"><div><h3>STARTER</h3><div class="price">5,99 €</div><p class="sub">80 KC</p></div><ul><li>Na prvé AI generovania</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="starter">Kúpiť kredity</button></article>
-<article class="price-card"><div><h3>STANDARD</h3><div class="price">12,99 €</div><p class="sub">220 KC</p></div><ul><li>Viac priestoru na plánovanie</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="standard">Kúpiť kredity</button></article>
-<article class="price-card featured"><div><div class="label">OBĽÚBENÝ BALÍK</div><h3>PREMIUM</h3><div class="price">24,99 €</div><p class="sub">500 KC</p></div><ul><li>Výhodnejší objem kreditov</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="premium">Kúpiť kredity</button></article>
-<article class="price-card"><div><h3>ULTIMATE</h3><div class="price">49,99 €</div><p class="sub">1 100 KC</p></div><ul><li>Najväčší kreditový balík</li><li>Jednorazový nákup</li></ul><button class="btn" data-pack="ultimate">Kúpiť kredity</button></article>
-</div><p class="sub" style="margin-top:12px">Nový účet dostane 20 uvítacích kreditov. Týždenný AI jedálniček stojí 20 KC. Nákup prebieha cez bezpečnú platobnú stránku Stripe. Kredity sa pripíšu po potvrdení platby.</p></section>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">Krátke drámy. Veľké príbehy.</div><h1>Jeden príbeh.<br><span>Päť epizód.</span><br>Žiadne limity.</h1><p>Objav originálne krátke drámy plné tajomstiev, vášne a nečakaných zvratov. Každý príbeh má päť epizód a vlastné finále.</p><div class="hero-actions"><button class="btn" id="heroExplore">Objaviť drámy</button><button class="btn ghost" id="heroFeatured">Pozrieť ukážku</button></div></div>
+<div class="hero-art"><div class="hero-caption"><div class="eyebrow">Odporúčaná premiéra</div><strong>Zmluva s diablom</strong><span>Romance · Thriller · 5 epizód · 28 min</span></div></div>
+</section>
+<section class="section" id="discover"><div class="section-head"><div><div class="eyebrow">Tvoj ďalší príbeh začína tu</div><h2>Objav drámy</h2><div class="muted">Prvá epizóda každej drámy je zadarmo.</div></div><span class="muted" id="resultCount">6 príbehov</span></div>
+<div class="filters" id="filters"><button class="chip active" data-genre="Všetko">Všetko</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Thriller">Thriller</button><button class="chip" data-genre="Mafia">Mafia</button><button class="chip" data-genre="Revenge">Revenge</button><button class="chip" data-genre="Mystery">Mystery</button></div>
+<div class="cards" id="dramaGrid"></div></section>
+<section class="banner"><div><div class="eyebrow">Sleduj bez prerušovania</div><h2>Prejdi na Premium.</h2><p>Bez reklám počas celej drámy. Ty, príbeh a nič medzi tým.</p></div><button class="btn" onclick="document.querySelector('#membership').scrollIntoView({behavior:'smooth'})">Pozrieť členstvá</button></section>
+<section class="section" id="membership"><div class="section-head"><div><div class="eyebrow">Vyber si svoj zážitok</div><h2>Členstvo</h2><div class="muted">Členstvo a kredity sú oddelené. Kredity kupuješ samostatne.</div></div></div><div class="plans">
+<article class="plan"><h3>FREE</h3><div class="plan-price">0 €</div><ul><li>Prvá epizóda každej drámy zdarma</li><li>Reklama medzi každou epizódou</li><li>Náhodné reklamy pri browsovaní</li><li>Reklamné bannery</li></ul><button class="btn secondary" disabled>Aktuálny bezplatný plán</button></article>
+<article class="plan"><h3>PLUS</h3><div class="plan-price">4,99 € <small>/ mesiac</small></div><ul><li>Reklama pred celou drámou</li><li>Reklama po celej dráme</li><li>Bez reklám medzi epizódami</li><li>Bez náhodných reklám a bannerov</li><li>Prístup k Plus premiéram</li></ul><button class="btn" data-plan="plus">Vybrať Plus</button></article>
+<article class="plan featured"><div class="eyebrow">Najobľúbenejšie</div><h3>PREMIUM</h3><div class="plan-price">8,99 € <small>/ mesiac</small></div><ul><li>Úplne bez reklám</li><li>Prednostné premiéry</li><li>10 % zľava na kreditové balíčky</li></ul><button class="btn" data-plan="premium">Vybrať Premium</button></article>
+<article class="plan"><h3>VIP</h3><div class="plan-price">12,99 € <small>/ mesiac</small></div><ul><li>Úplne bez reklám</li><li>VIP obsah a premiéry</li><li>20 % zľava na kreditové balíčky</li></ul><button class="btn" data-plan="vip">Vybrať VIP</button></article>
+</div><div class="notice">Členstvá sú zobrazené ako návrh produktu. Platby za členstvo ešte nie sú napojené na Stripe.</div></section>
+<section class="section" id="credits"><div class="section-head"><div><div class="eyebrow">Odomkni pokračovanie</div><h2>Kreditové balíčky</h2><div class="muted">Jedna platená epizóda: 59 KC · Celá dráma: 199 KC</div></div></div><div class="packs">
+<div class="pack"><strong>300 KC</strong><span>Na prvé príbehy</span><b>3,49 €</b></div><div class="pack"><strong>700 KC</strong><span>Viac drám na výber</span><b>6,99 €</b></div><div class="pack"><strong>1 500 KC</strong><span>Pre pravidelných divákov</span><b>13,99 €</b></div><div class="pack"><strong>3 500 KC</strong><span>Najväčší balík</span><b>29,99 €</b></div>
+</div><div class="notice">Cenník kreditov je pripravený na produktové schválenie. Nákup kreditov zatiaľ nie je aktivovaný v tomto novom portáli.</div></section>
 </main>
-<footer class="shell footer"><span>© 2026 KIVAROA · Your everyday life, simplified.</span><span>Food AI · osobné plány · kreditová peňaženka</span></footer>
-<nav class="bottom"><button onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button><button onclick="document.getElementById('modules').scrollIntoView({behavior:'smooth'})"><b>✳</b>Explore</button><button onclick="document.getElementById('assistantPrompt').focus();scrollTo({top:0,behavior:'smooth'})"><b>⌘</b>Ask AI</button><button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"><b>◈</b>Plans</button></nav>
-<div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">KIVAROA</div><h2 id="modalTitle" style="margin:3px 0">Modul</h2></div><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<footer class="shell footer"><span>© 2026 KIVAROA Drama. Všetky práva vyhradené.</span><span>Originálne príbehy. Nové zážitky.</span></footer>
+<nav class="mobile-nav"><a href="#discover"><b>⌕</b>Objaviť</a><a href="#genres"><b>▦</b>Žánre</a><a href="#membership"><b>♛</b>Členstvo</a><a href="#credits"><b>◈</b>Kredity</a></nav>
+<div class="modal-back" id="modalBack"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div class="eyebrow" id="modalEyebrow">KIVAROA DRAMA</div><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalContent"></div></section></div>
+<div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
 <script>
-const $=s=>document.querySelector(s);const sb=(window.supabase&&window.KIVAROA_SUPABASE_CONFIG?.url&&window.KIVAROA_SUPABASE_CONFIG?.publishableKey)?window.supabase.createClient(window.KIVAROA_SUPABASE_CONFIG.url,window.KIVAROA_SUPABASE_CONFIG.publishableKey):null;let currentUser=null;let currentCredits=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)};
-let state={};try{state=JSON.parse(localStorage.getItem('kivaroa-demo')||'{}')||{}}catch(error){state={}}state.goal=state.goal&&typeof state.goal==='object'?state.goal:{name:'Nové slúchadlá',target:250,saved:85};state.goal.target=Math.max(1,Number(state.goal.target)||250);state.goal.saved=Math.max(0,Number(state.goal.saved)||0);state.goal.name=String(state.goal.name||'Môj cieľ');
-function save(){try{localStorage.setItem('kivaroa-demo',JSON.stringify(state))}catch(error){toast('Úložisko nie je dostupné. Zmeny sa nemusia zachovať.')}renderGoal()}
-function renderGoal(){const g=state.goal,p=Math.min(100,Math.round(g.saved/g.target*100));$('#goalName').textContent=g.name;$('#goalMeta').textContent=g.target+' € cieľ · '+g.saved+' € nasporené';$('#goalProgress').style.width=p+'%';$('#goalPercent').textContent=p+' % splnené'}
-renderGoal();
-const modules={
-food:{title:'Food & Nutrition',intro:'AI vytvorí 7-dňový jedálniček za 20 KC. Nový účet dostane 20 uvítacích kreditov.',fields:[['goal','Cieľ','select',['Naberanie','Chudnutie','Udržiavanie']],['budget','Budget na týždeň (€)','number','60'],['servings','Počet porcií','number','1'],['allergies','Alergie / intolerancie','text',''],['appliances','Dostupné spotrebiče','text','Sporák, rúra, air fryer'],['notes','Preferencie a obmedzenia','textarea','']],action:'Vygenerovať AI jedálniček'},
-fitness:{title:'Fitness',intro:'Nastav parametre tréningového plánu.',fields:[['goal','Cieľ','select',['Naberanie svalov','Chudnutie','Sila','Kondícia']],['level','Skúsenosti','select',['Začiatočník','Mierne pokročilý','Pokročilý']],['days','Tréningy za týždeň','select',['2','3','4','5','6']],['equipment','Vybavenie','text','Fitko'],['duration','Čas na tréning','select',['30 min','45 min','60 min','90 min']],['limitations','Zranenia alebo obmedzenia','text','']],action:'Vytvoriť zadanie'},
-shopping:{title:'Smart Shopping',intro:'Zadaj produkt, ktorý chceš kúpiť. Živé porovnávanie obchodov bude pripojené v ďalšej fáze.',fields:[['product','Čo chceš kúpiť?','text','Bezdrôtové slúchadlá'],['budget','Maximálny rozpočet (€)','number','250'],['country','Krajina nákupu','text','Slovensko'],['requirements','Preferencie','textarea','Nové, overený obchod, dobrá záruka']],action:'Pripraviť vyhľadávanie'},
-finance:{title:'Smart Finance',intro:'Zadaj svoj mesačný rozpočet a hlavné výdavky.',fields:[['income','Mesačný príjem (€)','number','1500'],['fixed','Fixné výdavky (€)','number','700'],['variable','Ostatné výdavky (€)','number','300'],['target','Cieľ úspory (€)','number','200']],action:'Vypočítať rozpočet'},
-goals:{title:'Smart Goals',intro:'Nastav si cieľ sporenia a sleduj progres.',fields:[['name','Názov cieľa','text',state.goal.name],['target','Cieľová suma (€)','number',String(state.goal.target)],['saved','Už nasporené (€)','number',String(state.goal.saved)],['weekly','Koľko chceš odkladať týždenne (€)','number','20']],action:'Uložiť cieľ'},
-planner:{title:'Daily Planner',intro:'Priprav si jednoduchý plán dňa.',fields:[['date','Dátum','date',new Date().toISOString().slice(0,10)],['tasks','Čo potrebuješ vybaviť?','textarea','Práca, tréning, nákup'],['time','Koľko máš voľného času?','text','3 hodiny'],['priority','Hlavná priorita','text','Dokončiť najdôležitejšiu úlohu']],action:'Vytvoriť plán'}
-};
-function openModule(key){const m=modules[key];if(!m)return;if(key==='food'&&window.workspaceSetPage){window.workspaceSetPage('food');return}$('#modalEyebrow').textContent='KIVAROA / '+key.toUpperCase();$('#modalTitle').textContent=m.title;$('#modalBody').innerHTML='<div class="module-visual" data-visual="'+key+'" role="img" aria-label="Ilustračná fotografia modulu '+m.title+'"></div><p class="sub">'+m.intro+'</p><form id="moduleForm" class="form-grid">'+m.fields.map(([id,label,type,val])=>'<div class="field '+(type==='textarea'?'full':'')+'"><label for="f_'+id+'">'+label+'</label>'+(type==='select'?'<select id="f_'+id+'">'+val.map(v=>'<option>'+v+'</option>').join('')+'</select>':type==='textarea'?'<textarea id="f_'+id+'">'+val+'</textarea>':'<input id="f_'+id+'" type="'+type+'" value="'+String(val).replace(/"/g,'&quot;')+'">')+'</div>').join('')+'<div class="full"><button class="btn" type="submit">'+m.action+'</button></div></form><div id="moduleOutput"></div>';$('#moduleForm').addEventListener('submit',e=>{e.preventDefault();const data={};m.fields.forEach(([id])=>data[id]=$('#f_'+id).value);if(key==='food'){generateFoodPlan(data);return}if(key==='goals'){state.goal={name:data.name,target:Math.max(1,Number(data.target)),saved:Math.max(0,Number(data.saved))};save();$('#moduleOutput').innerHTML='<div class="output">Cieľ uložený. Nasporené: '+state.goal.saved+' € z '+state.goal.target+' €.</div>';toast('Cieľ sporenia uložený');return}if(key==='finance'){const remain=Number(data.income)-Number(data.fixed)-Number(data.variable);$('#moduleOutput').innerHTML='<div class="output">Orientačný zostatok: '+remain.toFixed(2)+' € mesačne.\nToto je jednoduchý výpočet z údajov, ktoré si zadal.</div>';return}let summary='ZADANIE PRE KIVAROA\n\n'+Object.entries(data).map(([k,v])=>k+': '+v).join('\n')+'\n\nToto zadanie je pripravené. Živé AI generovanie a externé dátové zdroje budú pripojené v ďalšej fáze vývoja.';$('#moduleOutput').innerHTML='<div class="output">'+summary.replace(/</g,'&lt;')+'</div><button class="btn secondary small" style="margin-top:9px" id="copyOutput">Kopírovať zadanie</button>';$('#copyOutput').onclick=()=>navigator.clipboard?.writeText(summary).then(()=>toast('Zadanie skopírované')).catch(()=>toast('Kopírovanie sa nepodarilo'))});$('#modal').style.display='flex'}
-
-async function generateFoodPlan(data){
- const out=$('#moduleOutput');
- if(!sb){out.innerHTML='<div class="output">Supabase konfigurácia chýba. Skontroluj supabase-config.js.</div>';return}
- if(!currentUser){out.innerHTML='<div class="output">Najprv sa prihlás alebo vytvor účet cez tlačidlo v hornej lište.</div>';return}
- const budget=Number(data.budget),servings=Number(data.servings);
- if(!Number.isFinite(budget)||budget<10||budget>1000||!Number.isInteger(servings)||servings<1||servings>12){out.innerHTML='<div class="output">Rozpočet musí byť 10–1000 € a počet porcií 1–12.</div>';return}
- out.innerHTML='<div class="output">Generujem tvoj 7-dňový jedálniček…</div>';
- const {data:sessionData,error:sessionError}=await sb.auth.getSession();
- if(sessionError||!sessionData.session){out.innerHTML='<div class="output">Prihlásenie vypršalo. Prihlás sa znova.</div>';return}
- const response=await fetch(KIVAROA_SUPABASE_CONFIG.url+'/functions/v1/generate-food-plan',{method:'POST',headers:{'Content-Type':'application/json','apikey':KIVAROA_SUPABASE_CONFIG.publishableKey,'Authorization':'Bearer '+sessionData.session.access_token},body:JSON.stringify({goal:data.goal,weekly_budget:budget,servings,currency:'EUR',allergies:data.allergies.split(',').map(x=>x.trim()).filter(Boolean),preferences:data.notes.split(',').map(x=>x.trim()).filter(Boolean),equipment:data.appliances.split(',').map(x=>x.trim()).filter(Boolean)})});
- let result={};try{result=await response.json()}catch(e){}
- if(!response.ok){if(result.error==='insufficient_credits'){await refreshCredits();out.innerHTML='<div class="output">Na týždenný jedálniček potrebuješ 20 KC. Aktuálny zostatok: '+Number(result.balance??currentCredits)+' KC. Kredity môžeš doplniť v sekcii Kredity.</div>';return}out.innerHTML='<div class="output">Generovanie sa nepodarilo: '+String(result.message||result.error||('HTTP '+response.status)).replace(/</g,'&lt;')+'. Skontroluj konfiguráciu servera.</div>';return}
- const plan=result.plan?.content;
- if(!plan||!Array.isArray(plan.days)||!Array.isArray(plan.shopping_list)){out.innerHTML='<div class="output">Server vrátil neúplný jedálniček. Kredity si over v peňaženke a skús to znova.</div>';await refreshCredits();return}
- const safe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let markup='<div class="output"><strong>'+safe(plan.title)+'</strong><p>'+safe(plan.summary)+'</p><p><strong>Odhadovaný rozpočet:</strong> '+safe(plan.estimated_total_eur)+' €</p>';
- for(const day of plan.days){markup+='<h3>'+safe(day.day)+'</h3>';for(const meal of (day.meals||[])){markup+='<p><strong>'+safe(meal.name)+'</strong> · '+safe(meal.type)+' · '+safe(meal.estimated_cost_eur)+' €<br>Ingrediencie: '+(meal.ingredients||[]).map(safe).join(', ')+'<br>Postup: '+(meal.steps||[]).map(safe).join(' ')+'</p>'}}
- markup+='<h3>Nákupný zoznam</h3><ul>'+plan.shopping_list.map(x=>'<li>'+safe(x.item)+' — '+safe(x.quantity)+'</li>').join('')+'</ul><p>'+safe(plan.budget_notes)+'</p><p><strong>Upozornenia:</strong> '+(plan.safety_notes||[]).map(safe).join(' ')+'</p></div>';
- out.innerHTML=markup;
- await refreshCredits();
- window.workspaceFoodGeneratedPlan=result.plan;
- selectedFoodPlanId=result.plan.id;foodView='detail';
- if(window.workspaceRefreshPlans) await window.workspaceRefreshPlans();
-}
-function showAuth(){
- $('#modalEyebrow').textContent='KIVAROA ACCOUNT';$('#modalTitle').textContent=currentUser?'Tvoj účet':'Prihlásenie / registrácia';
- $('#modalBody').innerHTML=currentUser?'<p class="sub">Prihlásený účet: '+String(currentUser.email||'').replace(/[&<>"]/g,'')+'</p><button class="btn secondary" id="signOutBtn">Odhlásiť sa</button>':'<p class="sub">Vytvor účet alebo sa prihlás. Potvrdenie e-mailu môže byť vyžadované podľa nastavení Supabase.</p><form id="authForm" class="form-grid"><div class="field full"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required></div><div class="field full"><label for="authPassword">Heslo (min. 8 znakov)</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></div><div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" data-auth-mode="login">Prihlásiť sa</button><button class="btn secondary" type="button" id="signUpBtn">Vytvoriť účet</button></div><div class="full"><button type="button" id="forgotPasswordBtn" style="background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;text-decoration:underline">Zabudol som heslo</button></div></form><div id="authOutput"></div>';
- if(currentUser){$('#signOutBtn').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){toast('Odhlásenie sa nepodarilo');return}currentUser=null;syncAuth();$('#modal').style.display='none';toast('Odhlásený')}}
- else {
-  $('#authForm').onsubmit=async e=>{e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value;const {data,error}=await sb.auth.signInWithPassword({email,password});$('#authOutput').innerHTML='<div class="output">'+(error?String(error.message).replace(/</g,'&lt;'):'Prihlásenie úspešné.')+'</div>';if(!error){currentUser=data.user;syncAuth();setTimeout(()=>$('#modal').style.display='none',500)}};
-   $('#forgotPasswordBtn').onclick=async()=>{const email=$('#authEmail').value.trim();if(!email){$('#authOutput').innerHTML='<div class="output">Najprv zadaj svoj registračný e-mail.</div>';$('#authEmail').focus();return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname+'?password-reset=1'});$('#authOutput').innerHTML='<div class="output">'+(error?'E-mail na obnovu sa nepodarilo odoslať: '+String(error.message).replace(/</g,'&lt;'):'Ak účet s týmto e-mailom existuje, poslali sme ti odkaz na obnovu hesla. Skontroluj aj spam.')+'</div>'};
-  $('#signUpBtn').onclick=async()=>{const email=$('#authEmail').value.trim(),password=$('#authPassword').value;if(!email||password.length<8){$('#authOutput').innerHTML='<div class="output">Zadaj platný e-mail a heslo s minimálne 8 znakmi.</div>';return}const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:email.split('@')[0]}}});$('#authOutput').innerHTML='<div class="output">'+(error?String(error.message).replace(/</g,'&lt;'):(data.session?'Účet vytvorený a prihlásený.':'Účet vytvorený. Skontroluj e-mail a potvrď registráciu.'))+'</div>';if(data.session){currentUser=data.user;syncAuth()}};
- }
- $('#modal').style.display='flex';
-}
-async function refreshCredits(){
- const el=$('#creditBalance');
- if(!el)return;
- if(!currentUser||!sb){currentCredits=0;el.textContent='0 KC';return}
- const {data,error}=await sb.from('credit_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();
- if(error){el.textContent='KC —';return}
- currentCredits=Number(data?.balance??0);
- el.textContent=currentCredits+' KC';
-}
-function syncAuth(){const b=$('#authButton');if(b)b.textContent=currentUser?'Môj účet':'Prihlásiť sa';refreshCredits();}
-let deferredInstallPrompt=null;
-const installButton=$('#installAppBtn');
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-if(isStandalone){installButton.style.display='none'}
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installButton.style.display='inline-flex'});
-window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installButton.style.display='none';toast('KIVAROA bola nainštalovaná.')});
-installButton.addEventListener('click',async()=>{
- if(isStandalone){toast('KIVAROA už používaš ako aplikáciu.');return}
- if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice.outcome==='accepted')installButton.style.display='none';return}
- $('#modalEyebrow').textContent='KIVAROA APP';
- $('#modalTitle').textContent='Pridaj KIVAROA na plochu';
- const instructions=isIOS
- ? '<p><strong>iPhone / iPad – Safari</strong></p><p>1. Otvor KIVAROA v Safari.</p><p>2. Ťukni na <strong>Zdieľať</strong> (štvorec so šípkou).</p><p>3. Vyber <strong>Pridať na plochu</strong>.</p><p>4. Potvrď tlačidlom <strong>Pridať</strong>.</p>'
- : '<p><strong>Android – Google Chrome</strong></p><p>1. Otvor KIVAROA v Chrome.</p><p>2. Ťukni na menu <strong>⋮</strong> vpravo hore.</p><p>3. Vyber <strong>Nainštalovať aplikáciu</strong>. Ak túto možnosť nevidíš, vyber <strong>Pridať na plochu</strong>.</p><p>4. Potvrď inštaláciu.</p><p><strong>Samsung Internet:</strong> menu <strong>☰</strong> → <strong>Pridať stránku do</strong> → <strong>Domovská obrazovka</strong>.</p>';
- $('#modalBody').innerHTML='<p class="sub">KIVAROA je webová aplikácia, ktorú si môžeš pridať na domovskú obrazovku a spúšťať samostatne.</p><div class="output">'+instructions+'</div>';
- $('#modal').style.display='flex';
-});
-$('#authButton').addEventListener('click',()=>{if(!sb){toast('Supabase konfigurácia chýba');return}showAuth()});
-function showPasswordRecovery(){$('#modalEyebrow').textContent='KIVAROA ACCOUNT';$('#modalTitle').textContent='Nastav nové heslo';$('#modalBody').innerHTML='<p class="sub">Zadaj nové heslo pre svoj KIVAROA účet.</p><form id="recoveryForm" class="form-grid"><div class="field full"><label for="newPassword">Nové heslo</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field full"><label for="confirmPassword">Zopakuj nové heslo</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="full"><button class="btn" type="submit">Uložiť nové heslo</button></div></form><div id="recoveryOutput"></div>';$('#modal').style.display='flex';$('#recoveryForm').onsubmit=async e=>{e.preventDefault();const password=$('#newPassword').value,confirm=$('#confirmPassword').value;if(password.length<8){$('#recoveryOutput').innerHTML='<div class="output">Heslo musí mať aspoň 8 znakov.</div>';return}if(password!==confirm){$('#recoveryOutput').innerHTML='<div class="output">Heslá sa nezhodujú.</div>';return}const {error}=await sb.auth.updateUser({password});$('#recoveryOutput').innerHTML='<div class="output">'+(error?'Heslo sa nepodarilo zmeniť: '+String(error.message).replace(/</g,'&lt;'):'Heslo bolo úspešne zmenené. Teraz sa môžeš prihlásiť.')+'</div>';if(!error)setTimeout(()=>$('#modal').style.display='none',1200)}}
-if(sb){sb.auth.getSession().then(({data})=>{currentUser=data.session?.user??null;syncAuth()});sb.auth.onAuthStateChange((event,session)=>{currentUser=session?.user??null;syncAuth();if(event==='PASSWORD_RECOVERY')showPasswordRecovery()})}
-
-document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module)));$('#closeModal').onclick=()=>$('#modal').style.display='none';$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').style.display='none'});
-$('#askBtn').onclick=()=>{const q=$('#assistantPrompt').value.trim();if(!q){toast('Napíš, s čím potrebuješ pomôcť.');return}$('#modalEyebrow').textContent='KIVAROA AI';$('#modalTitle').textContent='Tvoje zadanie';$('#modalBody').innerHTML='<p class="sub">Toto je ukážka vstupu pre osobného asistenta. Skutočné AI odpovede pripojíme cez API v ďalšej fáze.</p><div class="output">'+q.replace(/</g,'&lt;')+'</div><p class="sub">KIVAROA bude vedieť pracovať s tvojimi uloženými preferenciami a prepájať jednotlivé moduly.</p>';$('#modal').style.display='flex'};
-
-async function startCreditCheckout(packId, button){
- if(!sb){toast('Platobný systém nie je nakonfigurovaný.');return}
- if(!currentUser){toast('Najprv sa prihlás alebo vytvor účet.');showAuth();return}
- const original=button.textContent;button.disabled=true;button.textContent='Pripravujem platbu…';
- try{
-  const {data,error}=await sb.functions.invoke('create-credit-checkout',{body:{pack_id:packId}});
-  if(error||!data?.checkout_url){const message=data?.error||error?.message||'checkout_unavailable';toast('Platbu sa nepodarilo pripraviť: '+String(message).slice(0,90));button.disabled=false;button.textContent=original;return}
-  window.location.assign(data.checkout_url);
- }catch(error){toast('Spojenie s platobnou bránou zlyhalo.');button.disabled=false;button.textContent=original}
-}
-document.querySelectorAll('[data-pack]').forEach(button=>button.addEventListener('click',()=>startCreditCheckout(button.dataset.pack,button)));
-const paymentState=new URLSearchParams(window.location.search).get('payment');
-if(paymentState==='success'){toast('Platba dokončená. Kredity sa pripíšu po potvrdení Stripe.');setTimeout(refreshCredits,2500);setTimeout(refreshCredits,6000)}
-if(paymentState==='cancelled'){toast('Platba bola zrušená. Kredity neboli odpočítané.')}
-if(paymentState){const cleanUrl=window.location.pathname+window.location.hash;window.history.replaceState({},document.title,cleanUrl)}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').style.display='none';if(e.key==='Enter'&&e.target.id==='assistantPrompt')$('#askBtn').click()});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline režim sa nepodarilo aktivovať.')))}
+const dramas=[
+{id:"contract",title:"Zmluva s diablom",genre:["Romance","Thriller"],runtime:28,episodes:5,tag:"NOVINKA",desc:"Jedna dohoda. Päť nocí. A tajomstvo, ktoré môže zničiť všetko.",cover:"linear-gradient(145deg,#4a1c35,#120e18 75%)",art:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"},
+{id:"last-heir",title:"Posledný dedič",genre:["Mafia","Mystery"],runtime:26,episodes:5,tag:"TOP 10",desc:"Po smrti otca sa vracia domov. Nikto mu však nepovedal pravdu.",cover:"linear-gradient(145deg,#253b4b,#11141d 78%)",art:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80"},
+{id:"revenge",title:"Hra o pomstu",genre:["Revenge","Thriller"],runtime:30,episodes:5,tag:"EXKLUZÍVNE",desc:"Zradili ju najbližší. Teraz pozná ich najväčšie tajomstvá.",cover:"linear-gradient(145deg,#5a2527,#151014 78%)",art:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80"},
+{id:"billionaire",title:"Jeho druhý život",genre:["Romance"],runtime:27,episodes:5,tag:"ROMANCE",desc:"Myslela si, že pozná muža, ktorého si vzala. Mýlila sa.",cover:"linear-gradient(145deg,#55402b,#151117 78%)",art:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80"},
+{id:"midnight",title:"Po polnoci",genre:["Mystery","Thriller"],runtime:25,episodes:5,tag:"MYSTERY",desc:"Každú noc dostáva správu od niekoho, kto už desať rokov nežije.",cover:"linear-gradient(145deg,#263a4a,#10131b 78%)",art:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80"},
+{id:"queen",title:"Kráľovná ulíc",genre:["Mafia","Revenge"],runtime:29,episodes:5,tag:"MAFIA",desc:"V meste, kde rozhoduje strach, sa rozhodla prestať utekať.",cover:"linear-gradient(145deg,#492c43,#151019 78%)",art:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"}
+];
+let sb=null,currentUser=null,activeGenre="Všetko",selectedDrama=null;
+if(window.supabase&&window.KIVAROA_SUPABASE_CONFIG?.url&&window.KIVAROA_SUPABASE_CONFIG?.publishableKey){sb=window.supabase.createClient(window.KIVAROA_SUPABASE_CONFIG.url,window.KIVAROA_SUPABASE_CONFIG.publishableKey)}
+const $=s=>document.querySelector(s);
+function toast(message){const el=$("#toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2800)}
+function openModal(eyebrow,title,content){$("#modalEyebrow").textContent=eyebrow;$("#modalTitle").textContent=title;$("#modalContent").innerHTML=content;$("#modalBack").style.display="flex"}
+function closeModal(){$("#modalBack").style.display="none"}
+function renderCards(){const rows=dramas.filter(d=>activeGenre==="Všetko"||d.genre.includes(activeGenre));$("#resultCount").textContent=rows.length+" príbehov";$("#dramaGrid").innerHTML=rows.map(d=>'<article class="drama-card"><div class="poster" style="background-image:linear-gradient(180deg,#0000 20%,#08070ce8),url('+d.art+')"><span class="poster-tag">'+d.tag+'</span><strong class="poster-title">'+d.title+'</strong></div><div class="card-body"><div class="card-meta"><span>'+d.genre.join(" · ")+'</span><span>'+d.runtime+' min</span></div><h3>'+d.title+'</h3><p>'+d.desc+'</p><div class="card-bottom"><span class="free-tag">EP. 1 ZADARMO</span><button class="btn" data-drama="'+d.id+'">Detail drámy</button></div></div></article>').join("");document.querySelectorAll("[data-drama]").forEach(b=>b.onclick=()=>showDrama(b.dataset.drama))}
+function showDrama(id){const d=dramas.find(x=>x.id===id);if(!d)return;selectedDrama=d;const eps=[1,2,3,4,5].map(n=>'<div class="episode"><div><strong>Epizóda '+n+'</strong><small>'+(n===1?"Zadarmo":"Približne "+Math.round(d.runtime/5)+" min")+'</small></div><button class="btn '+(n===1?"":"secondary")+' small" data-episode="'+n+'">'+(n===1?"Prehrať":"59 KC")+'</button></div>').join("");openModal("DRÁMA · "+d.genre.join(" / "),d.title,'<div class="detail-layout"><div class="detail-poster" style="background-image:linear-gradient(180deg,#0000,#09070c99),url('+d.art+')"></div><div><p class="muted">'+d.desc+'</p><p><strong>'+d.episodes+' epizód</strong> · '+d.runtime+' minút · 1. epizóda zadarmo</p><p class="muted">Odomkni celú drámu za 199 KC alebo jednotlivé platené epizódy za 59 KC.</p><button class="btn" id="unlockFull">Odomknúť celú drámu · 199 KC</button><div class="episode-list">'+eps+'</div></div></div><div class="notice">Ukážkový katalóg. Video súbory a bezpečné odomykanie sa doplnia pri backendovej integrácii.</div>');$("#unlockFull").onclick=()=>toast("Odomykanie bude aktivované po napojení kreditovej peňaženky.");document.querySelectorAll("[data-episode]").forEach(b=>b.onclick=()=>playEpisode(Number(b.dataset.episode),d))}
+function playEpisode(n,d){openModal("PREHRÁVAČ · EPIZÓDA "+n,d.title,'<div class="player"><div><div class="player-icon">▶</div><h2>Video bude čoskoro dostupné</h2><p>Toto je ukážka rozhrania prehrávača. Po pripojení video hostingu a nahratí licencovaného obsahu sa tu prehrá epizóda.</p></div></div><div class="episode-list">'+[1,2,3,4,5].map(i=>'<div class="episode"><div><strong>Epizóda '+i+'</strong><small>'+(i===1?"Zadarmo":i===n?"Vybraná epizóda":"Uzamknutá")+'</small></div><span class="muted">'+(i===1?"FREE":i===n?"TERAZ":"59 KC")+'</span></div>').join("")+'</div>')}
+function showAuth(){openModal("KIVAROA ACCOUNT","Prihlásenie alebo registrácia",'<p class="muted">Použi svoj existujúci KIVAROA účet.</p><form class="auth-form" id="authForm"><input id="authEmail" type="email" placeholder="E-mail" autocomplete="email" required><input id="authPassword" type="password" placeholder="Heslo" autocomplete="current-password" minlength="8" required><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" data-auth="signin">Prihlásiť sa</button><button class="btn secondary" type="button" id="signupBtn">Vytvoriť účet</button></div><p class="muted" id="authMessage"></p></form>');$("#authForm").onsubmit=async e=>{e.preventDefault();if(!sb){$("#authMessage").textContent="Supabase pripojenie nie je dostupné.";return}const email=$("#authEmail").value.trim(),password=$("#authPassword").value;const {data,error}=await sb.auth.signInWithPassword({email,password});$("#authMessage").textContent=error?"Prihlásenie sa nepodarilo: "+error.message:"Prihlásenie úspešné.";if(!error){currentUser=data.user;syncAccount();setTimeout(closeModal,500)}};$("#signupBtn").onclick=async()=>{if(!sb){$("#authMessage").textContent="Supabase pripojenie nie je dostupné.";return}const email=$("#authEmail").value.trim(),password=$("#authPassword").value;const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0]}}});$("#authMessage").textContent=error?"Registrácia sa nepodarila: "+error.message:"Účet bol vytvorený. Ak je vyžadované potvrdenie e-mailu, skontroluj svoju schránku."}}
+function syncAccount(){const b=$("#accountBtn");b.textContent=currentUser?(currentUser.email.split("@")[0]):"Prihlásiť sa";$("#wallet").textContent=currentUser?"◈ Kreditová peňaženka":"◈ Prihlás sa"}
+document.querySelectorAll("[data-genre]").forEach(b=>b.onclick=()=>{activeGenre=b.dataset.genre;document.querySelectorAll("[data-genre]").forEach(x=>x.classList.toggle("active",x===b));renderCards()});
+$("#accountBtn").onclick=()=>showAuth();$("#closeModal").onclick=closeModal;$("#modalBack").onclick=e=>{if(e.target===$("#modalBack"))closeModal()};$("#heroExplore").onclick=()=>$("#discover").scrollIntoView({behavior:"smooth"});$("#heroFeatured").onclick=()=>showDrama("contract");
+document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>toast("Členstvo "+b.dataset.plan.toUpperCase()+" bude aktivované po Stripe integrácii."));
+if(sb){sb.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;syncAccount()});sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;syncAccount()})}
+renderCards();syncAccount();
 </script>
-
-<script>
-(function(){
- const root=document.getElementById('workspaceContent');
- const modulesMeta=[
-  ['food','🥗','Food & Nutrition','Jedálničky, recepty, výživové ciele a nákupné zoznamy.'],
-  ['fitness','🏋️','Fitness','Uložiteľné tréningové šablóny podľa cieľa, skúseností a času.'],
-  ['shopping','🛍️','Smart Shopping','Porovnaj ponuky, cenu produktu a dopravu na jednom mieste.'],
-  ['finance','💳','Smart Finance','Mesačný rozpočet, výdavky a plán úspor v tomto zariadení.'],
-  ['goals','🎯','Smart Goals','Ciele, sporenie a sledovanie pokroku.'],
-  ['planner','🗓️','Daily Planner','Úlohy, priority a denný rozvrh.']
- ];
- let activePage='home',savedPlans=[],searchTerm='';
- let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('kivaroa-favorites')||'[]'))}catch(e){}
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const date=v=>{try{return new Date(v).toLocaleDateString('sk-SK',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
- const moduleName=k=>(modulesMeta.find(x=>x[0]===k)||[])[2]||k;
- function setPage(page){activePage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='food')foodView='overview';render()}
- function planMatches(p){return (String(p.title||'')+' '+String(p.module||'')).toLowerCase().includes(searchTerm)}
- function planCard(p){const fav=favorites.has(p.id);return '<article class="workspace-plan"><div class="workspace-icon">'+(p.module==='food'?'🥗':'🏋️')+'</div><div class="workspace-plan-main"><strong>'+esc(p.title)+'</strong><small>'+esc(moduleName(p.module))+' · '+date(p.created_at)+(p.status==='archived'?' · Archivované':'')+'</small></div><div class="workspace-plan-actions"><button data-open-plan="'+esc(p.id)+'">Otvoriť</button><button data-fav-plan="'+esc(p.id)+'">'+(fav?'♥':'♡')+'</button></div></article>'}
- function renderHome(){
-  const active=savedPlans.filter(p=>p.status==='active').length;
-  return '<div class="workspace-title"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Vitaj späť v KIVAROA.</h1><div class="workspace-muted">Tvoje každodenné plány, ciele a nástroje na jednom mieste.</div></div><button class="btn" data-page="explore">+ Nový plán</button></div>'+
-  '<div class="workspace-stat-row"><div class="workspace-stat"><span>Uložené plány</span><strong>'+savedPlans.length+'</strong></div><div class="workspace-stat"><span>Aktívne plány</span><strong>'+active+'</strong></div><div class="workspace-stat"><span>Kreditový zostatok</span><strong id="workspaceCreditValue">'+(currentUser?currentCredits:'—')+' KC</strong></div></div>'+
-  '<div class="workspace-title"><div><div class="eyebrow">QUICK ACCESS</div><h1 style="font-size:24px">Čo chceš dnes vyriešiť?</h1></div><span class="workspace-muted">Vyber si modul</span></div>'+
-  '<div class="workspace-grid">'+modulesMeta.map(m=>'<article class="workspace-card" data-visual="'+m[0]+'"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť modul →</button></div></article>').join('')+'</div>'+
-  '<div class="workspace-title"><div><div class="eyebrow">RECENT ACTIVITY</div><h1 style="font-size:24px">Nedávne plány</h1></div><button class="btn secondary small" data-page="plans">Zobraziť všetky</button></div>'+
-  '<div class="workspace-list">'+(savedPlans.slice(0,3).map(planCard).join('')||'<div class="workspace-empty">Zatiaľ nemáš uložené žiadne plány. Vytvor si prvý v niektorom z modulov.</div>')+'</div>';
- }
- function renderExplore(){
-  const found=modulesMeta.filter(m=>(m[2]+' '+m[3]).toLowerCase().includes(searchTerm));
-  return '<div class="workspace-title"><div><div class="eyebrow">DISCOVER</div><h1>Explore</h1><div class="workspace-muted">Vyber službu a vytvor si vlastný plán.</div></div></div><div class="workspace-grid">'+(found.map(m=>'<article class="workspace-card" data-visual="'+m[0]+'"><div class="workspace-icon">'+m[1]+'</div><h3>'+m[2]+'</h3><p>'+m[3]+'</p><div class="workspace-actions"><button class="primary" data-open-module="'+m[0]+'">Otvoriť →</button></div></article>').join('')||'<div class="workspace-empty">Nenašli sa žiadne moduly.</div>')+'</div>';
- }
- function renderPlans(mode){
-  let list=savedPlans.filter(p=>planMatches(p));
-  if(mode==='favorites')list=list.filter(p=>favorites.has(p.id));
-  if(mode==='plans')list=list.filter(p=>p.status!=='archived');
-  if(mode==='history')list=list.filter(p=>p.status==='archived');
-  return '<div class="workspace-title"><div><div class="eyebrow">'+(mode==='favorites'?'SAVED FOR LATER':mode==='history'?'YOUR ACTIVITY':'YOUR LIBRARY')+'</div><h1>'+(mode==='favorites'?'Obľúbené':mode==='history'?'História':'Moje plány')+'</h1><div class="workspace-muted">'+list.length+' položiek · Vyhľadávaj podľa názvu alebo modulu.</div></div></div><div class="workspace-list">'+(list.map(planCard).join('')||'<div class="workspace-empty">'+(currentUser?'Zatiaľ tu nič nie je. Po vytvorení plánu sa zobrazí v tvojej knižnici.':'Prihlás sa, aby si videl svoje uložené plány.')+'</div>')+'</div>';
- }
- function renderCredits(){
-  return '<div class="workspace-title"><div><div class="eyebrow">KIVAROA CREDITS</div><h1>Kreditová peňaženka</h1><div class="workspace-muted">Platíš iba za konkrétne AI výstupy. Bez predplatného.</div></div></div><div class="workspace-stat-row"><div class="workspace-stat"><span>Aktuálny zostatok</span><strong>'+currentCredits+' KC</strong></div><div class="workspace-stat"><span>Uvítací bonus</span><strong>20 KC</strong></div><div class="workspace-stat"><span>Predplatné</span><strong>Žiadne</strong></div></div><div class="workspace-grid">'+[['starter','Starter','80 KC','5,99 €'],['standard','Standard','220 KC','12,99 €'],['premium','Premium','500 KC','24,99 €'],['ultimate','Ultimate','1 100 KC','49,99 €']].map(p=>'<article class="workspace-card"><div class="eyebrow">'+p[1]+'</div><h3>'+p[2]+'</h3><div class="workspace-kpi">'+p[3]+'</div><p>Jednorazové dobitie kreditov.</p><div class="workspace-actions"><button class="primary" data-buy-pack="'+p[0]+'">Kúpiť kredity</button></div></article>').join('')+'</div>';
- }
- 
- let foodView='overview',selectedFoodPlanId=null,selectedFoodDay=0;
- let checkedShopping={};try{checkedShopping=JSON.parse(localStorage.getItem('kivaroa-food-shopping')||'{}')}catch(e){}
- function foodPlans(){return savedPlans.filter(p=>p.module==='food')}
- function activeFoodPlan(){return foodPlans().find(p=>p.id===selectedFoodPlanId)||foodPlans()[0]||null}
- function setFoodView(view){foodView=view;selectedFoodPlanId=selectedFoodPlanId||foodPlans()[0]?.id||null;render()}
- function foodNav(){return '<div class="food-nav">'+[['overview','Prehľad'],['generate','Nový jedálniček'],['plans','Moje jedálničky'],['shopping','Nákupný zoznam']].map(x=>'<button class="'+(foodView===x[0]?'active':'')+'" data-food-view="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'}
- function foodHeader(){return '<div class="workspace-title"><div><div class="eyebrow">KIVAROA / FOOD & NUTRITION</div><h1>Jedlo pod kontrolou.</h1><div class="workspace-muted">Jedálničky, recepty a nákupy prepojené v jednom priestore.</div></div><button class="btn" data-food-view="generate">+ Vytvoriť jedálniček</button></div>'+foodNav()}
- function renderFoodOverview(){
-  const plans=foodPlans(),latest=plans[0],content=latest?.content||{};
-  return foodHeader()+'<div class="workspace-stat-row"><div class="workspace-stat"><span>Uložené jedálničky</span><strong>'+plans.length+'</strong></div><div class="workspace-stat"><span>Posledný plán</span><strong style="font-size:17px">'+(latest?esc(date(latest.created_at)):'—')+'</strong></div><div class="workspace-stat"><span>Odhadovaný rozpočet</span><strong style="font-size:20px">'+(content.estimated_total_eur!=null?esc(content.estimated_total_eur)+' €':'—')+'</strong></div></div>'+
-  '<div class="workspace-title"><div><div class="eyebrow">GET STARTED</div><h1 style="font-size:24px">Čo potrebuješ?</h1></div></div><div class="workspace-grid">'+
-  '<article class="workspace-card" data-visual="food"><div class="workspace-icon">✨</div><h3>Vygenerovať jedálniček</h3><p>Vytvor 7-dňový plán podľa cieľa, rozpočtu, porcií a preferencií.</p><div class="workspace-actions"><button class="primary" data-food-view="generate">Spustiť generátor →</button></div></article>'+
-  '<article class="workspace-card" data-visual="food"><div class="workspace-icon">📚</div><h3>Moje jedálničky</h3><p>Vráť sa k uloženým plánom a receptom, ktoré už máš vytvorené.</p><div class="workspace-actions"><button data-food-view="plans">Otvoriť knižnicu →</button></div></article>'+
-  '<article class="workspace-card" data-visual="shopping"><div class="workspace-icon">🛒</div><h3>Nákupný zoznam</h3><p>Všetky ingrediencie z vybraného jedálnička na jednom mieste.</p><div class="workspace-actions"><button data-food-view="shopping">Otvoriť zoznam →</button></div></article></div>'+
-  '<div class="workspace-title"><div><div class="eyebrow">LATEST PLAN</div><h1 style="font-size:24px">Naposledy vytvorené</h1></div><button class="btn secondary small" data-food-view="plans">Všetky plány</button></div>'+
-  (latest?foodPlanCard(latest):'<div class="workspace-empty">Zatiaľ nemáš jedálniček. Vytvor prvý plán a nájdeš ho tu uložený aj nabudúce.</div>');
- }
- function foodPlanCard(p){const c=p.content||{};return '<article class="workspace-card"><div class="eyebrow">7-DŇOVÝ JEDÁLNIČEK</div><h3>'+esc(p.title)+'</h3><p>'+esc(c.summary||'Uložený jedálniček')+'</p><div class="workspace-muted">'+date(p.created_at)+' · '+(c.estimated_total_eur!=null?esc(c.estimated_total_eur)+' € odhad':'Rozpočet neuvedený')+'</div><div class="workspace-actions"><button class="primary" data-food-plan="'+esc(p.id)+'">Otvoriť plán →</button><button data-food-shop="'+esc(p.id)+'">Nákupný zoznam</button></div></article>'}
- function renderFoodGenerator(){
-  return foodHeader()+'<div class="food-layout"><section class="workspace-card food-form-card"><div class="eyebrow">PERSONALIZED MEAL PLAN</div><h2>Vytvor si týždenný jedálniček</h2><p>AI pripraví 7 dní jedál a spoločný nákupný zoznam. Cena generovania je 20 KC.</p><form id="foodWorkspaceForm" class="food-form"><div class="food-fields"><div class="field"><label for="f_goal">Tvoj cieľ</label><select id="f_goal"><option>Naberanie</option><option>Chudnutie</option><option>Udržiavanie</option></select></div><div class="field"><label for="f_budget">Týždenný rozpočet (€)</label><input id="f_budget" type="number" min="10" max="1000" value="60" required></div><div class="field"><label for="f_servings">Počet porcií</label><input id="f_servings" type="number" min="1" max="12" value="1" required></div><div class="field"><label for="f_appliances">Kuchynské vybavenie</label><input id="f_appliances" value="Sporák, rúra, air fryer"></div><div class="field food-wide"><label for="f_allergies">Alergie a intolerancie</label><input id="f_allergies" placeholder="Napr. arašidy, laktóza"></div><div class="field food-wide"><label for="f_notes">Preferencie a obmedzenia</label><textarea id="f_notes" placeholder="Napr. vysoký obsah bielkovín, bez bravčového mäsa…"></textarea></div></div><div class="food-form-footer"><span class="workspace-muted">Cena: <strong>20 KC</strong> · Uloží sa do tvojich plánov</span><button class="btn" type="submit">Vygenerovať jedálniček · 20 KC</button></div></form><div id="moduleOutput"></div></section><aside class="workspace-card food-side"><div class="workspace-icon">🥑</div><h3>Ako to funguje</h3><ol><li>Nastavíš cieľ a rozpočet.</li><li>AI pripraví 7 dní jedál.</li><li>Dostaneš recepty aj nákupný zoznam.</li><li>Plán sa automaticky uloží do knižnice.</li></ol><div class="food-note">Ceny potravín sú orientačné odhady, nie živé ceny obchodov. Pri alergiách vždy kontroluj etikety a možné krížové kontaminácie.</div></aside></div>';
- }
- function renderFoodPlans(){
-  const plans=foodPlans();
-  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">YOUR MEAL LIBRARY</div><h1 style="font-size:27px">Moje jedálničky</h1><div class="workspace-muted">Všetky tvoje uložené týždenné plány.</div></div></div><div class="workspace-grid">'+(plans.map(foodPlanCard).join('')||'<div class="workspace-empty">Zatiaľ nemáš uložený žiadny jedálniček.</div>')+'</div>';
- }
- function renderFoodPlanDetail(p){
-  const c=p.content||{},days=c.days||[],day=days[Math.min(selectedFoodDay,Math.max(0,days.length-1))],meals=day?.meals||[];
-  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">SAVED MEAL PLAN</div><h1 style="font-size:27px">'+esc(p.title)+'</h1><div class="workspace-muted">'+esc(c.summary||'')+'</div></div><button class="btn secondary small" data-food-view="plans">← Všetky plány</button></div>'+
-  '<div class="workspace-stat-row"><div class="workspace-stat"><span>Odhadovaný rozpočet</span><strong>'+esc(c.estimated_total_eur??'—')+' €</strong></div><div class="workspace-stat"><span>Počet dní</span><strong>'+days.length+'</strong></div><div class="workspace-stat"><span>Vytvorené</span><strong style="font-size:16px">'+date(p.created_at)+'</strong></div></div>'+
-  '<div class="food-day-tabs">'+days.map((d,i)=>'<button class="'+(i===selectedFoodDay?'active':'')+'" data-food-day="'+i+'">'+esc(d.day||('Deň '+(i+1)))+'</button>').join('')+'</div>'+
-  '<div class="food-meal-grid">'+meals.map(m=>'<article class="workspace-card food-meal"><div class="eyebrow">'+esc(m.type||'JEDLO')+'</div><h3>'+esc(m.name)+'</h3><div class="workspace-muted">Odhad na jedlo: '+esc(m.estimated_cost_eur??'—')+' €</div><h4>Ingrediencie</h4><ul>'+((m.ingredients||[]).map(x=>'<li>'+esc(x)+'</li>').join(''))+'</ul><h4>Postup</h4><ol>'+((m.steps||[]).map(x=>'<li>'+esc(x)+'</li>').join(''))+'</ol></article>').join('')+'</div>'+
-  '<div class="workspace-card food-budget"><h3>Poznámky k rozpočtu</h3><p>'+esc(c.budget_notes||'Odhady cien sa môžu líšiť podľa obchodu a lokality.')+'</p>'+(c.safety_notes||[]).map(x=>'<p class="workspace-muted">ⓘ '+esc(x)+'</p>').join('')+'</div>';
- }
- function renderFoodShopping(){
-  const p=activeFoodPlan(),items=Array.isArray(p?.content?.shopping_list)?p.content.shopping_list:[],key=p?.id||'none',done=checkedShopping[key]||[];
-  return foodHeader()+'<div class="workspace-title"><div><div class="eyebrow">SHOPPING LIST</div><h1 style="font-size:27px">Nákupný zoznam</h1><div class="workspace-muted">Odškrtávaj položky priamo pri nákupe.</div></div></div>'+
-  (p?'<div class="workspace-card"><div class="field"><label for="foodShoppingPlan">Jedálniček</label><select id="foodShoppingPlan">'+foodPlans().map(x=>'<option value="'+esc(x.id)+'" '+(x.id===p.id?'selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select></div><div class="goal-row" style="margin-top:14px"><strong>'+items.length+' položiek</strong><span class="workspace-muted">'+done.length+' / '+items.length+' vybavených</span></div><div class="progress"><span style="width:'+(items.length?Math.round(done.length/items.length*100):0)+'%"></span></div><div class="food-shopping-items">'+items.map((x,i)=>'<label class="food-shopping-item"><input type="checkbox" data-shop-check="'+i+'" '+(done.includes(i)?'checked':'')+'><span><strong>'+esc(x.item)+'</strong><small>'+esc(x.quantity)+' · '+esc(x.category)+'</small></span></label>').join('')+'</div><div class="workspace-actions"><button id="foodResetShopping">Resetovať zoznam</button><button class="primary" id="foodCopyShopping">Kopírovať zoznam</button></div></div>':'<div class="workspace-empty">Najprv vytvor alebo vyber jedálniček. Nákupný zoznam sa vytvorí automaticky.</div>');
- }
- function renderFood(){
-  if(foodView==='generate')root.innerHTML=renderFoodGenerator();
-  else if(foodView==='plans')root.innerHTML=renderFoodPlans();
-  else if(foodView==='detail'){const p=activeFoodPlan();root.innerHTML=p?renderFoodPlanDetail(p):renderFoodPlans()}
-  else if(foodView==='shopping')root.innerHTML=renderFoodShopping();
-  else root.innerHTML=renderFoodOverview();
-  bindFood();
- }
- function bindFood(){
-  root.querySelectorAll('[data-food-view]').forEach(b=>b.addEventListener('click',()=>setFoodView(b.dataset.foodView)));
-  root.querySelectorAll('[data-food-plan]').forEach(b=>b.addEventListener('click',()=>{selectedFoodPlanId=b.dataset.foodPlan;selectedFoodDay=0;setFoodView('detail')}));
-  root.querySelectorAll('[data-food-shop]').forEach(b=>b.addEventListener('click',()=>{selectedFoodPlanId=b.dataset.foodShop;setFoodView('shopping')}));
-  root.querySelectorAll('[data-food-day]').forEach(b=>b.addEventListener('click',()=>{selectedFoodDay=Number(b.dataset.foodDay);renderFood()}));
-  const form=document.getElementById('foodWorkspaceForm');
-  if(form)form.addEventListener('submit',e=>{e.preventDefault();generateFoodPlan({goal:document.getElementById('f_goal').value,budget:document.getElementById('f_budget').value,servings:document.getElementById('f_servings').value,appliances:document.getElementById('f_appliances').value,allergies:document.getElementById('f_allergies').value,notes:document.getElementById('f_notes').value})});
-  const select=document.getElementById('foodShoppingPlan');if(select)select.addEventListener('change',()=>{selectedFoodPlanId=select.value;renderFood()});
-  root.querySelectorAll('[data-shop-check]').forEach(el=>el.addEventListener('change',()=>{const p=activeFoodPlan(),key=p.id,done=checkedShopping[key]||[];checkedShopping[key]=el.checked?[...new Set([...done,Number(el.dataset.shopCheck)])]:done.filter(i=>i!==Number(el.dataset.shopCheck));localStorage.setItem('kivaroa-food-shopping',JSON.stringify(checkedShopping));renderFood()}));
-  const reset=document.getElementById('foodResetShopping');if(reset)reset.onclick=()=>{const p=activeFoodPlan();checkedShopping[p.id]=[];localStorage.setItem('kivaroa-food-shopping',JSON.stringify(checkedShopping));renderFood()};
-  const copy=document.getElementById('foodCopyShopping');if(copy)copy.onclick=()=>{const p=activeFoodPlan(),items=p.content.shopping_list||[];const t=items.map(x=>'[ ] '+x.item+' — '+x.quantity).join('\n');navigator.clipboard?.writeText(t).then(()=>toast('Nákupný zoznam skopírovaný')).catch(()=>toast('Kopírovanie sa nepodarilo'))};
- }
- function render(){
-  document.body.classList.add('workspace-ready');
-  document.querySelectorAll('#workspaceTabs [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===activePage));
-  if(activePage==='home')root.innerHTML=renderHome();
-  else if(activePage==='explore')root.innerHTML=renderExplore();
-  else if(activePage==='plans'||activePage==='favorites'||activePage==='history')root.innerHTML=renderPlans(activePage);
-  else if(activePage==='credits')root.innerHTML=renderCredits();
-  else if(activePage==='food')renderFood();
-  bindDynamic();
- }
- async function loadPlans(){
-  if(!sb||!currentUser){savedPlans=[];render();return}
-  const {data,error}=await sb.from('plans').select('id,module,title,input,content,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
-  if(error){toast('Plány sa nepodarilo načítať. Skontroluj pripojenie.');savedPlans=[]}
-  else savedPlans=data||[];
-  render();
- }
- function openPlan(id){
-  const p=savedPlans.find(x=>x.id===id);if(!p)return;
-  const content=p.content||{};
-  $('#modalEyebrow').textContent='KIVAROA / '+String(p.module).toUpperCase();
-  $('#modalTitle').textContent=p.title;
-  let html='<div class="output"><p>'+esc(content.summary||'Uložený plán')+'</p>';
-  if(Array.isArray(content.days)){for(const day of content.days){html+='<h3>'+esc(day.day)+'</h3>';for(const meal of (day.meals||[])){html+='<p><strong>'+esc(meal.name)+'</strong> · '+esc(meal.type||'')+'<br>'+esc((meal.ingredients||[]).join(', '))+'</p>'}for(const exercise of (day.exercises||[])){html+='<p><strong>'+esc(exercise.name)+'</strong> · '+esc(exercise.sets_reps)+'</p>'}}}
-  else html+='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(content,null,2))+'</pre>';
-  if(Array.isArray(content.notes)&&content.notes.length){html+='<h3>Poznámky</h3><ul>'+content.notes.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul>'}
-  html+='</div><div class="workspace-actions"><button id="archivePlanBtn">'+(p.status==='archived'?'Obnoviť plán':'Archivovať plán')+'</button><button id="favoritePlanBtn">'+(favorites.has(p.id)?'Odobrať z obľúbených':'Pridať medzi obľúbené')+'</button></div>';
-  $('#modalBody').innerHTML=html;$('#modal').style.display='flex';
-  $('#favoritePlanBtn').onclick=()=>toggleFavorite(id);
-  $('#archivePlanBtn').onclick=async()=>{if(!sb||!currentUser)return;const next=p.status==='archived'?'active':'archived';const {error}=await sb.from('plans').update({status:next}).eq('id',id).eq('user_id',currentUser.id);if(error){toast('Zmenu sa nepodarilo uložiť');return}$('#modal').style.display='none';await loadPlans();toast(next==='archived'?'Plán archivovaný':'Plán obnovený')};
- }
- function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('kivaroa-favorites',JSON.stringify([...favorites]))}catch(e){}render()}
- function bindDynamic(){
-  root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-  root.querySelectorAll('[data-open-module]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.openModule==='food'){setPage('food');setFoodView('overview')}else openModule(b.dataset.openModule)}));
-  root.querySelectorAll('[data-open-plan]').forEach(b=>b.addEventListener('click',()=>openPlan(b.dataset.openPlan)));
-  root.querySelectorAll('[data-fav-plan]').forEach(b=>b.addEventListener('click',()=>toggleFavorite(b.dataset.favPlan)));
-  root.querySelectorAll('[data-buy-pack]').forEach(b=>b.addEventListener('click',()=>startCreditCheckout(b.dataset.buyPack,b)));
- }
- document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();setPage(b.dataset.page)}));
- document.getElementById('workspaceSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();if(activePage==='home'||activePage==='explore')setPage('explore');else render()});
- window.workspaceRefreshPlans=loadPlans;
- window.workspaceSetPage=setPage;
- window.workspaceOpenFoodPlan=(id)=>{selectedFoodPlanId=id;selectedFoodDay=0;setFoodView('detail')};
- if(sb){sb.auth.onAuthStateChange(()=>{setTimeout(loadPlans,250)});}
- const previousRefresh=refreshCredits;
- refreshCredits=async function(){await previousRefresh();if(activePage==='home'||activePage==='credits')render()};
- loadPlans();
-})();
-</script>
-<script src="./app-enhancements.js"></script>
 </body></html>
