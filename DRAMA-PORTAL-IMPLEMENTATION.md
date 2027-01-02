@@ -1,57 +1,94 @@
-# KIVAROA Drama — implementation notes
+# KIVAROA — drama and audio platform implementation
 
-## Implemented on the development branch
-- Responsive streaming portal UI with genre filters, drama detail, five-episode presentation and existing Supabase Auth.
-- Credit pack buttons call the server-side `create-drama-credit-checkout` Edge Function and redirect to Stripe Checkout.
-- Signed-in users see the drama wallet balance when the database migration is installed.
-- Published drama records are loaded from Supabase; sample cards remain as a fallback until the first catalogue is published.
-- Server-side SQL operations for credit purchase allocation and episode/full-drama unlocks are atomic and restricted to `service_role`.
-- Edge Function source added for signature-verified Stripe credit webhook and authenticated content unlock.
-- Existing production branch remains untouched. Changes are in `feat/ai-drama-streaming-portal` / PR #10.
+## Product rules
 
-## Product rules encoded
-- Episode 1 is free.
-- Paid episode: 59 KC.
-- Full drama: 199 KC.
-- Credit packs: 300 KC / €3.49; 700 KC / €6.99; 1,500 KC / €13.99; 3,500 KC / €29.99.
-- Memberships remain separate from credit balances.
+### Short dramas
+- Each drama has 10 episodes.
+- Episodes 1 and 2 are free.
+- One paid episode costs 35 KC.
+- Full-drama unlock costs 249 KC.
+- Unlocked entitlements are permanent on the user's account.
 
-## Supabase migration order
-1. `202612280001_drama_catalog.sql`
-2. `202612280002_drama_atomic_operations.sql`
+### Audio stories
+- One complete audio story costs 120 KC (approximately €1.60 at the current 300 KC / €3.99 pack rate).
+- Audio and video use the same `drama_credit_wallets` wallet.
+- A user pays once per audio story; repeat unlock attempts do not charge again.
+- Audio is stored in the private Supabase Storage bucket `kivaroa-audio`.
+- Playback URLs are signed for 30 minutes and issued only after checking the user's entitlement.
 
-Both migrations are committed but **not applied**. Apply them to a staging project first, inspect RLS and function privileges, and run tests before production. Existing legacy credit tables and functions are intentionally not modified.
+### Audience and localization
+- Target market: Czechia and Slovakia.
+- Spoken audio/dubbing: Czech.
+- Subtitles: Czech and Slovak where applicable.
 
-## Edge Functions added (source only; not deployed)
-- `create-drama-credit-checkout`: validates the authenticated Supabase user and creates Stripe Checkout using a server-side allowlist of pack IDs and prices.
-- `drama-credit-webhook`: verifies Stripe signatures and mode, validates paid session metadata and allocates credits through an idempotent database RPC.
-- `unlock-drama-content`: authenticates the user and calls the atomic server-side episode/full-drama unlock RPC.
+## Current implementation
 
-Required environment variables are the existing Supabase/Stripe values:
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
-- `STRIPE_EXPECT_LIVEMODE` (explicitly `true` for live or `false` for test)
-- `ALLOWED_ORIGIN` (recommended; exact deployed site origin)
-- `APP_BASE_URL` for the checkout function
+### Frontend
+- Responsive portal and drama catalogue in `index.html`.
+- Published drama catalogue loads from Supabase; sample cards remain as a fallback until published records exist.
+- Drama detail supports episode and full-drama unlock calls.
+- Drama playback requests a short-lived Cloudflare Stream URL.
+- Audio catalogue loads published audio stories.
+- Audio cards show the user's ownership state and call the audio unlock endpoint.
+- Owned audio stories request a short-lived signed URL and play through the native HTML audio player.
+- Shared wallet balance is refreshed after successful unlocks.
 
-The Stripe webhook endpoint must subscribe to `checkout.session.completed`. Do not point the live webhook at the new function until the matching database migration is applied and test-mode purchases have passed.
+### Database (staging)
+- `dramas`, `drama_episodes`, `drama_media_assets`.
+- `drama_credit_wallets`, `drama_credit_transactions`, `drama_unlocks`, `drama_memberships`.
+- `audio_stories`, `audio_media_assets`, `audio_story_unlocks`.
+- Private Storage bucket: `kivaroa-audio`.
+- Audio asset metadata is private; browser roles cannot read provider asset keys.
+- Credit and unlock operations are server-side and idempotent.
 
-## Not connected / requires external assets or credentials
-- Video hosting and signed playback. No video provider, account ID, API token, or actual licensed video assets were supplied. No episode unlock is exposed as a working purchase in the UI until playback is ready.
-- Recurring Plus/Premium/VIP Stripe subscriptions and cancellation/renewal synchronization.
-- Ad serving, consent controls, frequency caps and ad measurement.
-- Admin-only content management, upload pipeline and moderation.
-- Production deploy and merge.
+### Deployed Edge Functions (staging)
+- `create-drama-credit-checkout`
+- `drama-credit-webhook`
+- `unlock-drama-content`
+- `get-drama-playback`
+- `unlock-audio-story`
+- `get-audio-playback`
 
-## Security / release checklist
-- Never put Stripe secret, Supabase service-role key, video API token or signed playback secret in frontend code.
-- Confirm RLS denies cross-user wallet, transaction, unlock and membership reads.
-- Test duplicate Stripe webhook delivery and replay protection.
-- Test partial/full refunds, disputes and membership lifecycle before enabling billing.
-- Test concurrent unlock requests and insufficient balance.
-- Verify that unpublished dramas and media asset identifiers are not exposed.
-- Use only original/licensed drama artwork, audio and video.
-- Do not merge PR #10 or deploy production before staging acceptance.
+## Current verified status
+
+- Staging database changes for audio catalogue, unlocks and private storage are applied.
+- The private audio bucket exists with a 250 MiB file limit and audio MIME allowlist.
+- Audio unlock and signed playback Edge Functions are active with JWT verification.
+- Audio unlock database operation was tested transactionally: first unlock debited 120 KC; repeat unlock debited 0 KC; exactly one entitlement row existed. The test transaction was rolled back.
+- Frontend source is connected to both audio and drama unlock/playback endpoints.
+- Production Supabase project has not been changed.
+
+## Not yet complete
+
+- No audio stories are published and no audio files have been uploaded.
+- No drama or episode is published; no video assets are ready.
+- Stripe checkout/webhook has not passed a full test-mode purchase round trip.
+- Membership subscription lifecycle and ad delivery are not implemented.
+- Admin content-management and media-upload interface is not implemented.
+- Auth leaked-password protection remains disabled in staging.
+- Static frontend deployment status after the latest GitHub commits has not been confirmed.
+
+## Required media workflow
+
+For an audio story:
+1. Create a draft row in `audio_stories` with `price_credits = 120`.
+2. Upload the licensed audio file to the private `kivaroa-audio` bucket.
+3. Insert the matching row in `audio_media_assets` with `provider = 'supabase_storage'`, the object path in `provider_asset_key`, and `playback_status = 'ready'`.
+4. Publish the story by setting `status = 'published'` and `published_at = now()`.
+5. Test unlock and playback using a staging test account.
+
+For a drama:
+1. Complete all 10 episode records and confirm episode 1–2 are free.
+2. Upload video assets to Cloudflare Stream.
+3. Link each episode to its private asset record and mark playback ready.
+4. Publish episodes and drama only after media QA.
+5. Test free playback, single-episode unlock, full-drama unlock and concurrent requests.
+
+## Release gates
+
+- Complete Stripe test-mode checkout, webhook signature, duplicate delivery and refund tests.
+- Test cross-user isolation for wallets, transactions, unlocks and media metadata.
+- Test private audio and video playback expiry and unauthorized access.
+- Enable leaked-password protection.
+- Confirm the frontend deployment points to staging until production acceptance.
+- Do not activate or modify production before staging acceptance.
