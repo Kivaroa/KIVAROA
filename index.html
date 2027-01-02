@@ -92,12 +92,80 @@ footer{gap:8px;line-height:1.8;padding-bottom:90px}
 .detail{grid-template-columns:100px 1fr;gap:12px}.detail-art{min-height:160px}.modal{padding:14px}
 }
 
+
+/* KIVAROA premium streaming layout */
+:root{--max:1160px;--red:#bd3451;--red2:#ee7189}
+html{scroll-padding-top:82px}
+body{background:radial-gradient(ellipse at 80% 8%,#21111a 0,transparent 28%),#08080a}
+.wrap{width:min(var(--max),calc(100% - 72px))}
+header{height:72px;background:rgba(8,8,10,.9);border-bottom:1px solid #ffffff12}
+.top{gap:28px}.logo{font-size:21px;letter-spacing:.2em}.links{gap:27px;font-size:10px;letter-spacing:.13em}
+.account-btn{background:#eee8eb;color:#171015;border-color:#eee8eb}
+.hero{min-height:510px;border-bottom:1px solid #ffffff12}
+.hero-inner{padding:80px 0 64px;max-width:640px}
+.hero h1{font-size:clamp(54px,6.8vw,82px);letter-spacing:-.045em}
+.hero p{font-size:14px;max-width:430px}
+.hero-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:9px;letter-spacing:.13em}
+main{padding-bottom:100px}
+.section{padding:66px 0 6px;scroll-margin-top:85px}
+.section-head{align-items:end;margin-bottom:25px}
+.section h2{font-size:35px;letter-spacing:-.025em}
+.sub{font-size:12px;line-height:1.7;max-width:610px}
+.count-pill{padding:8px 12px;border:1px solid #383039;border-radius:30px;background:#141116;color:#c7bdc5;font-size:10px;white-space:nowrap}
+#audio{padding-top:48px}
+#audio .section-head{padding-bottom:18px;border-bottom:1px solid #29232b}
+.audio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.audio-card{min-height:165px;align-items:stretch;padding:15px;gap:16px;border:1px solid #302b32;border-radius:11px;background:linear-gradient(130deg,#18151b,#101014 78%);transition:transform .22s,border-color .22s,box-shadow .22s}
+.audio-card:hover{transform:translateY(-3px);border-color:#744052;box-shadow:0 12px 35px #0005}
+.audio-cover{width:112px;height:auto;min-height:132px;flex:0 0 112px;align-self:stretch;border-radius:7px;background-color:#25131d;background-position:center;background-size:cover;display:grid;place-items:center;overflow:hidden}
+.audio-cover span{font-size:28px;color:#f5dbe2;text-shadow:0 2px 12px #000}
+.audio-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.audio-label{color:#e77b91;font-size:8px;font-weight:800;letter-spacing:.2em;margin-bottom:7px}
+.audio-copy h3{font-size:21px;line-height:1.15;margin:0 0 7px}
+.audio-copy p{font-size:11px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.audio-meta{font-size:9px;letter-spacing:.09em;color:#d9b77f;margin-top:10px}
+.audio-action{margin-top:12px;padding:10px 14px}
+.audio-empty{grid-column:1/-1;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px;border:1px solid #332a32;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#57243a44,transparent 60%),linear-gradient(145deg,#151116,#0d0d10);text-align:center}
+.empty-icon{width:48px;height:48px;border:1px solid #704052;border-radius:50%;display:grid;place-items:center;color:#ee8298;font-size:22px;margin-bottom:15px;background:#2b1420}
+.audio-empty strong{font:700 23px 'Playfair Display',serif;color:#f5edf0}
+.audio-empty p{max-width:420px;color:#a9a0a9;font-size:11px;line-height:1.8;margin:9px 0 14px}
+.empty-note{color:#e17b91;font-size:8px;font-weight:800;letter-spacing:.2em}
+.fine{font-size:10px;line-height:1.8;color:#89818b}
+.coming-soon{min-height:300px;border-radius:12px;border-color:#3a2b34}
+.coming-soon strong{font-size:clamp(38px,6vw,64px);letter-spacing:.14em}
+.feature{margin:72px 0 10px;min-height:265px;padding:42px 50px;border-radius:12px}
+.feature h2{font-size:40px;line-height:1.08}
+.plans{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan{border-radius:10px;padding:23px 20px;min-height:275px}
+.plan ul{font-size:10px;line-height:1.6;gap:10px}
+.packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pack{border-radius:10px;padding:20px}.pack .btn{width:100%}
+footer{padding:35px 0 45px;border-top:1px solid #ffffff12}
+.mobile{background:rgba(12,10,14,.94);backdrop-filter:blur(18px);border-color:#ffffff17}
+.modal{border-radius:12px;box-shadow:0 24px 90px #000b}
+@media(max-width:900px){.wrap{width:calc(100% - 42px)}.hero{min-height:470px}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.audio-grid{grid-template-columns:1fr 1fr}.audio-cover{width:88px;flex-basis:88px}}
+@media(max-width:620px){
+.wrap{width:calc(100% - 32px)}header{height:60px}.top{gap:8px}.logo{font-size:17px}.right{gap:6px}.balance{font-size:8px;padding:7px 8px}.right .btn{font-size:8px;padding:9px 10px}
+.hero{min-height:460px}.hero-inner{padding:58px 0 40px}.hero h1{font-size:48px;line-height:1.02}.hero p{font-size:12px;max-width:340px}.hero-meta{font-size:7px;gap:7px;line-height:1.8}
+.section{padding-top:46px}.section h2{font-size:29px}.section-head{align-items:flex-start;gap:10px}.sub{font-size:11px}
+#audio{padding-top:39px}#audio .section-head{padding-bottom:15px}
+.audio-grid{grid-template-columns:1fr;gap:11px}.audio-card{min-height:132px;padding:12px;gap:12px}.audio-cover{width:82px;min-height:108px;flex-basis:82px}.audio-copy h3{font-size:18px}.audio-copy p{font-size:10px}.audio-meta{font-size:8px;line-height:1.6}.audio-action{font-size:8px;padding:9px 11px}
+.audio-empty{min-height:215px;padding:26px 18px}.audio-empty strong{font-size:20px}.audio-empty p{font-size:10px}
+.count-pill{font-size:8px;padding:7px 9px}
+.coming-soon{min-height:235px;padding:28px 14px}.coming-soon strong{font-size:34px}
+.feature{margin-top:48px;padding:27px 22px;min-height:220px}.feature h2{font-size:31px}
+.plans,.packs{grid-template-columns:1fr 1fr;gap:9px}.plan{min-height:265px;padding:15px 12px}.plan h3{font-size:10px}.price{font-size:25px}.plan ul{font-size:9px;gap:8px;padding-left:13px}.plan .btn{padding:10px 7px;font-size:8px}
+.pack{padding:14px 12px}.pack strong{font-size:21px}.pack span{font-size:9px;min-height:27px}.pack b{font-size:15px}.pack .btn{font-size:8px;padding:10px 5px}
+footer{gap:8px;line-height:1.8;padding-bottom:90px}
+.detail{grid-template-columns:100px 1fr;gap:12px}.detail-art{min-height:160px}.modal{padding:14px}
+}
+
 </style></head>
 <body>
 <header><div class="wrap top"><a class="logo" href="#">KIVA<i>ROA</i></a><nav class="links"><a href="#audio">AUDIO</a><a href="#discover">DRÁMY</a><a href="#membership">ČLENSTVO</a><a href="#credits">KREDITY</a></nav><div class="right"><span class="balance" id="wallet">◈ — KC</span><button class="btn" id="accountBtn">Účet</button></div></div></header>
 <section class="hero"><div class="wrap"><div class="hero-inner"><div class="kicker">KIVAROA AUDIO · ORIGINÁLNE PRÍBEHY</div><h1>Príbehy,<br>ktoré <em>ťa pohltia.</em></h1><p>Začni počúvať originálne audiopríbehy KIVAROA. Pútavé príbehy v češtine, ktoré si vezmeš so sebou kamkoľvek.</p><div class="hero-buttons"><button class="btn" id="heroExplore">Objaviť audiopríbehy</button></div><div class="hero-meta">AUDIO ORIGINALS <b>·</b> ČESKÝ JAZYK <b>·</b> JEDNORAZOVÉ ODOMKNUTIE</div></div></div></section>
 <main class="wrap">
-<section class="section" id="audio"><div class="section-head"><div><div class="overline">Počúvaj kdekoľvek</div><h2>Audiopríbehy</h2><div class="sub">Originálne príbehy v češtine. Vyber si príbeh a počúvaj vlastným tempom.</div></div><span class="sub" id="audioCount">0 príbehov</span></div><div class="audio-grid" id="audioGrid"><div class="audio-empty">Načítavam audiopríbehy…</div></div><p class="fine">Každý audiopríbeh bude dostupný na jednorazové odomknutie. Zakúpený obsah zostane uložený v tvojom účte.</p></section>
+<section class="section" id="audio"><div class="section-head"><div><div class="overline">Tvoj ďalší príbeh začína tu</div><h2>Audiopríbehy</h2><div class="sub">Originálne príbehy v češtine. Vyber si titul, nasaď slúchadlá a ponor sa do deja.</div></div><span class="count-pill" id="audioCount">0 príbehov</span></div><div class="audio-grid" id="audioGrid"><div class="audio-empty"><span class="empty-icon">♫</span><strong>Pripravujeme prvé audiopríbehy</strong><p>Už čoskoro tu nájdeš originálne príbehy KIVAROA. Katalóg sa automaticky zobrazí po ich publikovaní.</p><span class="empty-note">KIVAROA AUDIO · ČESKÁ PRODUKCIA</span></div></div><p class="fine">Každý audiopríbeh bude dostupný na jednorazové odomknutie. Zakúpený obsah zostane uložený v tvojom účte.</p></section>
 <section class="section" id="discover"><div class="section-head"><div><div class="overline">Ďalšia kapitola KIVAROA</div><h2>Drámy</h2><div class="sub">Krátke seriály a exkluzívne príbehy už čoskoro.</div></div></div><div class="coming-soon"><span class="coming-mark">KIVAROA ORIGINALS</span><strong>COMING SOON</strong><p>Pripravujeme prvé drámy. Zatiaľ si môžeš vychutnať audiopríbehy.</p><button class="btn outline" onclick="document.querySelector('#audio').scrollIntoView({behavior:'smooth'})">Prejsť na audiopríbehy</button></div><div class="filters" id="genres" hidden></div><div class="grid" id="dramaGrid" hidden></div><span id="resultCount" hidden>0 titulov</span></section>
 
 
@@ -110,7 +178,7 @@ footer{gap:8px;line-height:1.8;padding-bottom:90px}
 <article class="plan"><h3>VIP</h3><div class="price">12,99 € <small>/ mes.</small></div><ul><li>Úplne bez reklám</li><li>VIP obsah a premiéry</li><li>20 % zľava na kreditové balíčky</li></ul><button class="btn" data-plan="vip">Vybrať VIP</button></article></div><p class="fine">Členstvá sú momentálne produktovým návrhom. Predplatné bude aktívne po dokončení Stripe integrácie.</p></section>
 <section class="section" id="credits"><div class="section-head"><div><div class="overline">Odomkni pokračovanie</div><h2>Kreditové balíčky</h2><div class="sub">Dobíjacie balíčky pre tvoje obľúbené príbehy.</div></div></div><div class="packs"><div class="pack"><strong>300 KC</strong><span>Na prvú drámu</span><b>3,99 €</b><button class="btn" data-pack="kc300">Kúpiť kredity</button></div><div class="pack"><strong>550 KC</strong><span>Viac príbehov</span><b>6,59 €</b><button class="btn" data-pack="kc550">Kúpiť kredity</button></div><div class="pack"><strong>840 KC</strong><span>Pre pravidelných divákov</span><b>8,79 €</b><button class="btn" data-pack="kc840">Kúpiť kredity</button></div><div class="pack"><strong>1 950 KC</strong><span>Obľúbený balík</span><b>19,79 €</b><button class="btn" data-pack="kc1950">Kúpiť kredity</button></div><div class="pack"><strong>3 750 KC</strong><span>Veľký balík</span><b>32,99 €</b><button class="btn" data-pack="kc3750">Kúpiť kredity</button></div><div class="pack"><strong>8 500 KC</strong><span>Pre intenzívne sledovanie</span><b>65,99 €</b><button class="btn" data-pack="kc8500">Kúpiť kredity</button></div><div class="pack"><strong>20 000 KC</strong><span>Najväčší balík</span><b>109,99 €</b><button class="btn" data-pack="kc20000">Kúpiť kredity</button></div></div><p class="fine">Platba sa spracuje cez Stripe Checkout. Kredity sa pripíšu po potvrdení platby. Funkcia vyžaduje nasadené serverové funkcie a Stripe test konfiguráciu.</p></section>
 </main>
-<footer class="wrap"><span class="footlogo">KIVAROA</span><span>© 2026 KIVAROA. Príbehy, ktoré zostávajú.</span><span>Originálne príbehy · Nové premiéry</span></footer>
+<footer class="wrap"><span class="footlogo">KIVAROA</span><span>© 2027 KIVAROA. Príbehy, ktoré zostávajú.</span><span>Originálne príbehy · Nové premiéry</span></footer>
 <nav class="mobile"><a href="#discover"><b>⌕</b>Objaviť</a><a href="#audio"><b>♫</b>Audio</a><a href="#membership"><b>♛</b>Členstvo</a><a href="#credits"><b>◈</b>Kredity</a></nav>
 <div class="backdrop" id="modalBack"><section class="modal" role="dialog" aria-modal="true"><div class="modal-top"><span class="overline" id="modalEyebrow">KIVAROA ORIGINAL</span><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalContent"></div></section></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
@@ -133,7 +201,7 @@ function renderAudioCards(){
  const grid=$("#audioGrid"); if(!grid)return;
  $("#audioCount").textContent=audioStories.length+" príbehov";
  if(!audioStories.length){grid.innerHTML='<div class="audio-empty">Audiopríbehy pripravujeme. Katalóg sa zobrazí hneď po publikovaní prvého príbehu.</div>';return}
- grid.innerHTML=audioStories.map(s=>'<article class="audio-card"><div class="audio-cover">♫</div><div class="audio-copy"><h3>'+escapeHtml(s.title)+'</h3><p>'+escapeHtml(s.synopsis||"Originálny audio príbeh KIVAROA.")+'</p><div class="audio-meta">'+Math.round(s.duration_seconds/60)+' MIN · '+s.price_credits+' KC · '+(audioUnlocked.has(s.id)?'ZAKÚPENÉ':'ČESKÝ JAZYK')+'</div><button class="btn audio-action '+(audioUnlocked.has(s.id)?'outline':'')+'" data-audio="'+s.id+'">'+(audioUnlocked.has(s.id)?'Prehrať':'Odomknúť · '+s.price_credits+' KC')+'</button></div></article>').join("");
+ grid.innerHTML=audioStories.map(s=>'<article class="audio-card"><div class="audio-cover" style="background-image:linear-gradient(0deg,#09090b66,#09090b22),url(\''+escapeHtml(s.cover_url||"")+'\')"><span>♫</span></div><div class="audio-copy"><div class="audio-label">KIVAROA AUDIO</div><h3>'+escapeHtml(s.title)+'</h3><p>'+escapeHtml(s.synopsis||"Originálny audio príbeh KIVAROA.")+'</p><div class="audio-meta">'+Math.round(s.duration_seconds/60)+' MIN · '+s.price_credits+' KC · '+(audioUnlocked.has(s.id)?'ZAKÚPENÉ':'ČESKÝ JAZYK')+'</div><button class="btn audio-action '+(audioUnlocked.has(s.id)?'outline':'')+'" data-audio="'+s.id+'">'+(audioUnlocked.has(s.id)?'Prehrať':'Odomknúť · '+s.price_credits+' KC')+'</button></div></article>').join("");
  grid.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>audioUnlocked.has(b.dataset.audio)?playAudio(b.dataset.audio):unlockAudio(b.dataset.audio));
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
