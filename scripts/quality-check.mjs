@@ -13,7 +13,7 @@ assert.equal(inlineScripts.length, 1, "Expected one inline KIVAROA Drama applica
 inlineScripts.forEach((source, index) => new vm.Script(source, { filename: "index-inline-" + index + ".js" }));
 
 const manifest = JSON.parse(manifestText);
-assert.equal(manifest.name, "KIVAROA Drama");
+assert.equal(manifest.name, "KIVAROA — Drámy a audiopríbehy");
 assert.equal(manifest.short_name, "KIVAROA");
 assert.ok(html.includes("create-drama-credit-checkout"), "Credit packs must use the drama checkout function");
 assert.ok(html.includes("drama_credit_wallets"), "Wallet balance must use the drama credit wallet");
