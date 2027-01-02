@@ -21,7 +21,8 @@ assert.ok(html.includes("Zmluva s diablom"), "Drama catalogue must include the f
 assert.ok(html.includes("Po polnoci"), "Drama catalogue must include the sample catalogue");
 assert.ok(html.includes("35 KC"), "Paid episode price must be displayed");
 assert.ok(html.includes("249 KC"), "Full drama unlock price must be displayed");
-assert.ok(html.includes("120 KC"), "Audio story price must be displayed");
+assert.ok(html.includes("s.price_credits"), "Published audio story prices must be rendered from the catalog");
+assert.ok(!html.includes("približne 1,60 €"), "Audio section must not show an approximate euro conversion");
 assert.ok(html.includes("unlock-audio-story"), "Audio unlock must use the server function");
 assert.ok(html.includes("get-audio-playback"), "Audio playback must use signed URLs");
 assert.ok(html.includes("unlock-drama-content"), "Drama unlock must use the server function");
