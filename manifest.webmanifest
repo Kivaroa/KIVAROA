@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KIVAROA Drama",
+  "name": "KIVAROA — Drámy a audiopríbehy",
   "short_name": "KIVAROA",
-  "description": "Originálne krátke AI drámy. Päť epizód. Jeden príbeh.",
+  "description": "Krátke AI drámy a audiopríbehy v češtine pre CZ/SK publikum.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",
