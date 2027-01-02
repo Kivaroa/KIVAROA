@@ -200,7 +200,7 @@ function renderCards(){const rows=dramas.filter(d=>activeGenre==="Všetko"||d.ge
 function renderAudioCards(){
  const grid=$("#audioGrid"); if(!grid)return;
  $("#audioCount").textContent=audioStories.length+" príbehov";
- if(!audioStories.length){grid.innerHTML='<div class="audio-empty">Audiopríbehy pripravujeme. Katalóg sa zobrazí hneď po publikovaní prvého príbehu.</div>';return}
+ if(!audioStories.length){grid.innerHTML='<div class="audio-empty"><span class="empty-icon">♫</span><strong>Pripravujeme prvé audiopríbehy</strong><p>Už čoskoro tu nájdeš originálne príbehy KIVAROA. Katalóg sa automaticky zobrazí po ich publikovaní.</p><span class="empty-note">KIVAROA AUDIO · ČESKÁ PRODUKCIA</span></div>';return}
  grid.innerHTML=audioStories.map(s=>'<article class="audio-card"><div class="audio-cover" style="background-image:linear-gradient(0deg,#09090b66,#09090b22),url(\''+escapeHtml(s.cover_url||"")+'\')"><span>♫</span></div><div class="audio-copy"><div class="audio-label">KIVAROA AUDIO</div><h3>'+escapeHtml(s.title)+'</h3><p>'+escapeHtml(s.synopsis||"Originálny audio príbeh KIVAROA.")+'</p><div class="audio-meta">'+Math.round(s.duration_seconds/60)+' MIN · '+s.price_credits+' KC · '+(audioUnlocked.has(s.id)?'ZAKÚPENÉ':'ČESKÝ JAZYK')+'</div><button class="btn audio-action '+(audioUnlocked.has(s.id)?'outline':'')+'" data-audio="'+s.id+'">'+(audioUnlocked.has(s.id)?'Prehrať':'Odomknúť · '+s.price_credits+' KC')+'</button></div></article>').join("");
  grid.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>audioUnlocked.has(b.dataset.audio)?playAudio(b.dataset.audio):unlockAudio(b.dataset.audio));
 }
