@@ -38,7 +38,7 @@ footer{border-top:1px solid #292930;padding:30px 0 45px;color:#77717a;font-size:
 <section class="section" id="credits"><div class="section-head"><div><div class="overline">Odomkni pokračovanie</div><h2>Kreditové balíčky</h2><div class="sub">35 KC za epizódu · 249 KC za celú drámu</div></div></div><div class="packs"><div class="pack"><strong>300 KC</strong><span>Na prvú drámu</span><b>3,99 €</b><button class="btn" data-pack="kc300">Kúpiť kredity</button></div><div class="pack"><strong>550 KC</strong><span>Viac príbehov</span><b>6,59 €</b><button class="btn" data-pack="kc550">Kúpiť kredity</button></div><div class="pack"><strong>840 KC</strong><span>Pre pravidelných divákov</span><b>8,79 €</b><button class="btn" data-pack="kc840">Kúpiť kredity</button></div><div class="pack"><strong>1 950 KC</strong><span>Obľúbený balík</span><b>19,79 €</b><button class="btn" data-pack="kc1950">Kúpiť kredity</button></div><div class="pack"><strong>3 750 KC</strong><span>Veľký balík</span><b>32,99 €</b><button class="btn" data-pack="kc3750">Kúpiť kredity</button></div><div class="pack"><strong>8 500 KC</strong><span>Pre intenzívne sledovanie</span><b>65,99 €</b><button class="btn" data-pack="kc8500">Kúpiť kredity</button></div><div class="pack"><strong>20 000 KC</strong><span>Najväčší balík</span><b>109,99 €</b><button class="btn" data-pack="kc20000">Kúpiť kredity</button></div></div><p class="fine">Platba sa spracuje cez Stripe Checkout. Kredity sa pripíšu po potvrdení platby. Funkcia vyžaduje nasadené serverové funkcie a Stripe test konfiguráciu.</p></section>
 </main>
 <footer class="wrap"><span class="footlogo">KIVAROA</span><span>© 2026 KIVAROA. Príbehy, ktoré zostávajú.</span><span>Originálne príbehy · Nové premiéry</span></footer>
-<nav class="mobile"><a href="#discover"><b>⌕</b>Objaviť</a><a href="#genres"><b>▦</b>Žánre</a><a href="#membership"><b>♛</b>Členstvo</a><a href="#credits"><b>◈</b>Kredity</a></nav>
+<nav class="mobile"><a href="#discover"><b>⌕</b>Objaviť</a><a href="#audio"><b>♫</b>Audio</a><a href="#membership"><b>♛</b>Členstvo</a><a href="#credits"><b>◈</b>Kredity</a></nav>
 <div class="backdrop" id="modalBack"><section class="modal" role="dialog" aria-modal="true"><div class="modal-top"><span class="overline" id="modalEyebrow">KIVAROA ORIGINAL</span><button class="close" id="closeModal">Zavrieť ✕</button></div><div id="modalContent"></div></section></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
 <script>
@@ -61,7 +61,7 @@ function renderAudioCards(){
  $("#audioCount").textContent=audioStories.length+" príbehov";
  if(!audioStories.length){grid.innerHTML='<div class="audio-empty">Audiopríbehy pripravujeme. Katalóg sa zobrazí hneď po publikovaní prvého príbehu.</div>';return}
  grid.innerHTML=audioStories.map(s=>'<article class="audio-card"><div class="audio-cover">♫</div><div class="audio-copy"><h3>'+escapeHtml(s.title)+'</h3><p>'+escapeHtml(s.synopsis||"Originálny audio príbeh KIVAROA.")+'</p><div class="audio-meta">'+Math.round(s.duration_seconds/60)+' MIN · '+s.price_credits+' KC · '+(audioUnlocked.has(s.id)?'ZAKÚPENÉ':'ČESKÝ JAZYK')+'</div><button class="btn audio-action '+(audioUnlocked.has(s.id)?'outline':'')+'" data-audio="'+s.id+'">'+(audioUnlocked.has(s.id)?'Odomknuté':'Odomknúť · '+s.price_credits+' KC')+'</button></div></article>').join("");
- grid.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>unlockAudio(b.dataset.audio));
+ grid.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>audioUnlocked.has(b.dataset.audio)?playAudio(b.dataset.audio):unlockAudio(b.dataset.audio));
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function loadAudioCatalog(){
@@ -72,6 +72,20 @@ async function loadAudioCatalog(){
  audioUnlocked=new Set();
  if(currentUser){const {data:owned,error:ownedError}=await sb.from("audio_story_unlocks").select("audio_story_id").eq("user_id",currentUser.id);if(!ownedError)(owned||[]).forEach(x=>audioUnlocked.add(x.audio_story_id))}
  renderAudioCards();
+}
+async function playAudio(id){
+ if(!sb||!currentUser){toast("Najskôr sa prihlás.");showAuth();return}
+ openModal("KIVAROA AUDIO",'<div class="player" id="audioPlayer"><div><strong>Pripravujem prehrávanie…</strong><p>Overujem tvoje odomknutie.</p></div></div>');
+ try{
+  const {data,error}=await sb.functions.invoke("get-audio-playback",{body:{audio_story_id:id}});
+  if(error||!data?.playback_url)throw new Error(data?.error||error?.message||"audio_playback_failed");
+  if(!/^https:\/\//i.test(data.playback_url))throw new Error("invalid_playback_url");
+  const player=$("#audioPlayer");player.innerHTML="";
+  const audio=document.createElement("audio");audio.controls=true;audio.autoplay=true;audio.preload="metadata";audio.src=data.playback_url;audio.style.width="100%";player.appendChild(audio);
+  const title=audioStories.find(s=>s.id===id)?.title||"Audiopríbeh";
+  const heading=document.createElement("strong");heading.textContent=title;heading.style.display="block";heading.style.marginBottom="18px";player.prepend(heading);
+  audio.addEventListener("error",()=>toast("Zvuk sa nepodarilo načítať."));
+ }catch(e){console.error("Audio playback:",e);const player=$("#audioPlayer");if(player)player.innerHTML='<div><strong>'+(e.message==="audio_not_ready"?"Zvukový súbor ešte nie je nahratý.":"Prehrávanie sa nepodarilo spustiť.")+'</strong><p>Skús to znova neskôr.</p></div>'}
 }
 async function unlockAudio(id){
  if(!sb||!currentUser){toast("Najskôr sa prihlás.");showAuth();return}
