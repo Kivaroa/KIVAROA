@@ -19,9 +19,14 @@ assert.ok(html.includes("create-drama-credit-checkout"), "Credit packs must use 
 assert.ok(html.includes("drama_credit_wallets"), "Wallet balance must use the drama credit wallet");
 assert.ok(html.includes("Zmluva s diablom"), "Drama catalogue must include the first sample title");
 assert.ok(html.includes("Po polnoci"), "Drama catalogue must include the sample catalogue");
-assert.ok(html.includes("59 KC"), "Paid episode price must be displayed");
-assert.ok(html.includes("199 KC"), "Full drama unlock price must be displayed");
-assert.ok(serviceWorker.includes("kivaroa-drama-v7"), "Drama PWA cache must be versioned");
+assert.ok(html.includes("35 KC"), "Paid episode price must be displayed");
+assert.ok(html.includes("249 KC"), "Full drama unlock price must be displayed");
+assert.ok(html.includes("120 KC"), "Audio story price must be displayed");
+assert.ok(html.includes("unlock-audio-story"), "Audio unlock must use the server function");
+assert.ok(html.includes("get-audio-playback"), "Audio playback must use signed URLs");
+assert.ok(html.includes("unlock-drama-content"), "Drama unlock must use the server function");
+assert.ok(html.includes("get-drama-playback"), "Drama playback must use signed URLs");
+assert.ok(serviceWorker.includes("kivaroa-entertainment-v8"), "Drama PWA cache must be versioned");
 assert.ok(serviceWorker.includes("./supabase-config.js"), "PWA must precache Supabase configuration");
 
 console.log("KIVAROA Drama static quality checks passed.");
