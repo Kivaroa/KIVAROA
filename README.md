@@ -1,70 +1,85 @@
-# KIVAROA Drama
+# KIVAROA
 
-**Originálne krátke drámy. Päť epizód. Jeden príbeh.**
+**CZ/SK platforma krátkych AI drám a audiopríbehov.**
 
-KIVAROA sa mení z osobného AI asistenta na mobilný streamingový portál pre krátke AI drámy.
+KIVAROA spája krátke seriálové drámy, český dabing, české/slovenské titulky a samostatné audiopríbehy. Používa jednu kreditovú peňaženku pre video aj audio obsah.
 
-## Produktový formát
+## Produktové pravidlá
 
-- Jedna dráma má 5 epizód a približne 25–30 minút.
-- Prvá epizóda každej drámy je bezplatná.
-- Jedna platená epizóda: 59 KC.
-- Odomknutie celej drámy (epizódy 2–5): 199 KC.
-- Zakúpený obsah sa po implementácii backendu trvalo priradí k používateľskému účtu.
+### Krátke drámy
+- Jedna dráma má 10 epizód.
+- Epizódy 1 a 2 sú bezplatné.
+- Platená epizóda stojí 35 KC.
+- Odomknutie celej drámy stojí 249 KC.
+- Odomknutý obsah zostáva priradený k účtu.
 
-## Členstvá – aktuálny produktový návrh
+### Audiopríbehy
+- Jeden audiopríbeh stojí 120 KC (približne 1,60 € pri balíčku 300 KC za 3,99 €).
+- Odomknutie je jednorazové a trvalé.
+- Audio a drámy používajú rovnakú kreditovú peňaženku.
+- Zvukové súbory sú v súkromnom Supabase Storage buckete a prehrávajú sa cez krátkodobé podpísané URL.
+- Jazyk obsahu: český dabing/audio; titulky CZ/SK tam, kde sú relevantné.
 
-| Plán | Cena | Reklamy |
-|---|---:|---|
-| Free | €0 | Reklamy medzi každou epizódou, náhodné reklamy pri browsovaní a bannery |
-| Plus | €4.99 / mesiac | Reklama pred a po celej dráme; bez reklám medzi epizódami, random reklám a bannerov |
-| Premium | €8.99 / mesiac | Bez reklám; prednostné premiéry; 10 % zľava na kreditové balíčky |
-| VIP | €12.99 / mesiac | Bez reklám; VIP obsah a premiéry; 20 % zľava na kreditové balíčky |
-
-Členstvo a kredity sú oddelené. Členstvá neobsahujú mesačný kreditový prídel.
-
-## Kreditové balíčky – návrh na schválenie
+## Kreditové balíčky
 
 | Kredity | Cena |
 |---:|---:|
-| 300 KC | €3.49 |
-| 700 KC | €6.99 |
-| 1,500 KC | €13.99 |
-| 3,500 KC | €29.99 |
+| 300 KC | 3,99 € |
+| 550 KC | 6,59 € |
+| 840 KC | 8,79 € |
+| 1 950 KC | 19,79 € |
+| 3 750 KC | 32,99 € |
+| 8 500 KC | 65,99 € |
+| 20 000 KC | 109,99 € |
 
-Cenník je produktový návrh. Pred zapnutím predaja sa musia aktualizovať Stripe Checkout, webhook, daňové spracovanie a testy.
+Kreditové ceny sa definujú výhradne na serveri. Frontend neposiela cenu ani počet kreditov pri nákupe.
 
-## Aktuálny stav implementácie
+## Technická architektúra
 
-- Nový responzívny frontend streamingového portálu v `index.html`.
-- Katalóg ukážkových drám, žánrové filtre a detail drámy.
-- Ukážkové rozhranie prehrávača a epizód.
-- Zobrazenie cenníka členstiev a kreditových balíčkov.
-- Existujúca Supabase konfigurácia a prihlásenie/registrácia sú zachované.
-- Pracovná vetva: `feat/ai-drama-streaming-portal`.
+- **Frontend:** statická responzívna stránka/PWA v `index.html`.
+- **Repozitár:** GitHub `Kivaroa/KIVAROA`.
+- **Auth a databáza:** Supabase Auth + Postgres.
+- **Platby:** Stripe Checkout + podpisom overený webhook.
+- **Video:** Cloudflare Stream, krátkodobé playback tokeny.
+- **Audio:** súkromný Supabase Storage bucket `kivaroa-audio`, krátkodobé podpísané URL.
+- **Kreditová evidencia:** `drama_credit_wallets` a `drama_credit_transactions`.
+- **Odomknutia:** samostatné tabuľky pre drámy a audiopríbehy.
 
-## Čo ešte nie je aktívne
+## Aktuálny stav stagingu
 
-- Ukážkové tituly a plagáty nie sú reálne licencované vydania; video súbory nie sú pripojené.
-- Kreditová peňaženka, nákup kreditov a odomykanie epizód ešte nie sú napojené na nový cenník.
-- Stripe predplatné pre Plus/Premium/VIP ešte nie je implementované.
-- Reklamný server, reklamné sloty a frekvenčné limity ešte nie sú implementované.
-- Admin rozhranie na správu drám, epizód a video assetov ešte nie je implementované.
-- Video hosting a bezpečné signed playback URL ešte nie sú pripojené.
+- Databáza drám a 50 epizód existuje; 5 drám je zatiaľ v stave draft.
+- Kreditové nákupy, webhook a odomykanie drám majú serverové funkcie.
+- Audio katalóg, privátny storage bucket a audio unlock/playback funkcie sú pripravené.
+- Frontend načítava publikovaný audio katalóg, zobrazuje stav odomknutia, volá audio unlock a signed playback.
+- Frontend volá existujúce drama unlock a signed playback funkcie.
+- Audio katalóg je zatiaľ prázdny a nie sú nahraté zvukové súbory.
+- Drámy nemajú publikované epizódy ani pripravené video assety.
+- Stripe end-to-end nákup nebol zatiaľ potvrdený.
+- Produkčný Supabase projekt zostáva nedotknutý; vývoj prebieha v aktívnom staging projekte.
 
-## Ďalšie technické kroky
+## Nasadené Edge Functions (staging)
 
-1. Aplikovať obe nové migrácie v Supabase staging a otestovať RLS/atomické RPC.
-2. Nasadiť nové Edge Functions v Stripe test mode a overiť webhook.
-3. Pripojiť video hosting s krátkodobými signed playback URL a nahrať licencovaný obsah.
-4. Implementovať recurring Stripe memberships, reklamné pravidlá a admin panel.
-5. Otestovať RLS, duplicitné webhooky, refundácie, predplatné, odomykanie a mobilné prehrávanie pred produkčným spustením.
+- `create-drama-credit-checkout`
+- `drama-credit-webhook`
+- `unlock-drama-content`
+- `get-drama-playback`
+- `unlock-audio-story`
+- `get-audio-playback`
 
 ## Bezpečnostné pravidlá
 
-- Nikdy nevkladať Stripe secret, Supabase service-role key ani AI API kľúče do frontendu alebo Git repozitára.
+- Nikdy nevkladať Supabase service-role key, Stripe secret ani podpisové tokeny do frontendu alebo Git repozitára.
 - Všetky kreditové operácie musia byť server-side, atomické a idempotentné.
-- Video asset identifikátory a originálne stream URL nesmú byť verejne čitateľné.
-- Používateľ môže čítať iba vlastné odomknutia, transakcie a členstvo.
-- Verejný katalóg smie zobrazovať iba publikované drámy a epizódy.
-- Reklamy nesmú prerušovať samotné prehrávanie epizódy.
+- Media asset kľúče nesmú byť verejne čitateľné.
+- Verejný katalóg zobrazuje iba publikovaný obsah.
+- Audio bucket je privátny; playback URL má obmedzenú platnosť.
+- Pred produkčným spustením treba otestovať Stripe test-mode round-trip, súbežné odomykanie, prístupové práva a mobilné prehrávanie.
+
+## Najbližšie release kroky
+
+1. Nahrať prvé licencované audio súbory do privátneho bucketu a priradiť ich k publikovaným audiopríbehom.
+2. Pripraviť video súbory a Cloudflare Stream assety pre prvé drámy.
+3. Doplniť admin rozhranie na tvorbu, publikovanie a správu obsahu.
+4. Dokončiť Stripe testovací nákup, webhook, refundácie a predplatné.
+5. Zapnúť ochranu proti kompromitovaným heslám.
+6. Až po staging QA riešiť produkčné nasadenie.
