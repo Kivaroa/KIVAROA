@@ -96,8 +96,33 @@ async function unlockAudio(id){
   audioUnlocked.add(id);await refreshWallet();renderAudioCards();await playAudio(id);
  }catch(e){console.error("Audio unlock:",e);toast(e.message==="insufficient_credits"?"Nemáš dostatok KC. Najskôr si dobi kreditovú peňaženku.":"Odomknutie sa nepodarilo. Skús to znova.");if(button){button.disabled=false;button.textContent="Odomknúť"}}
 }
-function showDrama(id){const d=dramas.find(x=>x.id===id);if(!d)return;openModal("DRÁMA · "+d.genre.join(" / "),'<div class="detail"><div class="detail-art" style="background-image:url('+d.art+')"></div><div><h2 style="font:700 28px Playfair Display;margin:0 0 8px">'+d.title+'</h2><p style="color:#aaa;font-size:11px">'+d.desc+'</p><p style="font-size:11px">'+d.runtime+' min · 10 epizód · 2 epizódy zadarmo</p><p style="color:#d8b27b;font-size:10px">35 KC / platená epizóda · 249 KC / celá dráma</p><button class="btn" id="unlockFull">Odomknúť celú drámu · 249 KC</button><div class="episode-list">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<div class="episode"><div><b>Epizóda '+n+'</b><small>'+(n<=2?"Zadarmo":"35 KC · Platená epizóda")+'</small></div><button class="btn '+(n<=2?"outline":"")+'" data-ep="'+n+'">'+(n<=2?"Prehrať":"Odomknúť · 35 KC")+'</button></div>').join("")+'</div></div></div><p class="fine">Ukážkový katalóg. Video prehrávanie sa aktivuje po pripojení licencovaného obsahu a video hostingu.</p>');$("#unlockFull").onclick=()=>toast("Odomykanie bude aktívne po dokončení video a kreditového systému.");document.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>playEpisode(Number(b.dataset.ep),d))}
-function playEpisode(n,d){openModal("PREHRÁVAČ · EPIZÓDA "+n,'<div class="player"><div><strong>Video bude čoskoro dostupné</strong><p>Prehrávač je pripravený na pripojenie licencovaného video obsahu.</p></div></div>')}
+function showDrama(id){
+ const d=dramas.find(x=>x.id===id);if(!d)return;
+ openModal("DRÁMA · "+d.genre.join(" / "),'<div class="detail"><div class="detail-art" style="background-image:url('+d.art+')"></div><div><h2 style="font:700 28px Playfair Display;margin:0 0 8px">'+escapeHtml(d.title)+'</h2><p style="color:#aaa;font-size:11px">'+escapeHtml(d.desc)+'</p><p style="font-size:11px">'+d.runtime+' min · 10 epizód · 2 epizódy zadarmo</p><p style="color:#d8b27b;font-size:10px">35 KC / platená epizóda · 249 KC / celá dráma</p><button class="btn" id="unlockFull">Odomknúť celú drámu · 249 KC</button><div class="episode-list">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<div class="episode"><div><b>Epizóda '+n+'</b><small>'+(n<=2?"Zadarmo":"35 KC · Platená epizóda")+'</small></div><button class="btn '+(n<=2?"outline":"")+'" data-ep="'+n+'">'+(n<=2?"Prehrať":"Odomknúť · 35 KC")+'</button></div>').join("")+'</div></div></div><p class="fine">Video sa prehrá po publikovaní epizódy a pripojení bezpečného video assetu.</p>');
+ $("#unlockFull").onclick=()=>unlockDrama(d.id,{full_drama:true});
+ document.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>{const n=Number(b.dataset.ep);if(n<=2)playEpisode(n,d);else unlockDrama(d.id,{episode_number:n},()=>playEpisode(n,d))});
+}
+async function unlockDrama(id,options,onSuccess){
+ if(!sb||!currentUser){toast("Najskôr sa prihlás.");showAuth();return}
+ try{
+  const {data,error}=await sb.functions.invoke("unlock-drama-content",{body:{drama_id:id,...options}});
+  if(error||!data?.unlocked)throw new Error(data?.error||error?.message||"unlock_failed");
+  await refreshWallet();
+  if(onSuccess){onSuccess();return}
+  toast(data.already_unlocked?"Dráma už bola odomknutá.":"Celá dráma bola odomknutá.");
+ }catch(e){console.error("Drama unlock:",e);toast(e.message==="insufficient_credits"?"Nemáš dostatok KC.":"Odomknutie nie je dostupné. Skontroluj, či je dráma publikovaná.")}
+}
+async function playEpisode(n,d){
+ if(!sb||!currentUser){toast("Najskôr sa prihlás.");showAuth();return}
+ openModal("PREHRÁVAČ · EPIZÓDA "+n,'<div class="player" id="dramaPlayer"><div><strong>Pripravujem prehrávanie…</strong><p>Overujem prístup k epizóde.</p></div></div>');
+ try{
+  const {data,error}=await sb.functions.invoke("get-drama-playback",{body:{drama_id:d.id,episode_number:n}});
+  if(error||!data?.playback_url)throw new Error(data?.error||error?.message||"playback_failed");
+  if(!/^https:\/\//i.test(data.playback_url))throw new Error("invalid_playback_url");
+  const player=$("#dramaPlayer");player.innerHTML="";
+  const frame=document.createElement("iframe");frame.src=data.playback_url;frame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";frame.allowFullscreen=true;frame.style.cssText="width:100%;aspect-ratio:16/9;border:0";player.appendChild(frame);
+ }catch(e){console.error("Drama playback:",e);const player=$("#dramaPlayer");if(player)player.innerHTML='<div><strong>'+(e.message==="video_not_ready"?"Video ešte nie je nahraté.":e.message==="unlock_required"?"Najskôr odomkni túto epizódu.":"Prehrávanie zatiaľ nie je dostupné.")+'</strong><p>Skús to znova neskôr.</p></div>'}
+}
 function showAuth(){openModal("KIVAROA ACCOUNT",'<h2 style="font:700 28px Playfair Display">Tvoj účet</h2><p class="fine">Prihlás sa alebo si vytvor nový účet.</p><form class="auth" id="authForm"><input id="authEmail" type="email" placeholder="E-mail" autocomplete="email" required><input id="authPassword" type="password" placeholder="Heslo" minlength="8" required><div style="display:flex;gap:9px"><button class="btn" type="submit">Prihlásiť sa</button><button class="btn outline" type="button" id="signupBtn">Registrácia</button></div><p class="fine" id="authMessage"></p></form>');$("#authForm").onsubmit=async e=>{e.preventDefault();if(!sb){$("#authMessage").textContent="Supabase pripojenie nie je dostupné.";return}const {data,error}=await sb.auth.signInWithPassword({email:$("#authEmail").value.trim(),password:$("#authPassword").value});$("#authMessage").textContent=error?error.message:"Prihlásenie úspešné.";if(!error){currentUser=data.user;syncAccount();setTimeout(closeModal,500)}};$("#signupBtn").onclick=async()=>{if(!sb){$("#authMessage").textContent="Supabase pripojenie nie je dostupné.";return}const {data,error}=await sb.auth.signUp({email:$("#authEmail").value.trim(),password:$("#authPassword").value});$("#authMessage").textContent=error?error.message:"Účet bol vytvorený. Skontroluj e-mail, ak je potrebné potvrdenie."}}
 async function refreshWallet(){if(!sb||!currentUser){$("#wallet").textContent="◈ — KC";return}const {data,error}=await sb.from("drama_credit_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();$("#wallet").textContent=error?"◈ KC —": "◈ "+(data?.balance??0)+" KC"}
 function syncAccount(){$("#accountBtn").textContent=currentUser?currentUser.email.split("@")[0]:"Účet";refreshWallet();loadAudioCatalog()}
